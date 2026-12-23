@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 7: Arsitektur Vernakular - Rumah Adat Bubungan Lima</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-number {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        .architecture-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .architecture-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .architecture-card:hover::before {
+            left: 100%;
+        }
+        .architecture-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .feature-item {
+            border-left: 3px solid #D4AF37;
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            border-left-width: 6px;
+            padding-left: 1.5rem;
+        }
+        .quote-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+        .case-narrative {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+        }
+        .explanation-box {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease, margin 0.5s ease;
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid #10b981;
+        }
+        .explanation-box.show {
+            max-height: 500px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .hots-badge {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        .quiz-info-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+        .ornament-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s ease;
+        }
+        .ornament-card:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-3px);
+        }
+        .settlement-item {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: all 0.3s ease;
+        }
+        .settlement-item:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            transform: translateY(-3px);
+        }
+        .material-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1rem;
+        }
+        .material-item {
+            background: rgba(212, 175, 55, 0.05);
+            border: 1px solid rgba(212, 175, 55, 0.2);
+            padding: 1rem;
+            border-radius: 0.75rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        .material-item:hover {
+            border-color: rgba(212, 175, 55, 0.5);
+            transform: translateY(-3px);
+        }
+        .challenge-card {
+            transition: all 0.3s ease;
+            border-left: 3px solid;
+        }
+        .challenge-card:hover {
+            transform: translateX(5px);
+        }
+        .challenge-warning {
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, rgba(251, 146, 60, 0.02) 100%);
+            border-color: #fb923c;
+        }
+        .solution-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .pillar-icon {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#rangkuman" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Rangkuman</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="8.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">UAS →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Bab 7 • Kesenian Budaya Rejang Lebong
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight text-white mb-4">
+            Arsitektur <span class="gold-text">Vernakular</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Rumah Adat Bubungan Lima: Struktur, Filosofi, Ornamen, dan Tata Ruang Komunal Masyarakat Rejang
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis filosofi lima bubungan dan struktur Rumah Bubungan Lima secara komprehensif.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengevaluasi makna simbolis ornamen dan ukiran pada arsitektur vernakular Rejang.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami konsep tata letak permukiman komunal dan nilai Berkolok dalam pembangunan.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengidentifikasi tantangan pelestarian dan merumuskan strategi adaptasi di era modern.</span></li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Pengantar -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">01</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Pengantar Arsitektur Vernakular Rejang</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Arsitektur vernakular Rejang Lebong merupakan manifestasi fisik dari pandangan hidup, nilai-nilai, dan kearifan lokal masyarakat Rejang. Berbeda dengan arsitektur modern yang sering kali mengabaikan konteks lingkungan dan budaya, arsitektur vernakular Rejang lahir dari <strong class="text-luxury-gold">dialog intens antara manusia, alam, dan spiritualitas</strong>.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Mahkota arsitektur tradisional Rejang adalah <strong class="text-luxury-gold">Rumah Bubungan Lima</strong> — sebuah struktur bangunan yang tidak hanya berfungsi sebagai tempat tinggal, tetapi juga sebagai simbol kosmologi, penanda status sosial, dan ruang sakral bagi pelaksanaan ritual adat.
+            </p>
+        </section>
+
+        <!-- Section 2: Struktur dan Filosofi -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">02</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Rumah Bubungan Lima: Struktur dan Filosofi</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                <strong class="text-luxury-gold">Bubungan Lima</strong> merujuk pada bentuk atap rumah yang memiliki lima bubungan (puncak atap). Struktur ini bukan sekadar pilihan estetis, melainkan mengandung makna filosofis yang dalam tentang lima prinsip kehidupan masyarakat Rejang.
+            </p>
+
+            <!-- Lima Pilar -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-3 my-6">
+                <div class="architecture-card rounded-xl p-4 text-center">
+                    <div class="pillar-icon w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">I</div>
+                    <h5 class="text-white font-medium text-sm mb-1">Iman</h5>
+                    <p class="text-gray-400 text-xs">Landasan spiritual</p>
+                </div>
+                <div class="architecture-card rounded-xl p-4 text-center">
+                    <div class="pillar-icon w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">II</div>
+                    <h5 class="text-white font-medium text-sm mb-1">Ilmu</h5>
+                    <p class="text-gray-400 text-xs">Pengetahuan & kearifan</p>
+                </div>
+                <div class="architecture-card rounded-xl p-4 text-center">
+                    <div class="pillar-icon w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">III</div>
+                    <h5 class="text-white font-medium text-sm mb-1">Amal</h5>
+                    <p class="text-gray-400 text-xs">Perbuatan baik</p>
+                </div>
+                <div class="architecture-card rounded-xl p-4 text-center">
+                    <div class="pillar-icon w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">IV</div>
+                    <h5 class="text-white font-medium text-sm mb-1">Adat</h5>
+                    <p class="text-gray-400 text-xs">Hukum tradisi</p>
+                </div>
+                <div class="architecture-card rounded-xl p-4 text-center">
+                    <div class="pillar-icon w-12 h-12 rounded-full mx-auto mb-2 flex items-center justify-center text-xl">V</div>
+                    <h5 class="text-white font-medium text-sm mb-1">Syarak</h5>
+                    <p class="text-gray-400 text-xs">Hukum Islam</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 my-6">
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">◆</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Tiang Penyangga</h5>
+                            <p class="text-gray-400 text-sm font-light">Setiap tiang mewakili anggota keluarga atau kelompok kekerabatan. <strong class="text-luxury-gold">Tiang utama (tiang tengah)</strong> melambangkan kepala keluarga atau tetua adat yang menjadi penopang seluruh struktur.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">◆</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Tangga Masuk</h5>
+                            <p class="text-gray-400 text-sm font-light">Jumlah anak tangga selalu <strong class="text-luxury-gold">ganjil (3, 5, atau 7)</strong>, mencerminkan prinsip keseimbangan dan hierarki spiritual. Tangga juga simbol perjalanan dari dunia profan ke ruang sakral.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">◆</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Pembagian Ruang</h5>
+                            <p class="text-gray-400 text-sm font-light">Rumah dibagi menjadi tiga zona: <strong class="text-luxury-gold">ruang depan (publik/tamu), ruang tengah (keluarga), dan ruang belakang (sakral/private)</strong>. Pembagian ini mencerminkan gradasi tingkat kesakralan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Ornamen dan Ukiran -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">03</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Ornamen dan Ukiran: Bahasa Simbol dalam Kayu</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Setiap ukiran pada Rumah Bubungan Lima bukan sekadar dekorasi, melainkan <strong class="text-luxury-gold">"teks visual"</strong> yang menyampaikan pesan-pesan filosofis, doa, dan penanda sosial. Ornamen-ornamen ini mengikuti pola-pola tertentu yang telah distandarisasi oleh tradisi.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="ornament-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">🌿</span>
+                        </div>
+                        <h5 class="text-white font-medium">Motif Tumbuh-tumbuhan</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light mb-2">Daun, bunga, dan sulur-suluran melambangkan <strong class="text-purple-300">kesuburan, pertumbuhan, dan hubungan harmonis dengan alam</strong>.</p>
+                    <p class="text-gray-500 text-xs italic">"Seperti tanaman yang tumbuh dari tanah, manusia harus tetap berakar pada leluhur dan nilai-nilai luhur."</p>
+                </div>
+
+                <div class="ornament-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">⬡</span>
+                        </div>
+                        <h5 class="text-white font-medium">Motif Geometris</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Pola lingkaran, segitiga, dan garis-garis paralel melambangkan <strong class="text-purple-300">keteraturan kosmos, keseimbangan, dan keabadian</strong>. Sering muncul di bagian atap dan pinggiran rumah.</p>
+                </div>
+
+                <div class="ornament-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">🦅</span>
+                        </div>
+                        <h5 class="text-white font-medium">Motif Hewan Simbolis</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light"><strong class="text-purple-300">Burung elang</strong> (kekuatan), <strong class="text-purple-300">ikan</strong> (kesuburan & rezeki), dan <strong class="text-purple-300">kerbau</strong> (kerja keras & pengorbanan) — masing-masing membawa doa dan harapan tertentu.</p>
+                </div>
+
+                <div class="ornament-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">👑</span>
+                        </div>
+                        <h5 class="text-white font-medium">Penanda Status Sosial</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light"><strong class="text-purple-300">Kompleksitas dan jumlah ukiran</strong> menunjukkan status sosial pemilik rumah. Rumah tetua adat atau bangsawan memiliki ukiran yang lebih rumit dan banyak dibandingkan rumah rakyat biasa.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Tata Letak Permukiman -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">04</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Tata Letak Permukiman: Konsep Ruang Komunal</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Rumah Bubungan Lima tidak berdiri sendiri, melainkan merupakan bagian dari tata letak permukiman yang terencana secara komunal. Konsep penataan ini mencerminkan <strong class="text-luxury-gold">nilai Berkolok dan pentingnya kehidupan bersama</strong> dalam masyarakat Rejang.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="settlement-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">◆</span>
+                        <h5 class="text-white font-medium">Pusat Permukiman</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Rumah tetua adat atau balai adat terletak di <strong class="text-emerald-300">tengah atau posisi tertinggi</strong>, sebagai simbol kepemimpinan dan pusat pengambilan keputusan.</p>
+                </div>
+
+                <div class="settlement-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">◆</span>
+                        <h5 class="text-white font-medium">Pola Mengelilingi</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Rumah-rumah warga mengelilingi pusat permukiman, mencerminkan <strong class="text-emerald-300">prinsip kebersamaan dan perlindungan komunal</strong>.</p>
+                </div>
+
+                <div class="settlement-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">◆</span>
+                        <h5 class="text-white font-medium">Ruang Terbuka Komunal</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Area terbuka (lapangan/halaman bersama) digunakan untuk <strong class="text-emerald-300">upacara adat, musyawarah, dan aktivitas komunal</strong> lainnya.</p>
+                </div>
+
+                <div class="settlement-item rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">◆</span>
+                        <h5 class="text-white font-medium">Orientasi terhadap Alam</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Permukiman biasanya menghadap ke sungai atau sumber air, mencerminkan <strong class="text-emerald-300">ketergantungan pada alam dan penghormatan terhadap sumber kehidupan</strong>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Material dan Teknik -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">05</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Material dan Teknik Konstruksi Tradisional</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Pembangunan Rumah Bubungan Lima menggunakan material alami yang tersedia di lingkungan sekitar, dengan teknik konstruksi yang telah disempurnakan selama berabad-abad.
+            </p>
+
+            <h4 class="text-xl font-serif font-bold text-white mt-6 mb-3">Material Utama</h4>
+            <div class="material-grid my-6">
+                <div class="material-item">
+                    <div class="text-3xl mb-2">🪵</div>
+                    <h5 class="text-white font-medium text-sm">Kayu</h5>
+                    <p class="text-gray-400 text-xs mt-1">Nangka, jati, meranti untuk struktur utama</p>
+                </div>
+                <div class="material-item">
+                    <div class="text-3xl mb-2">🎋</div>
+                    <h5 class="text-white font-medium text-sm">Bambu</h5>
+                    <p class="text-gray-400 text-xs mt-1">Untuk dinding dan lantai</p>
+                </div>
+                <div class="material-item">
+                    <div class="text-3xl mb-2">🌴</div>
+                    <h5 class="text-white font-medium text-sm">Ijuk</h5>
+                    <p class="text-gray-400 text-xs mt-1">Untuk atap rumah</p>
+                </div>
+                <div class="material-item">
+                    <div class="text-3xl mb-2">🪨</div>
+                    <h5 class="text-white font-medium text-sm">Batu Sungai</h5>
+                    <p class="text-gray-400 text-xs mt-1">Untuk pondasi</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 my-6">
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">◆</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Teknik Pasak dan Sambungan</h5>
+                            <p class="text-gray-400 text-sm font-light">Rumah dibangun <strong class="text-luxury-gold">tanpa paku besi</strong>, melainkan menggunakan sistem pasak dan sambungan kayu yang memungkinkan struktur "bergerak" dan beradaptasi dengan perubahan cuaca serta gempa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">◆</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Ritual Pembangunan</h5>
+                            <p class="text-gray-400 text-sm font-light">Setiap tahap pembangunan disertai ritual: pemilihan kayu di hutan, pemotongan pertama, pendirian tiang utama, hingga penyelesaian atap. Ritual ini bertujuan <strong class="text-luxury-gold">memohon keberkahan dan perlindungan</strong>.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">◆</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Gotong Royong (Berkolok)</h5>
+                            <p class="text-gray-400 text-sm font-light">Pembangunan rumah adalah aktivitas komunal. Seluruh warga desa berpartisipasi <strong class="text-luxury-gold">tanpa upah</strong>, diakhiri dengan jamuan bersama. Ini adalah manifestasi nyata nilai Berkolok.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Tantangan dan Pelestarian -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">06</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Tantangan dan Pelestarian di Era Modern</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Rumah Bubungan Lima menghadapi berbagai tantangan di era modern. Namun, berbagai upaya pelestarian dilakukan untuk memastikan warisan arsitektural ini tetap hidup:
+            </p>
+
+            <h4 class="text-xl font-serif font-bold text-white mt-6 mb-3">Tantangan Utama</h4>
+
+            <div class="space-y-3 my-4">
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Kelangkaan Material</h5>
+                            <p class="text-gray-400 text-sm font-light">Kayu berkualitas untuk struktur utama semakin langka akibat pembalakan liar dan alih fungsi hutan.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Biaya dan Perawatan</h5>
+                            <p class="text-gray-400 text-sm font-light">Biaya pembangunan dan perawatan rumah tradisional sangat tinggi, sehingga banyak yang beralih ke rumah modern.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Hilangnya Tukang Tradisional</h5>
+                            <p class="text-gray-400 text-sm font-light">Jumlah tukang yang menguasai teknik konstruksi tradisional semakin berkurang karena tidak ada regenerasi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Perubahan Gaya Hidup</h5>
+                            <p class="text-gray-400 text-sm font-light">Generasi muda lebih memilih rumah modern yang dianggap lebih praktis dan nyaman.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-xl font-serif font-bold text-white mt-6 mb-3">Strategi Pelestarian</h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="solution-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Museum dan Replika</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Pembangunan museum budaya dan replika Rumah Bubungan Lima sebagai pusat edukasi dan pariwisata.</p>
+                </div>
+
+                <div class="solution-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Dokumentasi Digital</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Perekaman detail arsitektur, teknik konstruksi, dan makna simbolis dalam format digital untuk arsip.</p>
+                </div>
+
+                <div class="solution-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Pelatihan Tukang</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Program pelatihan untuk generasi muda agar menguasai teknik konstruksi tradisional.</p>
+                </div>
+
+26
+                <div class="solution-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Adaptasi Material Modern</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Beberapa proyek menggunakan material modern (beton, baja) dengan tetap mempertahankan bentuk, ornamen, dan makna simbolis tradisional.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rangkuman -->
+        <section id="rangkuman" class="space-y-4 pt-8">
+            <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-emerald-400">
+                <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                    <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    Rangkuman Bab
+                </h3>
+                <p class="text-gray-300 leading-relaxed font-light text-justify">
+                    Bab ini telah menguraikan kekayaan arsitektur vernakular Rejang Lebong melalui <strong>Rumah Bubungan Lima</strong> — struktur yang memadukan filosofi hidup (<strong>lima bubungan</strong>: iman, ilmu, amal, adat, syarak), simbolisme (ukiran dan ornamen), tata ruang komunal (permukiman), teknik konstruksi tradisional (pasak dan sambungan), dan nilai <strong>Berkolok</strong>. Meskipun menghadapi tantangan di era modern, berbagai upaya pelestarian dilakukan melalui museum, dokumentasi, pelatihan, dan adaptasi material.
+                </p>
+            </div>
+        </section>
+
+        <!-- UJI FORMATIF SECTION -->
+        <section id="uji-formatif" class="pt-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 7</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-4 font-light">Arsitektur Vernakular: Rumah Adat Bubungan Lima</p>
+
+            <!-- Quiz Info -->
+            <div class="grid grid-cols-3 gap-3 max-w-2xl mx-auto mb-8">
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">5</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Soal</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">~15'</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Menit</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">100</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Skor Maks</div>
+                </div>
+            </div>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1: Lima Bubungan -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">01</span>
+                            </div>
+                            <h5 class="text-white font-medium">Lima Bubungan</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang arsitek modern yang mengamati Rumah Bubungan Lima bertanya kepada tetua adat: "Mengapa atap rumah ini memiliki lima bubungan? Bukankah satu bubungan saja sudah cukup untuk fungsi perlindungan dari hujan?" Tetua adat menjawab: "Anda melihatnya dari perspektif fungsional semata. Bagi kami, lima bubungan adalah peta kosmologis — ia merepresentasikan lima pilar kehidupan yang harus seimbang: iman, ilmu, amal, adat, dan syarak. Jika salah satu hilang, kehidupan menjadi timpang."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan tetua adat tersebut menunjukkan bahwa lima bubungan pada Rumah Bubungan Lima memiliki makna...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Fungsional semata — hanya untuk perlindungan dari hujan dan estetika visual</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Filosofis-kosmologis — melambangkan lima pilar kehidupan (iman, ilmu, amal, adat, syarak) yang harus seimbang untuk menciptakan kehidupan harmonis</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Ekonomis — menunjukkan kekayaan pemilik rumah</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Politis — sebagai simbol kekuasaan raja Rejang</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Teknis — untuk memudahkan konstruksi atap</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-1">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Tetua adat menekankan bahwa lima bubungan bukan sekadar fungsional, melainkan peta kosmologis yang merepresentasikan lima pilar kehidupan: iman, ilmu, amal, adat, dan syarak. Kelimanya harus seimbang untuk menciptakan kehidupan harmonis. Ini adalah makna filosofis-kosmologis yang mendalam.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 2: Teknik Pasak -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">02</span>
+                            </div>
+                            <h5 class="text-white font-medium">Teknik Pasak & Sambungan</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang insinyur sipil modern mengamati teknik konstruksi Rumah Bubungan Lima yang menggunakan sistem pasak dan sambungan kayu tanpa paku besi. Ia berkomentar: "Teknik ini kuno dan tidak efisien. Mengapa tidak menggunakan paku besi yang lebih cepat dan kuat?" Seorang tukang tradisional menjawab: "Anda salah memahami kekuatan. Rumah kami dibangun untuk 'hidup' bersama alam — ia perlu bergerak saat gempa, mengembang saat panas, dan menyusut saat dingin. Pasak kayu memberikan fleksibilitas yang tidak dimiliki paku besi. Rumah dengan paku besi kaku dan mudah retak saat gempa."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan tukang tradisional tersebut menunjukkan bahwa teknik pasak dan sambungan kayu memiliki keunggulan...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Lebih murah dan cepat dalam proses pembangunan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Memungkinkan struktur "bergerak" dan beradaptasi dengan perubahan cuaca serta gempa — memberikan fleksibilitas yang tidak dimiliki paku besi yang kaku</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Membuat rumah lebih berat dan kokoh secara permanen</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Hanya tradisi tanpa keunggulan teknis yang signifikan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Lebih mudah dipelajari oleh generasi muda</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-2">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Tukang tradisional menekankan keunggulan teknis sistem pasak: fleksibilitas untuk "bergerak" bersama alam — beradaptasi dengan gempa, panas, dan dingin. Paku besi membuat struktur kaku dan rentan retak. Ini menunjukkan kearifan teknis yang mendalam dari leluhur Rejang.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 3: Motif Tumbuh-tumbuhan -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">03</span>
+                            </div>
+                            <h5 class="text-white font-medium">Motif Tumbuh-tumbuhan</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang kritikus seni Barat yang mengamati ukiran motif daun dan sulur pada Rumah Bubungan Lima berkomentar: "Ukiran ini indah secara visual, tetapi tampaknya hanya dekorasi belaka — tidak ada makna yang dalam." Seorang budayawan Rejang menanggapi: "Anda membaca ukiran ini sebagai orang luar. Bagi kami, setiap sulur adalah doa, setiap daun adalah harapan. Motif tumbuh-tumbuhan mengingatkan kami bahwa seperti tanaman yang tumbuh dari tanah, manusia harus tetap berakar pada leluhur dan nilai-nilai luhur. Ukiran ini adalah 'teks visual' yang mengajarkan filsafat hidup."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan budayawan tersebut menunjukkan bahwa motif tumbuh-tumbuhan pada Rumah Bubungan Lima memiliki makna...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Dekoratif semata — hanya untuk memperindah tampilan visual rumah</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Filosofis-simbolis — melambangkan kesuburan, pertumbuhan, hubungan harmonis dengan alam, dan pengingat untuk tetap berakar pada leluhur serta nilai-nilai luhur</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Ekonomis — untuk meningkatkan nilai jual rumah di pasar</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Politis — sebagai simbol kekuasaan keluarga tertentu</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Pragmatis — untuk mengusir serangga dan hama</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-3">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Budayawan menekankan bahwa motif tumbuh-tumbuhan bukan sekadar dekorasi, melainkan "teks visual" yang mengandung makna filosofis-simbolis: kesuburan, pertumbuhan, hubungan harmonis dengan alam, dan pengingat untuk tetap berakar pada leluhur. Ini adalah filsafat hidup yang divisualkan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 4: Tata Letak Permukiman -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">04</span>
+                            </div>
+                            <h5 class="text-white font-medium">Tata Letak Permukiman</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang perencana kota modern yang mengamati tata letak permukiman tradisional Rejang berkomentar: "Penataan ini tidak efisien — mengapa rumah tetua adat diletakkan di tengah, dikelilingi rumah-rumah warga? Bukankah lebih praktis jika semua rumah berjajar rapi di pinggir jalan?" Seorang antropolog menanggapi: "Anda menerapkan logika kota modern yang individualistik. Dalam worldview Rejang, posisi tetua adat di tengah bukan tentang efisiensi, melainkan tentang kepemimpinan yang melayani, perlindungan komunal, dan nilai Berkolok. Rumah-rumah yang mengelilinginya adalah simbol kebersamaan dan hierarki sosial yang saling menopang."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan antropolog tersebut menunjukkan bahwa tata letak permukiman tradisional Rejang mencerminkan...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Logika efisiensi modern yang individualistik</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Worldview komunal Rejang — kepemimpinan yang melayani, perlindungan komunal, nilai Berkolok, dan hierarki sosial yang saling menopang</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Keterbatasan lahan yang memaksa penataan seperti itu</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Pengaruh arsitektur kolonial Belanda</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Kebijakan pemerintah daerah yang mengatur tata ruang</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-4">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Antropolog menekankan bahwa tata letak permukiman Rejang mencerminkan worldview komunal — bukan efisiensi modern yang individualistik. Posisi tetua adat di tengah melambangkan kepemimpinan yang melayani, rumah-rumah yang mengelilinginya adalah simbol kebersamaan dan nilai Berkolok.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 5: Strategi Pelestarian -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">05</span>
+                            </div>
+                            <h5 class="text-white font-medium">Strategi Pelestarian</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam sebuah diskusi tentang pelestarian Rumah Bubungan Lima, tiga pihak memberikan pandangan berbeda. Aktivis puritan: "Kita harus mempertahankan rumah adat persis seperti aslinya — gunakan kayu tradisional, teknik pasak, tanpa material modern sama sekali." Pengembang properti: "Rumah adat tidak relevan di era modern — lebih baik kita bangun rumah beton yang praktis dan murah." Seorang ahli konservasi budaya menanggapi: "Kedua pandangan itu ekstrem. Pelestarian yang efektif harus adaptif — kita bisa menggunakan material modern (beton, baja) untuk struktur, SEMENTARA tetap mempertahankan bentuk, ornamen, dan makna simbolis tradisional. Ini adalah keseimbangan antara preservasi dan keberlanjutan."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pendekatan ahli konservasi budaya tersebut mencerminkan strategi pelestarian yang...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Puritan — menolak semua bentuk modernisasi demi menjaga kemurnian</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Eliminatif — mengganti seluruh rumah adat dengan rumah modern</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Adaptif-selektif — memadukan material modern untuk struktur dengan tetap mempertahankan bentuk, ornamen, dan makna simbolis tradisional sebagai keseimbangan antara preservasi dan keberlanjutan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Pasif — membiarkan rumah adat runtuh secara alami</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Komersial — hanya membangun replika untuk tujuan pariwisata</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-5">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Ahli konservasi menolak dua ekstrem: puritan (menolak modernisasi) dan eliminatif (mengganti total). Ia mengusulkan pendekatan adaptif-selektif: menggunakan material modern untuk struktur, SEMENTARA mempertahankan bentuk, ornamen, dan makna simbolis tradisional. Ini adalah keseimbangan antara preservasi dan keberlanjutan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Periksa Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="toggleAllExplanations()" id="toggleBtn" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Tampilkan Pembahasan
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in overflow-y-auto">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-lg w-full text-center border border-luxury-gold/30 shadow-2xl my-8">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif Bab 7</h3>
+                    <p class="text-gray-400 text-sm mb-6">Arsitektur Vernakular: Rumah Adat Bubungan Lima</p>
+                    
+                    <!-- Progress Ring -->
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <svg class="progress-ring w-48 h-48">
+                            <circle class="text-luxury-700" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96"></circle>
+                            <circle id="progressCircle" class="progress-ring-circle text-luxury-gold" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96" stroke-dasharray="502.65" stroke-dashoffset="502.65"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div class="text-5xl font-bold gold-text" id="scoreDisplay">0</div>
+                            <div class="text-sm text-gray-400">dari 5 soal</div>
+                            <div class="text-lg text-luxury-gold mt-1" id="percentDisplay">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Message -->
+                    <div class="glass-card p-4 rounded-lg mb-6 text-left">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Umpan Balik</p>
+                        <p class="text-gray-300 text-sm font-light" id="scoreMessage">Klik tombol di bawah untuk melihat pembahasan setiap soal.</p>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="showAllExplanations(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Lihat Pembahasan</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Ulangi Kuis</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="6.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 6
+            </a>
+            <a href="8.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke UAS (Bab 8)
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+            <p class="mt-2">
+                <a href="mailto:aminpagarayu22@gmail.com" class="text-gray-500 hover:text-luxury-gold transition-colors text-sm">aminpagarayu22@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        // Handle visual selection of radio buttons
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                }
+            });
+
+            if (!allAnswered) {
+                alert('⚠️ Silakan jawab semua soal terlebih dahulu sebelum memeriksa hasil.');
+                return;
+            }
+
+            const percent = Math.round((score / totalQuestions) * 100);
+            
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('percentDisplay').textContent = percent + '%';
+            
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 80;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            
+            let message = "";
+            if (score === 5) {
+                message = "🌟 Sempurna! Anda telah memahami arsitektur vernakular Rejang dengan sangat baik — dari filosofi lima bubungan hingga strategi pelestarian adaptif. Selamat melanjutkan ke UAS!";
+            } else if (score >= 4) {
+                message = "✨ Luar biasa! Pemahaman Anda sangat baik. Tinjau pembahasan untuk soal yang kurang tepat.";
+            } else if (score >= 3) {
+                message = "👍 Bagus! Anda memahami konsep dasar, namun beberapa aspek perlu ditinjau kembali melalui pembahasan.";
+            } else if (score >= 2) {
+                message = "📚 Cukup. Disarankan untuk membaca ulang materi Bab 7 sebelum melanjutkan ke UAS.";
+            } else {
+                message = "🔄 Anda perlu mempelajari ulang materi Bab 7 secara menyeluruh. Silakan baca kembali materi sebelum mengulang kuis.";
+            }
+            document.getElementById('scoreMessage').textContent = message;
+            
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function toggleAllExplanations() {
+            const explanations = document.querySelectorAll('.explanation-box');
+            const toggleBtn = document.getElementById('toggleBtn');
+            const anyHidden = Array.from(explanations).some(exp => !exp.classList.contains('show'));
+            
+            explanations.forEach(exp => {
+                if (anyHidden) {
+                    exp.classList.add('show');
+                } else {
+                    exp.classList.remove('show');
+                }
+            });
+            
+            toggleBtn.textContent = anyHidden ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+        }
+
+        function showAllExplanations() {
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.add('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Sembunyikan Pembahasan';
+            
+            setTimeout(() => {
+                document.getElementById('explanation-1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.remove('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Tampilkan Pembahasan';
+            
+            const circle = document.getElementById('progressCircle');
+            circle.style.strokeDashoffset = 502.65;
+            
+            document.getElementById('uji-formatif').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 1: Pengantar Filsafat dan Estetika Budaya Rejang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-number {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        .scope-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .scope-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .scope-card:hover::before {
+            left: 100%;
+        }
+        .scope-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .aesthetic-item {
+            border-left: 3px solid #D4AF37;
+            transition: all 0.3s ease;
+        }
+        .aesthetic-item:hover {
+            border-left-width: 6px;
+            padding-left: 1.5rem;
+        }
+        .quote-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+        .case-narrative {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+        }
+        .explanation-box {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease, margin 0.5s ease;
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid #10b981;
+        }
+        .explanation-box.show {
+            max-height: 500px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .hots-badge {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        .quiz-info-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#rangkuman" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Rangkuman</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="2.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 2 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Bab 1 • Kesenian Budaya Rejang Lebong
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight text-white mb-4">
+            Pengantar <span class="gold-text">Filsafat dan Estetika</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Budaya Rejang: Landasan Filosofis, Ruang Lingkup, dan Nilai Estetika Kesenian Tradisional
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami landasan filosofis kesenian tradisional masyarakat Rejang Lebong.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menginternalisasi nilai <em>Berkolok</em> sebagai manifestasi ikatan sosial-spiritual.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis empat elemen kunci estetika budaya Rejang.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memetakan ruang lingkup kajian kesenian Rejang Lebong secara komprehensif.</span></li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Pendahuluan -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">01</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Pendahuluan</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Kabupaten Rejang Lebong, yang berpusat di Kota Curup, Provinsi Bengkulu, merupakan salah satu kawasan yang kaya akan warisan budaya di Pulau Sumatera. Masyarakat Rejang memiliki sistem nilai, kepercayaan, dan ekspresi seni yang telah diwariskan secara turun-temurun. Memahami kesenian Rejang Lebong tidak cukup hanya dengan melihat bentuk fisiknya, tetapi juga harus menyelami filosofi yang melandasinya, seperti semangat <strong class="text-luxury-gold">"Berkolok"</strong> (gotong royong) dan harmoni dengan alam.
+            </p>
+        </section>
+
+        <!-- Section 2: Konsep Dasar Berkolok -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">02</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Konsep Dasar: "Berkolok" dan Nilai Kebersamaan</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Dalam filosofi masyarakat Rejang, <strong class="text-luxury-gold">Berkolok</strong> bukan sekadar istilah untuk kerja bakti, melainkan sebuah manifestasi dari ikatan sosial yang kuat. Nilai ini tercermin dalam hampir setiap aspek kesenian dan upacara adat, mulai dari persiapan pernikahan, pembangunan rumah adat (<em>Bubungan Lima</em>), hingga pelaksanaan festival budaya. Estetika dalam budaya Rejang sangat menekankan pada keseimbangan antara individu dan komunitas.
+            </p>
+            <div class="quote-box p-6 rounded-lg my-4">
+                <p class="text-luxury-goldLight font-serif text-lg pl-8">
+                    Seni bukan hanya untuk dipandang, tetapi untuk mengikat tali persaudaraan dan melestarikan identitas leluhur.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 3: Estetika dalam Seni Tradisi Rejang -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">03</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Estetika dalam Seni Tradisi Rejang</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Estetika budaya Rejang dapat diamati melalui beberapa elemen kunci yang saling melengkapi:
+            </p>
+
+            <div class="space-y-4 my-6">
+                <!-- Elemen 1 -->
+                <div class="aesthetic-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"></path></svg>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Simbolisme Aksara Kaganga</h5>
+                            <p class="text-gray-400 text-sm font-light">Setiap goresan huruf memiliki makna filosofis yang dalam, mencerminkan kearifan lokal dan sistem pengetahuan tradisional.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elemen 2 -->
+                <div class="aesthetic-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Gerak Tari yang Sakral</h5>
+                            <p class="text-gray-400 text-sm font-light">Seperti Tari Andun dan Tari Kejei, yang tidak hanya indah secara visual, tetapi juga sarat dengan doa dan penghormatan kepada alam serta pencipta.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elemen 3 -->
+                <div class="aesthetic-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Ornamen Arsitektur</h5>
+                            <p class="text-gray-400 text-sm font-light">Ukiran pada Rumah Bubungan Lima yang tidak hanya berfungsi dekoratif, tetapi juga sebagai penanda status sosial dan perlindungan spiritual.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Elemen 4 -->
+                <div class="aesthetic-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Harmoni Kosmologis</h5>
+                            <p class="text-gray-400 text-sm font-light">Setiap karya seni mencerminkan keseimbangan antara manusia, alam, dan Yang Ilahi — prinsip yang menjadi inti estetika Rejang.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Ruang Lingkup Kajian -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">04</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Ruang Lingkup Kajian</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Buku ini mengkaji kesenian budaya Rejang Lebong secara komprehensif melalui sepuluh bab yang saling berkaitan:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="scope-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-luxury-gold text-2xl">◆</span>
+                        <h5 class="text-white font-medium">Dimensi Filosofis</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Memahami landasan pemikiran dan nilai-nilai yang mendasari setiap bentuk kesenian.</p>
+                </div>
+
+                <div class="scope-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-luxury-gold text-2xl">◆</span>
+                        <h5 class="text-white font-medium">Dimensi Historis</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Menelusuri akar peradaban dan proses perkembangan budaya Rejang dari masa ke masa.</p>
+                </div>
+
+                <div class="scope-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-luxury-gold text-2xl">◆</span>
+                        <h5 class="text-white font-medium">Dimensi Estetis</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Menganalisis keindahan, simbolisme, dan makna di balik setiap karya seni.</p>
+                </div>
+
+                <div class="scope-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-luxury-gold text-2xl">◆</span>
+                        <h5 class="text-white font-medium">Dimensi Fungsional</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Memahami peran kesenian dalam kehidupan sosial, spiritual, dan kultural masyarakat.</p>
+                </div>
+
+                <div class="scope-card rounded-xl p-5 md:col-span-2">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-luxury-gold text-2xl">◆</span>
+                        <h5 class="text-white font-medium">Dimensi Pelestarian</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Mengkaji tantangan dan strategi melestarikan warisan budaya di era modern.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rangkuman -->
+        <section id="rangkuman" class="space-y-4 pt-8">
+            <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-emerald-400">
+                <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                    <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    Rangkuman Bab
+                </h3>
+                <p class="text-gray-300 leading-relaxed font-light text-justify">
+                    Bab ini telah membahas landasan filosofis kesenian Rejang Lebong, menekankan bahwa setiap bentuk seni adalah cerminan dari nilai kebersamaan (<em>Berkolok</em>), spiritualitas, dan identitas masyarakat. Pemahaman ini menjadi fondasi penting sebelum mendalami bentuk-bentuk kesenian spesifik pada bab-bab selanjutnya.
+                </p>
+            </div>
+        </section>
+
+        <!-- UJI FORMATIF SECTION -->
+        <section id="uji-formatif" class="pt-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 1</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-4 font-light">Pengantar Filsafat dan Estetika Budaya Rejang</p>
+
+            <!-- Quiz Info -->
+            <div class="grid grid-cols-3 gap-3 max-w-2xl mx-auto mb-8">
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">5</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Soal</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">~15'</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Menit</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">100</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Skor Maks</div>
+                </div>
+            </div>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1: Konsep Berkolok -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">01</span>
+                            </div>
+                            <h5 class="text-white font-medium">Konsep Berkolok</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam sebuah diskusi akademik, seorang mahasiswa menyatakan: "Nilai Berkolok dalam budaya Rejang pada dasarnya sama dengan gotong royong di daerah lain di Indonesia." Seorang dosen antropologi menanggapi: "Pernyataan itu mengandung kebenaran permukaan, tetapi mengabaikan dimensi yang membuat Berkolok unik. Gotong royong umumnya bersifat pragmatis — bekerja bersama untuk menyelesaikan tugas. Berkolok melampaui itu: ia adalah manifestasi dari pandangan hidup bahwa individu tidak berarti tanpa komunitas, dan komunitas tidak lengkap tanpa dimensi spiritual."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Berdasarkan tanggapan dosen tersebut, perbedaan mendasar antara Berkolok dan gotong royong biasa terletak pada...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Berkolok hanya dilakukan oleh masyarakat Rejang, sedangkan gotong royong dilakukan oleh seluruh Nusantara</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Berkolok memadukan dimensi pragmatis, sosial, dan spiritual sebagai satu kesatuan pandangan hidup, bukan sekadar kerja bersama</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Berkolok tidak melibatkan kerja fisik, hanya doa bersama</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Berkolok bersifat wajib dan ada sanksi hukum jika tidak berpartisipasi</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Berkolok hanya dilakukan dalam konteks pembangunan rumah adat</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-1">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Dosen menekankan bahwa <em>Berkolok</em> melampaui aspek pragmatis gotong royong — ia menyatukan dimensi sosial dan spiritual sebagai pandangan hidup (ontologis), bukan sekadar aktivitas kerja.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 2: Estetika Rejang -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="d">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">02</span>
+                            </div>
+                            <h5 class="text-white font-medium">Estetika Rejang</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang kurator museum seni modern memutuskan memajang ukiran tradisional Rejang sebagai "karya seni abstrak" di galeri kontemporer. Ia memberikan label: "Ornamen Dekoratif, Abad ke-19, Tidak Diketahui Penciptanya." Seorang budayawan Rejang memprotes: "Anda telah merampas makna karya ini. Ukiran ini bukan sekadar bentuk abstrak — ia adalah doa yang divisualkan, penanda status sosial, dan peta kosmologi leluhur kami."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Protes budayawan tersebut mengkritik pendekatan kurator yang menerapkan...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Pendekatan etnografis yang terlalu mendalam</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Pendekatan historis yang terlalu ketat pada fakta</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Pendekatan spiritual yang mengabaikan aspek visual</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Pendekatan formalis-estetis yang memisahkan bentuk dari konteks budaya, makna, dan fungsi aslinya</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Pendekatan komersial yang terlalu mengutamakan nilai jual</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-2">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Kurator memperlakukan ukiran sebagai "bentuk abstrak" murni — ini adalah pendekatan formalis yang memisahkan bentuk dari konteks budayanya. Budayawan mengkritik reduksi makna ini.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 3: Simbolisme Aksara -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">03</span>
+                            </div>
+                            <h5 class="text-white font-medium">Simbolisme Aksara</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam materi Bab 1 disebutkan bahwa salah satu elemen kunci estetika budaya Rejang adalah Simbolisme Aksara Kaganga — di mana setiap goresan huruf memiliki makna filosofis yang dalam, mencerminkan kearifan lokal dan sistem pengetahuan tradisional. Seorang peneliti menyimpulkan: "Aksara Kaganga bukan sekadar alat komunikasi, melainkan artefak kognitif yang merekam cara berpikir masyarakat Rejang."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Konsep "artefak kognitif" dalam kesimpulan peneliti tersebut bermakna bahwa Aksara Kaganga...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Adalah benda purba yang tidak lagi relevan di era modern</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Hanya digunakan untuk tujuan praktis sehari-hari tanpa makna mendalam</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Merupakan manifestasi fisik dari sistem berpikir, nilai, dan worldview masyarakat Rejang</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Tidak memiliki nilai intelektual yang signifikan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Merupakan produk impor dari budaya asing yang diadaptasi</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-3">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> "Artefak kognitif" = benda fisik yang merekam cara berpikir. Peneliti menekankan bahwa struktur aksara mencerminkan pola pikir dan worldview masyarakat — ini adalah manifestasi intelektual dan kultural.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 4: Ornamen Arsitektur -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">04</span>
+                            </div>
+                            <h5 class="text-white font-medium">Ornamen Arsitektur</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam materi Bab 1 disebutkan bahwa Ornamen Arsitektur pada Rumah Bubungan Lima tidak hanya berfungsi dekoratif, tetapi juga sebagai penanda status sosial dan perlindungan spiritual. Seorang arsitek modern yang mengamati ukiran tersebut berkomentar: "Ukiran ini sangat rumit dan indah, tetapi saya tidak mengerti maknanya." Seorang tetua adat menjawab: "Setiap garis adalah doa, setiap lekukan adalah penanda status, dan setiap simetri adalah cerminan keseimbangan kosmos."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan tetua adat tersebut menunjukkan bahwa ornamen arsitektur Rejang memiliki fungsi...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Dekoratif semata untuk memperindah bangunan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Ekonomis — meningkatkan nilai jual properti</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Multidimensi — sebagai doa, penanda status sosial, dan cerminan keseimbangan kosmos secara simultan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Struktural — sebagai penopang fisik bangunan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Hiburan — untuk menarik perhatian wisatawan</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-4">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Tetua menyebutkan tiga fungsi sekaligus: doa (spiritual), penanda status (sosial), dan cerminan kosmos (filosofis). Ini menunjukkan fungsi multidimensi yang holistik.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 5: Harmoni Kosmologis -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">05</span>
+                            </div>
+                            <h5 class="text-white font-medium">Harmoni Kosmologis</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam materi Bab 1 disebutkan bahwa Harmoni Kosmologis merupakan salah satu elemen kunci estetika Rejang, di mana setiap karya seni mencerminkan keseimbangan antara manusia, alam, dan Yang Ilahi. Seorang filsuf budaya menyatakan: "Dalam budaya Rejang, keindahan tidak pernah berdiri sendiri. Ia selalu terikat pada kebenaran (keselarasan dengan nilai adat), kebaikan (manfaat bagi komunitas), dan kesakralan (hubungan dengan Yang Ilahi)."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan filsuf tersebut menunjukkan bahwa estetika budaya Rejang bersifat...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Hedonistik — mengutamakan kenikmatan visual semata</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Holistik-integratif — menyatukan keindahan, kebenaran, kebaikan, dan kesakralan dalam satu kesatuan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Individualistik — keindahan ditentukan oleh selera pribadi</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Pragmatis — keindahan hanya bernilai jika menghasilkan keuntungan ekonomi</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Universalis — keindahan Rejang sama dengan keindahan di seluruh dunia</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-5">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Filsuf menekankan penyatuan empat dimensi (keindahan, kebenaran, kebaikan, kesakralan) — ini adalah pendekatan holistik-integratif, bukan reduksionis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Periksa Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="toggleAllExplanations()" id="toggleBtn" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Tampilkan Pembahasan
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in overflow-y-auto">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-lg w-full text-center border border-luxury-gold/30 shadow-2xl my-8">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif Bab 1</h3>
+                    <p class="text-gray-400 text-sm mb-6">Pengantar Filsafat dan Estetika Budaya Rejang</p>
+                    
+                    <!-- Progress Ring -->
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <svg class="progress-ring w-48 h-48">
+                            <circle class="text-luxury-700" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96"></circle>
+                            <circle id="progressCircle" class="progress-ring-circle text-luxury-gold" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96" stroke-dasharray="502.65" stroke-dashoffset="502.65"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div class="text-5xl font-bold gold-text" id="scoreDisplay">0</div>
+                            <div class="text-sm text-gray-400">dari 5 soal</div>
+                            <div class="text-lg text-luxury-gold mt-1" id="percentDisplay">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Message -->
+                    <div class="glass-card p-4 rounded-lg mb-6 text-left">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Umpan Balik</p>
+                        <p class="text-gray-300 text-sm font-light" id="scoreMessage">Klik tombol di bawah untuk melihat pembahasan setiap soal.</p>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="showAllExplanations(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Lihat Pembahasan</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Ulangi Kuis</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="index.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                Kembali ke Beranda
+            </a>
+            <a href="2.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 2
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+            <p class="mt-2">
+                <a href="mailto:aminpagarayu22@gmail.com" class="text-gray-500 hover:text-luxury-gold transition-colors text-sm">aminpagarayu22@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        // Handle visual selection of radio buttons
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                // Remove selected class from all options in this question
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                // Add selected class to clicked option
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                }
+            });
+
+            if (!allAnswered) {
+                alert('⚠️ Silakan jawab semua soal terlebih dahulu sebelum memeriksa hasil.');
+                return;
+            }
+
+            // Calculate percentage
+            const percent = Math.round((score / totalQuestions) * 100);
+            
+            // Update modal
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('percentDisplay').textContent = percent + '%';
+            
+            // Animate progress ring
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 80;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            
+            // Feedback message
+            let message = "";
+            if (score === 5) {
+                message = "🌟 Sempurna! Anda telah memahami filosofi dan estetika budaya Rejang dengan sangat baik. Lanjutkan ke Bab 2!";
+            } else if (score >= 4) {
+                message = "✨ Luar biasa! Pemahaman Anda sangat baik. Tinjau pembahasan untuk soal yang kurang tepat.";
+            } else if (score >= 3) {
+                message = "👍 Bagus! Anda memahami konsep dasar, namun beberapa aspek perlu ditinjau kembali melalui pembahasan.";
+            } else if (score >= 2) {
+                message = "📚 Cukup. Disarankan untuk membaca ulang materi Bab 1 sebelum melanjutkan.";
+            } else {
+                message = "🔄 Anda perlu mempelajari ulang materi Bab 1 secara menyeluruh. Silakan baca kembali materi sebelum mengulang kuis.";
+            }
+            document.getElementById('scoreMessage').textContent = message;
+            
+            // Show modal
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function toggleAllExplanations() {
+            const explanations = document.querySelectorAll('.explanation-box');
+            const toggleBtn = document.getElementById('toggleBtn');
+            const anyHidden = Array.from(explanations).some(exp => !exp.classList.contains('show'));
+            
+            explanations.forEach(exp => {
+                if (anyHidden) {
+                    exp.classList.add('show');
+                } else {
+                    exp.classList.remove('show');
+                }
+            });
+            
+            toggleBtn.textContent = anyHidden ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+        }
+
+        function showAllExplanations() {
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.add('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Sembunyikan Pembahasan';
+            
+            // Scroll to first explanation
+            setTimeout(() => {
+                document.getElementById('explanation-1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.remove('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Tampilkan Pembahasan';
+            
+            // Reset progress ring
+            const circle = document.getElementById('progressCircle');
+            circle.style.strokeDashoffset = 502.65;
+            
+            // Scroll to quiz section
+            document.getElementById('uji-formatif').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

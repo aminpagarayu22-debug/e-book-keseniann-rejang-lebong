@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 4: Seni Pertunjukan - Tari Kejei, Andun, dan Tradisi Lisan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-number {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        .dance-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .dance-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .dance-card:hover::before {
+            left: 100%;
+        }
+        .dance-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .feature-item {
+            border-left: 3px solid #D4AF37;
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            border-left-width: 6px;
+            padding-left: 1.5rem;
+        }
+        .quote-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+        .pantun-box {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            position: relative;
+        }
+        .pantun-box::before {
+            content: '🎭';
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 2rem;
+            font-style: normal;
+        }
+        .case-narrative {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+        }
+        .explanation-box {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease, margin 0.5s ease;
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid #10b981;
+        }
+        .explanation-box.show {
+            max-height: 500px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .hots-badge {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        .quiz-info-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+        .oral-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s ease;
+        }
+        .oral-card:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-3px);
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        .comparison-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .comparison-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#rangkuman" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Rangkuman</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="5.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">UTS →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Bab 4 • Kesenian Budaya Rejang Lebong
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight text-white mb-4">
+            Seni <span class="gold-text">Pertunjukan</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Tari Kejei, Tari Andun, dan Kekayaan Tradisi Lisan Masyarakat Rejang
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis fungsi multidimensi seni pertunjukan dalam masyarakat Rejang (spiritual, sosial, edukatif).</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Membedakan karakteristik Tari Kejei (sakral) dan Tari Andun (pergaulan) secara komprehensif.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengidentifikasi tiga bentuk tradisi lisan: pantun, cerita rakyat, dan mantra beserta fungsinya.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengevaluasi makna filosofis dalam pantun Rejang dan tradisi lisan lainnya.</span></li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Pengantar Seni Pertunjukan -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">01</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Pengantar Seni Pertunjukan Rejang</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Seni pertunjukan dalam budaya Rejang Lebong tidak hanya berfungsi sebagai hiburan, tetapi juga sebagai <strong class="text-luxury-gold">media komunikasi spiritual, pelestarian nilai-nilai adat, dan penguatan ikatan sosial</strong>. Setiap gerakan tari dan lantunan tradisi lisan memiliki makna filosofis yang dalam, mencerminkan hubungan harmonis antara manusia, alam, dan Sang Pencipta.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Dalam perspektif antropologi budaya, seni pertunjukan Rejang adalah <em>total social fact</em> — sebuah fenomena yang sekaligus menyentuh dimensi religius, estetis, ekonomi, dan politik masyarakat. Memisahkannya ke dalam satu kategori tunggal (misalnya "hiburan" saja) adalah reduksi yang mengabaikan kompleksitas maknanya.
+            </p>
+
+            <div class="quote-box p-6 rounded-lg my-4">
+                <p class="text-luxury-goldLight font-serif text-lg pl-8">
+                    Tari bukan sekadar gerak, melainkan doa yang terwujud dalam ritme dan harmoni.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Tari Kejei -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">02</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Tari Kejei: Tarian Sakral Upacara Adat</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                <strong class="text-luxury-gold">Tari Kejei</strong> merupakan salah satu tarian paling sakral dalam masyarakat Rejang. Tarian ini biasanya ditampilkan dalam upacara adat tertentu, seperti upacara bersih desa, syukuran panen, atau ritual tolak bala. Tari Kejei memiliki ciri khas yang membedakannya dari tari lainnya:
+            </p>
+
+            <div class="space-y-4 my-6">
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">I</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Gerakan yang Sakral</h5>
+                            <p class="text-gray-400 text-sm font-light">Gerakan tari Kejei cenderung lambat, penuh penghayatan, dan mengikuti irama alat musik tradisional seperti gendang dan serunai. Setiap gerakan memiliki makna simbolis yang dalam.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">II</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Busana Adat</h5>
+                            <p class="text-gray-400 text-sm font-light">Penari mengenakan busana tradisional Rejang dengan ornamen khas, termasuk selendang, mahkota, dan perhiasan emas yang melambangkan status spiritual.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">III</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Fungsi Spiritual</h5>
+                            <p class="text-gray-400 text-sm font-light">Tari Kejei dipercaya sebagai media untuk menyampaikan doa kepada leluhur dan memohon keberkahan bagi komunitas. Ia adalah jembatan antara dunia manusia dan dunia spiritual.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">IV</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Pelaksanaan Terbatas</h5>
+                            <p class="text-gray-400 text-sm font-light">Ditampilkan oleh penari perempuan dalam jumlah ganjil (biasanya 3, 5, atau 7 orang) di tempat yang dianggap suci. Tidak sembarang orang bisa menonton atau berpartisipasi.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Tari Andun -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">03</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Tari Andun: Tari Pergaulan dan Hiburan</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Berbeda dengan Tari Kejei yang sakral, <strong class="text-luxury-gold">Tari Andun</strong> lebih bersifat sebagai tari pergaulan dan hiburan rakyat. Tarian ini biasanya ditampilkan dalam acara-acara perayaan seperti pernikahan adat, festival budaya, atau penyambutan tamu kehormatan.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="dance-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">◆</span>
+                        </div>
+                        <h5 class="text-white font-medium">Gerakan Dinamis</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Lebih lincah dan ceria dibandingkan Tari Kejei, mencerminkan kegembiraan dan kebersamaan dalam komunitas.</p>
+                </div>
+
+                <div class="dance-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">◆</span>
+                        </div>
+                        <h5 class="text-white font-medium">Interaktif</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Penari sering mengajak penonton untuk ikut menari, menciptakan suasana yang meriah dan inklusif.</p>
+                </div>
+
+                <div class="dance-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">◆</span>
+                        </div>
+                        <h5 class="text-white font-medium">Musik Tradisional</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Menggunakan alat musik seperti kulintang, gendang, dan serunai dengan tempo yang lebih cepat dan energik.</p>
+                </div>
+
+                <div class="dance-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">◆</span>
+                        </div>
+                        <h5 class="text-white font-medium">Simbol Kerukunan</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Tari Andun menjadi simbol persatuan dan kerukunan masyarakat Rejang, memperkuat ikatan sosial.</p>
+                </div>
+            </div>
+
+            <!-- Tabel Perbandingan -->
+            <div class="glass-card rounded-lg overflow-hidden my-6">
+                <div class="p-4 border-b border-white/5">
+                    <h4 class="text-luxury-gold font-medium flex items-center gap-2">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                        Perbandingan Tari Kejei dan Tari Andun
+                    </h4>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="comparison-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Aspek</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Tari Kejei</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Tari Andun</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr>
+                                <td class="p-4 font-medium text-white">Sifat</td>
+                                <td class="p-4">Sakral, spiritual</td>
+                                <td class="p-4">Hiburan, pergaulan</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Gerakan</td>
+                                <td class="p-4">Lambat, penuh penghayatan</td>
+                                <td class="p-4">Lincah, dinamis, ceria</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Penari</td>
+                                <td class="p-4">Perempuan, jumlah ganjil (3/5/7)</td>
+                                <td class="p-4">Campuran, jumlah fleksibel</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Tempat</td>
+                                <td class="p-4">Tempat suci, terbatas</td>
+                                <td class="p-4">Ruang terbuka, publik</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Penonton</td>
+                                <td class="p-4">Terbatas, tidak boleh sembarang orang</td>
+                                <td class="p-4">Terbuka, penonton bisa ikut menari</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Fungsi Utama</td>
+                                <td class="p-4">Media doa, ritual tolak bala</td>
+                                <td class="p-4">Simbol kerukunan, perayaan</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Tradisi Lisan -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">04</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Tradisi Lisan: Pantun, Cerita Rakyat, dan Mantra</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Selain seni tari, masyarakat Rejang juga kaya akan <strong class="text-luxury-gold">tradisi lisan</strong> yang diwariskan secara turun-temurun. Tradisi lisan ini berfungsi sebagai media pendidikan, hiburan, dan pelestarian nilai-nilai budaya. Berbeda dengan tradisi tertulis, tradisi lisan hidup dalam performa — ia bukan sekadar teks, melainkan peristiwa komunikatif yang melibatkan penutur, pendengar, dan konteks.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                <div class="oral-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">🎤</span>
+                        </div>
+                        <h5 class="text-white font-medium">Pantun Rejang</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Ditampilkan dalam acara adat, terutama saat berbalas pantun antara keluarga pengantin. Mengandung nasihat, doa, dan ungkapan perasaan.</p>
+                </div>
+
+                <div class="oral-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">📖</span>
+                        </div>
+                        <h5 class="text-white font-medium">Cerita Rakyat</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Legenda Danau Tes, Cerita Bukit Kaba, dan Kisah Para Datuk menjadi media untuk mengajarkan nilai moral dan sejarah.</p>
+                </div>
+
+                <div class="oral-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">🔮</span>
+                        </div>
+                        <h5 class="text-white font-medium">Mantra & Doa Adat</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Digunakan oleh tetua adat dalam ritual pengobatan tradisional, upacara tolak bala, atau doa keselamatan dalam bahasa Rejang kuno.</p>
+                </div>
+            </div>
+
+            <!-- Contoh Pantun -->
+            <div class="pantun-box p-6 rounded-lg my-6">
+                <p class="text-purple-200 text-center text-lg leading-relaxed mb-2">
+                    Pisang emas dibawa berlayar,<br>
+                    Masak sebiji di atas peti.<br>
+                    Hutang emas boleh dibayar,<br>
+                    Hutang budi dibawa mati.
+                </p>
+                <p class="text-gray-400 text-sm italic text-center mt-4">— Pantun Rejang tentang nilai budi yang melampaui materi</p>
+            </div>
+
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Pantun di atas mengandung makna filosofis yang dalam: <strong>emas (materi) dapat dibayar kembali, tetapi budi (kebaikan, jasa) memiliki nilai yang abadi dan tak tergantikan</strong>. Ini mencerminkan pandangan hidup masyarakat Rejang yang menempatkan nilai-nilai moral dan sosial di atas kepentingan material.
+            </p>
+        </section>
+
+        <!-- Rangkuman -->
+        <section id="rangkuman" class="space-y-4 pt-8">
+            <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-emerald-400">
+                <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                    <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    Rangkuman Bab
+                </h3>
+                <p class="text-gray-300 leading-relaxed font-light text-justify">
+                    Bab ini telah membahas kekayaan seni pertunjukan Rejang Lebong, mulai dari <strong>Tari Kejei yang sakral dan spiritual</strong>, <strong>Tari Andun yang dinamis dan interaktif</strong>, hingga <strong>tradisi lisan seperti pantun, cerita rakyat, dan mantra</strong>. Setiap bentuk seni pertunjukan ini memiliki fungsi multidimensi — spiritual, sosial, edukatif, dan hiburan — yang memperkuat identitas budaya Rejang. Pemahaman terhadap perbedaan mendasar antara tari sakral dan tari hiburan penting untuk mengapresiasi konteks pertunjukan secara tepat.
+                </p>
+            </div>
+        </section>
+
+        <!-- UJI FORMATIF SECTION -->
+        <section id="uji-formatif" class="pt-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 4</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-4 font-light">Seni Pertunjukan: Tari Kejei, Andun, dan Tradisi Lisan</p>
+
+            <!-- Quiz Info -->
+            <div class="grid grid-cols-3 gap-3 max-w-2xl mx-auto mb-8">
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">5</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Soal</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">~15'</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Menit</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">100</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Skor Maks</div>
+                </div>
+            </div>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1: Fungsi Tari Kejei -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">01</span>
+                            </div>
+                            <h5 class="text-white font-medium">Fungsi Tari Kejei</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang antropolog Barat yang mengamati Tari Kejei dalam upacara bersih desa menyimpulkan: "Tari ini menarik secara visual, tetapi tampaknya hanya berfungsi sebagai hiburan untuk menghibur warga yang hadir." Seorang tetua adat Rejang menanggapi dengan tegas: "Kesimpulan Anda keliru besar. Tari Kejei bukan tontonan — ia adalah DOA yang divisualkan. Ketika penari bergerak lambat dengan penuh penghayatan, ia sedang berkomunikasi dengan leluhur dan memohon keberkahan bagi seluruh komunitas. Jika Anda hanya melihatnya sebagai hiburan, Anda telah mereduksi makna sakralnya."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan tetua adat tersebut mengkritik pandangan antropolog yang bersifat...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Spiritualis — terlalu menekankan aspek mistis tari</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Reduksionis-instrumental — mereduksi Tari Kejei menjadi sekadar hiburan visual, mengabaikan fungsi spiritualnya sebagai media doa dan komunikasi dengan leluhur</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Kulturalis — terlalu mengagungkan budaya lokal</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Historis — terlalu fokus pada asal-usul tari</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Komparatif — terlalu banyak membandingkan dengan tari daerah lain</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-1">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Tetua adat mengkritik reduksi Tari Kejei menjadi "hiburan visual" — ini adalah pandangan reduksionis-instrumental. Fungsi utama Tari Kejei adalah spiritual: sebagai media doa, komunikasi dengan leluhur, dan permohonan keberkahan. Mengabaikannya berarti mereduksi makna sakral tari.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 2: Perbedaan Kejei vs Andun -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">02</span>
+                            </div>
+                            <h5 class="text-white font-medium">Perbedaan Kejei vs Andun</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang pengarah acara pernikahan adat Rejang diminta memilih tarian untuk ditampilkan dalam upacara tolak bala sebelum resepsi. Ia bingung antara Tari Kejei dan Tari Andun. Seorang penasehat adat memberikan saran: "Untuk upacara tolak bala yang sakral, Anda harus memilih tari yang sesuai dengan konteks spiritualnya. Jangan sampai salah pilih — konsekuensinya bukan hanya estetis, tetapi juga menyangkut keberkahan ritual."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Berdasarkan saran penasehat adat tersebut, tarian yang PALING TEPAT untuk upacara tolak bala adalah...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Tari Kejei — karena bersifat sakral, spiritual, dan berfungsi sebagai media doa serta tolak bala dalam upacara adat</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Tari Andun — karena lebih meriah dan dapat melibatkan banyak penonton</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Keduanya sama-sama cocok karena tidak ada perbedaan mendasar</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Tidak perlu menampilkan tari sama sekali dalam upacara tolak bala</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Tari modern yang lebih sesuai dengan selera generasi muda</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-2">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Upacara tolak bala bersifat sakral dan spiritual — memerlukan tari yang sesuai konteksnya. Tari Kejei adalah tari sakral yang berfungsi sebagai media doa dan tolak bala. Tari Andun, meskipun indah, lebih bersifat hiburan dan pergaulan — tidak tepat untuk konteks ritual sakral.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 3: Tradisi Lisan vs Aksara -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">03</span>
+                            </div>
+                            <h5 class="text-white font-medium">Tradisi Lisan vs Aksara</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang peneliti literasi menyatakan: "Tradisi lisan seperti pantun dan cerita rakyat Rejang lebih inferior dibandingkan Aksara Kaganga karena tidak permanen — ia bisa berubah atau punah setiap kali dituturkan. Sebaliknya, aksara yang dituliskan pada bambu atau logam bersifat tetap dan dapat diwariskan secara utuh." Seorang ahli folklor menanggapi: "Kesimpulan Anda mengabaikan karakteristik fundamental tradisi lisan. Ia bukan inferior — ia hanya berbeda. Tradisi lisan bersifat performatif, dinamis, dan hidup dalam interaksi. Ia bukan 'teks mati', melainkan 'peristiwa hidup' yang beradaptasi dengan konteks setiap pertunjukan."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan ahli folklor tersebut menunjukkan bahwa tradisi lisan...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Memang inferior karena tidak dapat diwariskan secara utuh seperti aksara</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Bukan inferior, hanya berbeda — bersifat performatif, dinamis, dan hidup dalam interaksi (peristiwa hidup), bukan sekadar teks mati seperti aksara</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Harus segera ditranskripsikan ke dalam aksara agar tidak punah</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Tidak memiliki nilai intelektual yang signifikan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Lebih unggul daripada aksara karena lebih mudah diingat</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-3">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Ahli folklor menekankan bahwa tradisi lisan bukan inferior — ia hanya berbeda secara ontologis. Tradisi lisan bersifat performatif dan dinamis (peristiwa hidup), sedangkan aksara bersifat tekstual dan statis (teks mati). Keduanya memiliki nilai dan fungsi yang berbeda, tidak bisa dibandingkan secara hierarkis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 4: Makna Filosofis Pantun -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">04</span>
+                            </div>
+                            <h5 class="text-white font-medium">Makna Filosofis Pantun</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam materi Bab 4 disebutkan pantun Rejang: "Pisang emas dibawa berlayar, masak sebiji di atas peti. Hutang emas boleh dibayar, hutang budi dibawa mati." Seorang mahasiswa filsafat menganalisis: "Pantun ini bukan sekadar nasihat moral biasa. Ia mengungkapkan hierarki nilai yang sangat jelas dalam worldview masyarakat Rejang: emas (simbol materi) berada di tingkat yang lebih rendah daripada budi (simbol kebaikan, jasa, moral). Bahkan kematian tidak dapat menghapus hutang budi — ia melampaui batas kehidupan biologis."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Analisis mahasiswa filsuf tersebut menunjukkan bahwa pantun "Hutang budi dibawa mati" mengandung makna filosofis bahwa...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Budi harus dibayar sebelum mati, jika tidak akan mendapat sanksi</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Emas lebih berharga daripada budi karena dapat diwariskan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Budi memiliki nilai yang melampaui materi (emas) dan bersifat abadi — bahkan kematian tidak dapat menghapusnya, mencerminkan hierarki nilai spiritual di atas material</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Budi dan emas memiliki nilai yang sama dalam worldview Rejang</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Pantun ini hanya kiasan puitis tanpa makna filosofis yang dalam</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-4">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Filsuf menekankan hierarki nilai: emas (materi) < budi (spiritual/moral). "Dibawa mati" menunjukkan bahwa budi bersifat abadi, melampaui batas kehidupan biologis. Ini mencerminkan worldview Rejang yang menempatkan nilai spiritual di atas material.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 5: Fungsi Multidimensi Seni Pertunjukan -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="d">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">05</span>
+                            </div>
+                            <h5 class="text-white font-medium">Fungsi Multidimensi</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang kritikus seni modern menyatakan: "Seni pertunjukan Rejang seperti Tari Kejei dan Tari Andun hanya memiliki satu fungsi utama: hiburan. Jika tidak menghibur, maka tari tersebut gagal sebagai seni." Seorang sosiolog budaya menanggapi: "Pernyataan Anda mencerminkan bias estetika modern Barat yang memisahkan seni dari konteks sosialnya. Dalam masyarakat Rejang, seni pertunjukan memiliki fungsi multidimensi yang saling terkait: spiritual (media doa), sosial (penguat ikatan komunitas), edukatif (pewarisan nilai), DAN hiburan. Menguranginya menjadi satu fungsi saja adalah kekerasan epistemologis terhadap kompleksitas budaya Rejang."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan sosiolog tersebut menunjukkan bahwa seni pertunjukan Rejang memiliki fungsi...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Tunggal — hanya berfungsi sebagai hiburan semata</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Dua dimensi — spiritual dan hiburan saja</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Tiga dimensi — spiritual, sosial, dan hiburan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Multidimensi yang saling terkait — spiritual (media doa), sosial (penguat komunitas), edukatif (pewarisan nilai), dan hiburan — tidak bisa direduksi menjadi satu fungsi tunggal</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Tidak memiliki fungsi yang jelas karena sudah usang di era modern</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-5">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Sosiolog menekankan fungsi multidimensi seni pertunjukan Rejang: spiritual, sosial, edukatif, DAN hiburan — keempatnya saling terkait dan tidak bisa direduksi menjadi satu fungsi tunggal. Menguranginya menjadi "hiburan saja" adalah kekerasan epistemologis terhadap kompleksitas budaya.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Periksa Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="toggleAllExplanations()" id="toggleBtn" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Tampilkan Pembahasan
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in overflow-y-auto">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-lg w-full text-center border border-luxury-gold/30 shadow-2xl my-8">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif Bab 4</h3>
+                    <p class="text-gray-400 text-sm mb-6">Seni Pertunjukan: Tari Kejei, Andun, dan Tradisi Lisan</p>
+                    
+                    <!-- Progress Ring -->
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <svg class="progress-ring w-48 h-48">
+                            <circle class="text-luxury-700" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96"></circle>
+                            <circle id="progressCircle" class="progress-ring-circle text-luxury-gold" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96" stroke-dasharray="502.65" stroke-dashoffset="502.65"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div class="text-5xl font-bold gold-text" id="scoreDisplay">0</div>
+                            <div class="text-sm text-gray-400">dari 5 soal</div>
+                            <div class="text-lg text-luxury-gold mt-1" id="percentDisplay">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Message -->
+                    <div class="glass-card p-4 rounded-lg mb-6 text-left">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Umpan Balik</p>
+                        <p class="text-gray-300 text-sm font-light" id="scoreMessage">Klik tombol di bawah untuk melihat pembahasan setiap soal.</p>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="showAllExplanations(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Lihat Pembahasan</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Ulangi Kuis</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="3.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 3
+            </a>
+            <a href="5.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke UTS (Bab 5)
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+            <p class="mt-2">
+                <a href="mailto:aminpagarayu22@gmail.com" class="text-gray-500 hover:text-luxury-gold transition-colors text-sm">aminpagarayu22@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        // Handle visual selection of radio buttons
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                }
+            });
+
+            if (!allAnswered) {
+                alert('⚠️ Silakan jawab semua soal terlebih dahulu sebelum memeriksa hasil.');
+                return;
+            }
+
+            const percent = Math.round((score / totalQuestions) * 100);
+            
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('percentDisplay').textContent = percent + '%';
+            
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 80;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            
+            let message = "";
+            if (score === 5) {
+                message = "🌟 Sempurna! Anda telah memahami seni pertunjukan Rejang dengan sangat baik — dari fungsi spiritual Tari Kejei hingga filosofi pantun. Lanjutkan ke UTS!";
+            } else if (score >= 4) {
+                message = "✨ Luar biasa! Pemahaman Anda sangat baik. Tinjau pembahasan untuk soal yang kurang tepat.";
+            } else if (score >= 3) {
+                message = "👍 Bagus! Anda memahami konsep dasar, namun beberapa aspek perlu ditinjau kembali melalui pembahasan.";
+            } else if (score >= 2) {
+                message = "📚 Cukup. Disarankan untuk membaca ulang materi Bab 4 sebelum melanjutkan ke UTS.";
+            } else {
+                message = "🔄 Anda perlu mempelajari ulang materi Bab 4 secara menyeluruh. Silakan baca kembali materi sebelum mengulang kuis.";
+            }
+            document.getElementById('scoreMessage').textContent = message;
+            
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function toggleAllExplanations() {
+            const explanations = document.querySelectorAll('.explanation-box');
+            const toggleBtn = document.getElementById('toggleBtn');
+            const anyHidden = Array.from(explanations).some(exp => !exp.classList.contains('show'));
+            
+            explanations.forEach(exp => {
+                if (anyHidden) {
+                    exp.classList.add('show');
+                } else {
+                    exp.classList.remove('show');
+                }
+            });
+            
+            toggleBtn.textContent = anyHidden ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+        }
+
+        function showAllExplanations() {
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.add('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Sembunyikan Pembahasan';
+            
+            setTimeout(() => {
+                document.getElementById('explanation-1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.remove('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Tampilkan Pembahasan';
+            
+            const circle = document.getElementById('progressCircle');
+            circle.style.strokeDashoffset = 502.65;
+            
+            document.getElementById('uji-formatif').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

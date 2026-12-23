@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 2: Sejarah Sosial dan Akar Peradaban Rejang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-number {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        .jurai-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .jurai-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .jurai-card:hover::before {
+            left: 100%;
+        }
+        .jurai-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .timeline-item {
+            border-left: 3px solid #D4AF37;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover {
+            border-left-width: 6px;
+            padding-left: 1.5rem;
+        }
+        .quote-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+        .case-narrative {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+        }
+        .explanation-box {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease, margin 0.5s ease;
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid #10b981;
+        }
+        .explanation-box.show {
+            max-height: 500px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .hots-badge {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        .quiz-info-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+        .semboyan-box {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            font-family: 'Amiri', serif;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#rangkuman" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Rangkuman</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="3.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 3 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Bab 2 • Kesenian Budaya Rejang Lebong
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight text-white mb-4">
+            Sejarah Sosial & <span class="gold-text">Akar Peradaban</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Menelusuri Migrasi Leluhur, Sistem Jurai, dan Akulturasi Peradaban dalam Masyarakat Rejang Lebong
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami asal-usul dan migrasi leluhur masyarakat Rejang dari wilayah Danau Tes dan Bukit Kaba.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis sistem Jurai (Seberida, Selupu, Taba, Bermani) sebagai struktur sosial tradisional.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengevaluasi pengaruh peradaban luar (Sriwijaya, Majapahit) terhadap budaya Rejang.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menginternalisasi semboyan "Adat bersendi syarak, syarak bersendi Kitabullah" sebagai manifestasi akulturasi Islam-Adat.</span></li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Asal-Usul dan Migrasi -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">01</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Asal-Usul dan Migrasi Leluhur</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Sejarah awal masyarakat Rejang masih diselimuti oleh kisah lisan dan mitologi, namun penelitian historis dan arkeologis menunjukkan bahwa leluhur suku Rejang telah mendiami wilayah pedalaman Bengkulu sejak berabad-abad lalu. Pusat peradaban awal sering dikaitkan dengan wilayah sekitar <strong class="text-luxury-gold">Danau Tes dan Bukit Kaba</strong>. Dari sana, terjadi migrasi dan penyebaran penduduk yang membentuk empat kelompok besar yang dikenal sebagai <em>Petulai</em> atau <em>Jurai</em>.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Migrasi ini bukan perpindahan acak, melainkan pergerakan strategis yang mengikuti aliran sungai, kesuburan tanah, dan jalur perdagangan kuno. Setiap kelompok yang menetap di wilayah baru membawa serta sistem pengetahuan, ritual, dan ekspresi seni yang kemudian berkembang menjadi ciri khas masing-masing Jurai.
+            </p>
+        </section>
+
+        <!-- Section 2: Sistem Jurai -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">02</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Sistem Jurai dan Struktur Sosial</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Struktur sosial masyarakat Rejang tradisional sangat erat kaitannya dengan sistem <strong class="text-luxury-gold">Jurai</strong> (kelompok kekerabatan). Empat Jurai utama dalam masyarakat Rejang adalah:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <!-- Jurai 1 -->
+                <div class="jurai-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">I</span>
+                        </div>
+                        <h5 class="text-white font-medium text-lg">Jurai Seberida</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Mendiami wilayah Rejang Lebong bagian tengah dan utara, dikenal dengan kekuatan adat yang kokoh dan pelestarian tradisi yang ketat.</p>
+                </div>
+
+                <!-- Jurai 2 -->
+                <div class="jurai-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">II</span>
+                        </div>
+                        <h5 class="text-white font-medium text-lg">Jurai Selupu</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Berpusat di wilayah Lebong, memiliki peran penting dalam sejarah perlawanan terhadap penjajah dan semangat nasionalisme lokal.</p>
+                </div>
+
+                <!-- Jurai 3 -->
+                <div class="jurai-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">III</span>
+                        </div>
+                        <h5 class="text-white font-medium text-lg">Jurai Taba</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Menempati wilayah Rejang Lebong bagian selatan, dikenal dengan kearifan lokal dalam pengelolaan pertanian dan sistem irigasi tradisional.</p>
+                </div>
+
+                <!-- Jurai 4 -->
+                <div class="jurai-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-xl">IV</span>
+                        </div>
+                        <h5 class="text-white font-medium text-lg">Jurai Bermani</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Tersebar di wilayah perbatasan, memiliki tradisi seni dan ritual yang sangat khas serta kaya akan ekspresi kultural.</p>
+                </div>
+            </div>
+
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Setiap Jurai memiliki pemimpin adat (<em>Tuai Rimbo</em> atau <em>Depati</em>) yang bertanggung jawab atas penegakan hukum adat, penyelesaian sengketa, dan pelestarian tradisi. Sistem ini menciptakan otonomi lokal yang kuat namun tetap terikat dalam jaringan kekerabatan yang lebih luas.
+            </p>
+        </section>
+
+        <!-- Section 3: Pengaruh Peradaban Luar & Islam -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">03</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Pengaruh Peradaban Luar dan Masuknya Islam</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Peradaban Rejang tidak berkembang dalam isolasi total. Terdapat jejak pengaruh dari kerajaan-kerajaan besar seperti <strong class="text-luxury-gold">Sriwijaya dan Majapahit</strong>, yang terlihat dari beberapa istilah dalam bahasa Rejang dan struktur sosial. Pengaruh ini memperkaya khazanah kultural tanpa menghapus identitas asli Rejang.
+            </p>
+
+            <div class="glass-card rounded-xl p-6 my-6">
+                <h4 class="text-luxury-gold font-medium mb-4 flex items-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Timeline Masuknya Islam ke Rejang
+                </h4>
+                <div class="space-y-1">
+                    <div class="timeline-item pl-5 pb-4">
+                        <h5 class="text-white font-medium mb-1">Abad ke-16</h5>
+                        <p class="text-gray-400 text-sm">Awal kontak dengan pedagang Muslim dari Minangkabau dan pesisir Sumatera.</p>
+                    </div>
+                    <div class="timeline-item pl-5 pb-4">
+                        <h5 class="text-white font-medium mb-1">Abad ke-17</h5>
+                        <p class="text-gray-400 text-sm">Intensifikasi interaksi dengan Kesultanan Banten, mulai masuknya ulama dan pendirian surau.</p>
+                    </div>
+                    <div class="timeline-item pl-5 pb-4">
+                        <h5 class="text-white font-medium mb-1">Abad ke-18</h5>
+                        <p class="text-gray-400 text-sm">Islam menjadi agama mayoritas, terjadi akulturasi harmonis dengan adat Rejang.</p>
+                    </div>
+                    <div class="timeline-item pl-5">
+                        <h5 class="text-white font-medium mb-1">Era Kontemporer</h5>
+                        <p class="text-gray-400 text-sm">Semboyan "Adat bersendi syarak, syarak bersendi Kitabullah" menjadi pedoman hidup masyarakat.</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Proses masuknya Islam tidak menghapus adat lama, melainkan menciptakan <strong>akulturasi yang harmonis</strong>, di mana nilai-nilai Islam melebur dengan filosofi <em>Berkolok</em> dan hukum adat Rejang, melahirkan semboyan yang menjadi pedoman hidup hingga saat ini:
+            </p>
+
+            <div class="semboyan-box p-6 rounded-lg my-4 text-center">
+                <p class="text-emerald-200 font-serif text-2xl mb-2">"Adat bersendi syarak, syarak bersendi Kitabullah"</p>
+                <p class="text-gray-400 text-sm italic">Adat bersendikan hukum Islam, dan hukum Islam bersendikan Al-Quran</p>
+            </div>
+        </section>
+
+        <!-- Rangkuman -->
+        <section id="rangkuman" class="space-y-4 pt-8">
+            <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-emerald-400">
+                <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                    <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    Rangkuman Bab
+                </h3>
+                <p class="text-gray-300 leading-relaxed font-light text-justify">
+                    Bab ini telah menguraikan akar sejarah masyarakat Rejang, mulai dari migrasi awal di sekitar <strong>Danau Tes dan Bukit Kaba</strong>, pembentukan empat Jurai utama (<strong>Seberida, Selupu, Taba, Bermani</strong>), hingga proses akulturasi budaya dengan masuknya pengaruh Islam yang melahirkan semboyan "Adat bersendi syarak, syarak bersendi Kitabullah". Pemahaman sejarah ini penting untuk mengapresiasi konteks di mana kesenian Rejang lahir dan berkembang.
+                </p>
+            </div>
+        </section>
+
+        <!-- UJI FORMATIF SECTION -->
+        <section id="uji-formatif" class="pt-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 2</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-4 font-light">Sejarah Sosial dan Akar Peradaban Rejang</p>
+
+            <!-- Quiz Info -->
+            <div class="grid grid-cols-3 gap-3 max-w-2xl mx-auto mb-8">
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">5</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Soal</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">~15'</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Menit</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">100</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Skor Maks</div>
+                </div>
+            </div>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1: Asal-Usul & Migrasi -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">01</span>
+                            </div>
+                            <h5 class="text-white font-medium">Asal-Usul & Migrasi</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam sebuah seminar sejarah lokal, seorang peneliti menyatakan: "Pusat peradaban awal masyarakat Rejang berada di pesisir barat Bengkulu, karena wilayah pesisir selalu menjadi pusat perdagangan dan peradaban." Seorang arkeolog menanggapi: "Kesimpulan itu terlalu menyederhanakan. Bukti arkeologis dan tradisi lisan justru menunjukkan bahwa leluhur Rejang berasal dari pedalaman — khususnya wilayah sekitar Danau Tes dan Bukit Kaba. Migrasi ke wilayah lain terjadi SETELAH peradaban inti terbentuk di pedalaman."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Berdasarkan tanggapan arkeolog tersebut, pernyataan yang PALING tepat mengenai asal-usul masyarakat Rejang adalah...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Masyarakat Rejang berasal dari pesisir barat Bengkulu yang merupakan pusat perdagangan kuno</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Peradaban inti Rejang terbentuk di pedalaman (sekitar Danau Tes dan Bukit Kaba), kemudian baru terjadi migrasi dan penyebaran ke wilayah lain</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Masyarakat Rejang adalah pendatang dari Jawa yang bermigrasi ke Bengkulu pada abad ke-16</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Tidak ada pusat peradaban awal — masyarakat Rejang selalu nomaden dan tidak menetap</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Masyarakat Rejang berasal dari dataran tinggi Dieng yang bermigrasi ke Sumatera</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-1">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Arkeolog mengoreksi asumsi peneliti bahwa pusat peradaban Rejang ada di pesisir. Bukti justru menunjukkan peradaban inti terbentuk di pedalaman (Danau Tes & Bukit Kaba), baru kemudian terjadi migrasi ke wilayah lain.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 2: Sistem Jurai -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">02</span>
+                            </div>
+                            <h5 class="text-white font-medium">Sistem Jurai</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang sosiolog modern mengkritik sistem Jurai sebagai "struktur kuno yang tidak relevan di era demokrasi modern". Seorang tetua adat menjawab: "Anda melihat Jurai hanya sebagai hierarki, tetapi Anda melewatkan esensinya. Jurai bukan tentang dominasi — ia adalah sistem keseimbangan. Setiap Jurai memiliki otonomi, namun tetap terikat dalam jaringan kekerabatan yang lebih luas. Ini adalah bentuk desentralisasi yang telah dipraktikkan leluhur kami jauh sebelum konsep demokrasi modern dikenal."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan tetua adat tersebut menunjukkan bahwa sistem Jurai sebenarnya memiliki karakteristik...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Sentralistik — semua keputusan ditentukan oleh satu Jurai dominan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Feodalistik — berdasarkan kepemilikan tanah dan kekayaan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Desentralistik dengan keseimbangan otonomi lokal dan jaringan kekerabatan yang lebih luas</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Anarkistik — tidak ada struktur kepemimpinan sama sekali</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Monarkistik — dipimpin oleh satu raja absolut</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-2">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Tetua adat menekankan bahwa Jurai adalah sistem desentralisasi — setiap Jurai otonom namun tetap terikat dalam jaringan kekerabatan. Ini mirip konsep demokrasi modern yang sudah dipraktikkan leluhur Rejang.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 3: Akulturasi Islam -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">03</span>
+                            </div>
+                            <h5 class="text-white font-medium">Akulturasi Islam-Adat</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam sebuah diskusi lintas agama, seorang pengamat menyatakan: "Masuknya Islam ke Rejang pasti menghapus seluruh tradisi lama karena Islam bersifat eksklusif dan menolak budaya pra-Islam." Seorang sejarawan menanggapi: "Itu adalah stereotip yang keliru. Di Rejang, Islam tidak menghapus adat — ia berakulturasi. Semboyan 'Adat bersendi syarak, syarak bersendi Kitabullah' adalah bukti bahwa Islam dan adat Rejang menemukan titik harmoni: adat yang tidak bertentangan dengan syarak tetap dipertahankan, sementara yang bertentangan disesuaikan."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan sejarawan tersebut menunjukkan bahwa proses Islamisasi di Rejang bersifat...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Eksklusif — menghapus seluruh tradisi pra-Islam secara total</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Akulturatif-harmonis — Islam dan adat berintegrasi dengan prinsip "yang tidak bertentangan dengan syarak tetap dipertahankan"</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Sincretik — mencampuradukkan Islam dengan kepercayaan lama tanpa filter</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Pasif — Islam tidak memberikan pengaruh apapun terhadap masyarakat Rejang</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Konfrontatif — terjadi perang antara pemuka adat dan ulama</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-3">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Sejarawan menekankan bahwa Islam tidak menghapus adat, melainkan berakulturasi secara harmonis. Semboyan "Adat bersendi syarak" menunjukkan integrasi selektif — adat yang tidak bertentangan dengan syarak tetap dipertahankan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 4: Pengaruh Sriwijaya-Majapahit -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="d">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">04</span>
+                            </div>
+                            <h5 class="text-white font-medium">Pengaruh Sriwijaya-Majapahit</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang mahasiswa menyatakan: "Karena ada pengaruh Sriwijaya dan Majapahit dalam bahasa dan struktur sosial Rejang, berarti masyarakat Rejang adalah bagian dari kerajaan-kerajaan tersebut — bukan entitas mandiri." Seorang antropolog menanggapi: "Pengaruh tidak sama dengan subordinasi. Masyarakat Rejang berinteraksi dengan Sriwijaya dan Majapahit melalui perdagangan dan diplomasi, menyerap elemen-elemen yang bermanfaat, namun tetap mempertahankan identitas inti dan otonomi politik. Ini adalah bentuk 'glokalisasi' kuno — mengadopsi yang berguna tanpa kehilangan jati diri."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan antropolog tersebut menunjukkan bahwa pengaruh Sriwijaya-Majapahit terhadap Rejang bersifat...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Subordinatif — Rejang menjadi wilayah jajahan Sriwijaya-Majapahit</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Total — seluruh aspek budaya Rejang berasal dari Sriwijaya-Majapahit</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Nihil — tidak ada pengaruh sama sekali dari kerajaan-kerajaan tersebut</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Selektif-adaptif — Rejang menyerap elemen yang bermanfaat melalui interaksi perdagangan/diplomasi, namun tetap mempertahankan identitas inti dan otonomi</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Konfliktual — terjadi perang berkepanjangan antara Rejang dan kerajaan-kerajaan tersebut</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-4">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Antropolog menekankan bahwa pengaruh tidak sama dengan subordinasi. Rejang berinteraksi dengan Sriwijaya-Majapahit secara selektif — menyerap yang berguna, mempertahankan identitas inti. Ini adalah bentuk "glokalisasi" kuno.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 5: Semboyan Adat-Syarak -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="a">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">05</span>
+                            </div>
+                            <h5 class="text-white font-medium">Semboyan Adat-Syarak</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Semboyan "Adat bersendi syarak, syarak bersendi Kitabullah" menjadi pedoman hidup masyarakat Rejang hingga saat ini. Seorang filsuf budaya menganalisis: "Semboyan ini bukan sekadar slogan — ia adalah hierarki normatif yang jelas. Adat (budaya lokal) bersendikan syarak (hukum Islam), dan syarak bersendikan Kitabullah (Al-Quran). Ini berarti: (1) adat tidak boleh bertentangan dengan syarak, (2) syarak bersumber dari Al-Quran, dan (3) ada mekanisme filter untuk memastikan keselarasan antara ketiganya."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Analisis filsuf tersebut menunjukkan bahwa semboyan "Adat bersendi syarak, syarak bersendi Kitabullah" berfungsi sebagai...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Hierarki normatif yang menempatkan Al-Quran sebagai sumber tertinggi, syarak sebagai penerjemahnya, dan adat sebagai manifestasi lokal yang harus selaras dengan keduanya</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Slogan kosong yang tidak memiliki implikasi praktis dalam kehidupan sehari-hari</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Dokumen politik untuk melegitimasi kekuasaan raja Rejang</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Aturan yang menempatkan adat di atas syarak dan Al-Quran</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Konsep yang sudah usang dan tidak lagi dipraktikkan di era modern</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-5">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Filsuf menekankan hierarki normatif: Al-Quran (sumber tertinggi) → Syarak (penerjemah) → Adat (manifestasi lokal). Adat harus selaras dengan syarak, dan syarak bersumber dari Al-Quran. Ini adalah sistem filter yang memastikan keselarasan ketiganya.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Periksa Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="toggleAllExplanations()" id="toggleBtn" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Tampilkan Pembahasan
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in overflow-y-auto">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-lg w-full text-center border border-luxury-gold/30 shadow-2xl my-8">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif Bab 2</h3>
+                    <p class="text-gray-400 text-sm mb-6">Sejarah Sosial dan Akar Peradaban Rejang</p>
+                    
+                    <!-- Progress Ring -->
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <svg class="progress-ring w-48 h-48">
+                            <circle class="text-luxury-700" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96"></circle>
+                            <circle id="progressCircle" class="progress-ring-circle text-luxury-gold" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96" stroke-dasharray="502.65" stroke-dashoffset="502.65"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div class="text-5xl font-bold gold-text" id="scoreDisplay">0</div>
+                            <div class="text-sm text-gray-400">dari 5 soal</div>
+                            <div class="text-lg text-luxury-gold mt-1" id="percentDisplay">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Message -->
+                    <div class="glass-card p-4 rounded-lg mb-6 text-left">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Umpan Balik</p>
+                        <p class="text-gray-300 text-sm font-light" id="scoreMessage">Klik tombol di bawah untuk melihat pembahasan setiap soal.</p>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="showAllExplanations(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Lihat Pembahasan</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Ulangi Kuis</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="1.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 1
+            </a>
+            <a href="3.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 3
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+            <p class="mt-2">
+                <a href="mailto:aminpagarayu22@gmail.com" class="text-gray-500 hover:text-luxury-gold transition-colors text-sm">aminpagarayu22@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        // Handle visual selection of radio buttons
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                }
+            });
+
+            if (!allAnswered) {
+                alert('⚠️ Silakan jawab semua soal terlebih dahulu sebelum memeriksa hasil.');
+                return;
+            }
+
+            const percent = Math.round((score / totalQuestions) * 100);
+            
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('percentDisplay').textContent = percent + '%';
+            
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 80;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            
+            let message = "";
+            if (score === 5) {
+                message = "🌟 Sempurna! Anda telah memahami sejarah sosial dan akar peradaban Rejang dengan sangat baik. Lanjutkan ke Bab 3!";
+            } else if (score >= 4) {
+                message = "✨ Luar biasa! Pemahaman Anda sangat baik. Tinjau pembahasan untuk soal yang kurang tepat.";
+            } else if (score >= 3) {
+                message = "👍 Bagus! Anda memahami konsep dasar, namun beberapa aspek perlu ditinjau kembali melalui pembahasan.";
+            } else if (score >= 2) {
+                message = "📚 Cukup. Disarankan untuk membaca ulang materi Bab 2 sebelum melanjutkan.";
+            } else {
+                message = "🔄 Anda perlu mempelajari ulang materi Bab 2 secara menyeluruh. Silakan baca kembali materi sebelum mengulang kuis.";
+            }
+            document.getElementById('scoreMessage').textContent = message;
+            
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function toggleAllExplanations() {
+            const explanations = document.querySelectorAll('.explanation-box');
+            const toggleBtn = document.getElementById('toggleBtn');
+            const anyHidden = Array.from(explanations).some(exp => !exp.classList.contains('show'));
+            
+            explanations.forEach(exp => {
+                if (anyHidden) {
+                    exp.classList.add('show');
+                } else {
+                    exp.classList.remove('show');
+                }
+            });
+            
+            toggleBtn.textContent = anyHidden ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+        }
+
+        function showAllExplanations() {
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.add('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Sembunyikan Pembahasan';
+            
+            setTimeout(() => {
+                document.getElementById('explanation-1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.remove('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Tampilkan Pembahasan';
+            
+            const circle = document.getElementById('progressCircle');
+            circle.style.strokeDashoffset = 502.65;
+            
+            document.getElementById('uji-formatif').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

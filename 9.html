@@ -1,0 +1,1202 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 9: Upacara Adat - Bekejai dan Ritual Kehidupan</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-number {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        .ritual-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .ritual-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .ritual-card:hover::before {
+            left: 100%;
+        }
+        .ritual-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .feature-item {
+            border-left: 3px solid #D4AF37;
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            border-left-width: 6px;
+            padding-left: 1.5rem;
+        }
+        .quote-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+        .case-narrative {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+        }
+        .explanation-box {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease, margin 0.5s ease;
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid #10b981;
+        }
+        .explanation-box.show {
+            max-height: 500px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .hots-badge {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        .quiz-info-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+        .lifecycle-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s ease;
+        }
+        .lifecycle-card:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-3px);
+        }
+        .berkolok-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: all 0.3s ease;
+        }
+        .berkolok-card:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            transform: translateY(-3px);
+        }
+        .timeline-step {
+            position: relative;
+            padding-left: 3rem;
+            padding-bottom: 1.5rem;
+            border-left: 2px solid rgba(212, 175, 55, 0.3);
+        }
+        .timeline-step:last-child {
+            border-left: 2px solid transparent;
+            padding-bottom: 0;
+        }
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            left: -11px;
+            top: 4px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+        }
+        .step-badge {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        .akulturasi-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .akulturasi-item {
+            padding: 1.25rem;
+            border-radius: 0.75rem;
+            transition: all 0.3s ease;
+        }
+        .akulturasi-islam {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.08) 0%, rgba(59, 130, 246, 0.02) 100%);
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+        .akulturasi-islam:hover {
+            border-color: rgba(59, 130, 246, 0.5);
+            transform: translateY(-3px);
+        }
+        .akulturasi-adat {
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, rgba(251, 146, 60, 0.02) 100%);
+            border: 1px solid rgba(251, 146, 60, 0.2);
+        }
+        .akulturasi-adat:hover {
+            border-color: rgba(251, 146, 60, 0.5);
+            transform: translateY(-3px);
+        }
+        .challenge-card {
+            transition: all 0.3s ease;
+            border-left: 3px solid;
+        }
+        .challenge-card:hover {
+            transform: translateX(5px);
+        }
+        .challenge-warning {
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, rgba(251, 146, 60, 0.02) 100%);
+            border-color: #fb923c;
+        }
+        .solution-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#rangkuman" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Rangkuman</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="10.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 10 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Bab 9 • Kesenian Budaya Rejang Lebong
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight text-white mb-4">
+            Upacara <span class="gold-text">Adat</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Bekejai dan Ritual Kehidupan: Jendela Kosmologi Masyarakat Rejang Lebong
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami upacara adat sebagai "total work of art" dan jendela kosmologi masyarakat Rejang.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis struktur dan makna ritual Bekejai secara komprehensif.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengidentifikasi rangkaian upacara siklus hidup (kelahiran, perkawinan, kematian) sebagai rite of passage.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengevaluasi akulturasi harmonis antara nilai Islam dan adat pra-Islam dalam upacara adat.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengidentifikasi tantangan pelestarian dan merumuskan strategi solusinya.</span></li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Pengantar -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">01</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Pengantar: Upacara sebagai Jendela Kosmologi</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Upacara adat dalam masyarakat Rejang Lebong bukan sekadar seremonial — ia adalah <strong class="text-luxury-gold">jendela kosmologi</strong> yang membuka pandangan hidup masyarakat terhadap hubungan antara manusia, alam, leluhur, dan Sang Pencipta. Setiap gerakan, setiap mantra, setiap sesaji memiliki makna yang dalam dan terstruktur.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Dalam upacara adat, seluruh elemen kesenian Rejang bertemu: <strong class="text-luxury-gold">tari</strong> (Kejei), <strong class="text-luxury-gold">musik</strong> (Krilu, Kulintang, Dol), <strong class="text-luxury-gold">bahasa</strong> (pantun dan mantra), <strong class="text-luxury-gold">arsitektur</strong> (Bubungan Lima sebagai panggung ritual), dan <strong class="text-luxury-gold">filosofi</strong> (Berkolok sebagai penggerak kolektif). Upacara adat adalah <em>total work of art</em> masyarakat Rejang.
+            </p>
+
+            <div class="quote-box p-6 rounded-lg my-4">
+                <p class="text-luxury-goldLight font-serif text-lg pl-8">
+                    Upacara adat adalah tempat di mana masa lalu, masa kini, dan masa depan bertemu — di mana leluhur berbicara, komunitas bersatu, dan identitas ditegaskan.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Bekejai -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">02</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Bekejai: Ritual Agung Masyarakat Rejang</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                <strong class="text-luxury-gold">Bekejai</strong> adalah salah satu ritual paling sakral dan agung dalam masyarakat Rejang. Kata "kejai" merujuk pada sejenis wadah tradisional dari anyaman bambu yang digunakan untuk menampung hasil bumi atau sesaji. Bekejai secara harfiah berarti "melakukan ritual dengan kejai" — sebuah upacara syukuran dan permohonan berkah.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="ritual-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-luxury-gold/20 flex items-center justify-center">
+                            <span class="text-luxury-gold font-bold">🎯</span>
+                        </div>
+                        <h5 class="text-white font-medium">Tujuan Ritual</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Wujud syukur atas hasil panen, tolak bala, permohonan kesembuhan, atau ucapan terima kasih kepada leluhur dan Yang Ilahi.</p>
+                </div>
+
+                <div class="ritual-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-luxury-gold/20 flex items-center justify-center">
+                            <span class="text-luxury-gold font-bold">📅</span>
+                        </div>
+                        <h5 class="text-white font-medium">Waktu Pelaksanaan</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Setelah musim panen, pada momen penting siklus hidup, atau ketika komunitas menghadapi tantangan bersama (wabah, bencana, konflik).</p>
+                </div>
+
+                <div class="ritual-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-luxury-gold/20 flex items-center justify-center">
+                            <span class="text-luxury-gold font-bold">👤</span>
+                        </div>
+                        <h5 class="text-white font-medium">Pelaksana Ritual</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Dipimpin oleh tetua adat atau dukun adat yang telah melalui proses pewarisan pengetahuan spiritual. Seluruh komunitas terlibat sebagai partisipan aktif.</p>
+                </div>
+
+                <div class="ritual-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-luxury-gold/20 flex items-center justify-center">
+                            <span class="text-luxury-gold font-bold">🎁</span>
+                        </div>
+                        <h5 class="text-white font-medium">Sesaji dan Simbol</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Kejai diisi dengan hasil bumi (padi, buah), kue tradisional, dan benda simbolis. Setiap item memiliki makna: padi = kesuburan, kue = kemanisan hidup.</p>
+                </div>
+            </div>
+
+            <h4 class="text-xl font-serif font-bold text-white mt-6 mb-3">Rangkaian Tahapan Bekejai</h4>
+
+            <div class="glass-card rounded-xl p-6 my-6">
+                <div class="space-y-1">
+                    <div class="timeline-step">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="step-badge px-2 py-0.5 rounded text-xs">TAHAP 1</span>
+                            <h5 class="text-white font-medium text-sm">Persiapan (Nggat)</h5>
+                        </div>
+                        <p class="text-gray-400 text-xs">Komunitas berkumpul untuk menyiapkan sesaji, membersihkan lokasi ritual, dan melakukan puasa atau pantangan tertentu sebagai bentuk penyucian diri.</p>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="step-badge px-2 py-0.5 rounded text-xs">TAHAP 2</span>
+                            <h5 class="text-white font-medium text-sm">Pembukaan dengan Krilu</h5>
+                        </div>
+                        <p class="text-gray-400 text-xs">Tetua adat meniup Krilu untuk "memanggil" kehadiran leluhur dan roh penjaga. Suara Krilu menjadi penanda bahwa ruang profan telah berubah menjadi ruang sakral.</p>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="step-badge px-2 py-0.5 rounded text-xs">TAHAP 3</span>
+                            <h5 class="text-white font-medium text-sm">Inti Ritual (Mantra dan Doa)</h5>
+                        </div>
+                        <p class="text-gray-400 text-xs">Tetua adat melantunkan mantra dalam bahasa Rejang kuno, menyampaikan permohonan, ucapan syukur, dan doa kepada leluhur dan Yang Ilahi. Tari Kejei sering mengiringi tahap ini.</p>
+                    </div>
+
+                    <div class="timeline-step">
+                        <div class="flex items-center gap-2 mb-1">
+                            <span class="step-badge px-2 py-0.5 rounded text-xs">TAHAP 4</span>
+                            <h5 class="text-white font-medium text-sm">Penutup dan Makan Bersama</h5>
+                        </div>
+                        <p class="text-gray-400 text-xs">Ritual diakhiri dengan doa penutup, kemudian seluruh komunitas makan bersama dari sesaji yang telah diberkati. Ini adalah manifestasi Berkolok — berbagi berkah secara kolektif.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Upacara Siklus Hidup -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">03</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Upacara Siklus Hidup: Dari Lahir hingga Wafat</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Masyarakat Rejang memiliki rangkaian upacara yang menandai setiap fase penting dalam kehidupan manusia. Setiap upacara merupakan <strong class="text-luxury-gold">rite of passage</strong> — transisi dari satu status ke status lainnya.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4 my-6">
+                <!-- Kelahiran -->
+                <div class="lifecycle-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-2xl">🌱</span>
+                        </div>
+                        <h5 class="text-white font-medium">Kelahiran</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light mb-2">Upacara <strong class="text-purple-300">Nggat Bayi</strong> dilaksanakan pada hari ke-7 atau ke-40 setelah kelahiran:</p>
+                    <ul class="text-gray-400 text-xs space-y-1 list-disc list-inside">
+                        <li>Akekah sebagai wujud syukur</li>
+                        <li>Pemberian nama adat yang mengandung doa</li>
+                        <li>Doa perlindungan dari tetua adat</li>
+                        <li>Penanaman ari-ari sebagai "saudara" pelindung bayi</li>
+                    </ul>
+                </div>
+
+                <!-- Perkawinan -->
+                <div class="lifecycle-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-2xl">💍</span>
+                        </div>
+                        <h5 class="text-white font-medium">Perkawinan</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light mb-2">Penyatuan dua keluarga besar dan dua Jurai melalui rangkaian:</p>
+                    <ul class="text-gray-400 text-xs space-y-1 list-disc list-inside">
+                        <li>Meminang (Merisik) dengan sirih dan pantun</li>
+                        <li>Berbalas pantun antar keluarga</li>
+                        <li>Serah terima jujuran (mas kawin)</li>
+                        <li>Akad nikah (Islam) + resepsi adat</li>
+                    </ul>
+                </div>
+
+                <!-- Kematian -->
+                <div class="lifecycle-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-2xl">🕊️</span>
+                        </div>
+                        <h5 class="text-white font-medium">Kematian</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light mb-2"><strong class="text-purple-300">Ngantuk Pulang</strong> — kematian adalah "pulang" ke alam leluhur:</p>
+                    <ul class="text-gray-400 text-xs space-y-1 list-disc list-inside">
+                        <li>Memandikan dan mengafani sesuai syariat</li>
+                        <li>Mantra khusus memandu arwah</li>
+                        <li>Tahlilan 7, 40, hingga 1000 hari</li>
+                        <li>Upacara Ngebak Tanah</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Nilai Berkolok -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">04</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Nilai Berkolok dalam Upacara Adat</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Setiap upacara adat Rejang adalah manifestasi nyata dari nilai <strong class="text-luxury-gold">Berkolok</strong>. Gotong royong spiritual ini terwujud dalam berbagai bentuk yang saling melengkapi:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="berkolok-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">◆</span>
+                        <h5 class="text-white font-medium">Gotong Royong Material</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Warga secara sukarela menyumbang bahan makanan, bantuan tenaga, dan perlengkapan upacara tanpa mengharapkan imbalan.</p>
+                </div>
+
+                <div class="berkolok-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">◆</span>
+                        <h5 class="text-white font-medium">Gotong Royong Spiritual</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Doa bersama menciptakan energi kolektif yang diyakini memperkuat efektivitas ritual.</p>
+                </div>
+
+                <div class="berkolok-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">◆</span>
+                        <h5 class="text-white font-medium">Gotong Royong Emosional</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Kehadiran komunitas memberikan dukungan psikologis bagi keluarga yang mengalami momen penting (sukacita atau duka).</p>
+                </div>
+
+                <div class="berkolok-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">◆</span>
+                        <h5 class="text-white font-medium">Gotong Royong Pengetahuan</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Generasi tua mentransmisikan pengetahuan ritual kepada generasi muda melalui partisipasi langsung.</p>
+                </div>
+            </div>
+
+            <div class="quote-box p-6 rounded-lg my-4">
+                <p class="text-luxury-goldLight font-serif text-lg pl-8">
+                    Dalam upacara adat, tidak ada penonton — semua adalah pelaku. Inilah esensi Berkolok.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 5: Akulturasi Islam dan Adat -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">05</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Akulturasi Islam dan Adat dalam Upacara</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Masyarakat Rejang menganut prinsip <strong class="text-luxury-gold">"Adat bersendi syarak, syarak bersendi Kitabullah"</strong>. Prinsip ini terwujud nyata dalam upacara adat, di mana unsur Islam dan adat pra-Islam hidup berdampingan secara harmonis.
+            </p>
+
+            <div class="akulturasi-grid my-6">
+                <div class="akulturasi-item akulturasi-islam rounded-xl">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-blue-500/20 flex items-center justify-center">
+                            <span class="text-blue-400 font-bold">☪</span>
+                        </div>
+                        <h5 class="text-white font-medium">Unsur Islam</h5>
+                    </div>
+                    <ul class="text-gray-400 text-sm space-y-1 list-disc list-inside font-light">
+                        <li>Bacaan Al-Qur'an</li>
+                        <li>Doa-doa Islam</li>
+                        <li>Akad nikah</li>
+                        <li>Tahlilan</li>
+                        <li>Akekah</li>
+                        <li>Pemakaman sesuai syariat</li>
+                    </ul>
+                </div>
+
+                <div class="akulturasi-item akulturasi-adat rounded-xl">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-orange-500/20 flex items-center justify-center">
+                            <span class="text-orange-400 font-bold">🌿</span>
+                        </div>
+                        <h5 class="text-white font-medium">Unsur Adat Pra-Islam</h5>
+                    </div>
+                    <ul class="text-gray-400 text-sm space-y-1 list-disc list-inside font-light">
+                        <li>Mantra Rejang kuno</li>
+                        <li>Sesaji (kejai)</li>
+                        <li>Tari Kejei</li>
+                        <li>Alunan Krilu</li>
+                        <li>Ritual pemanggilan leluhur</li>
+                        <li>Penanaman ari-ari</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    Akulturasi ini bukan sinkretisme yang membingungkan, melainkan integrasi yang elegan — di mana nilai-nilai Islam memberikan kerangka spiritual universal, sementara adat Rejang memberikan ekspresi kultural yang khas. Keduanya saling memperkaya tanpa saling menghapus.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 6: Tantangan dan Pelestarian -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">06</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Tantangan dan Pelestarian di Era Modern</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Upacara adat Rejang menghadapi berbagai tantangan di era modern, namun berbagai upaya pelestarian dilakukan untuk memastikan warisan ini tetap hidup:
+            </p>
+
+            <h4 class="text-xl font-serif font-bold text-white mt-6 mb-3">Tantangan Utama</h4>
+
+            <div class="space-y-3 my-4">
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Regenerasi Tetua Adat</h5>
+                            <p class="text-gray-400 text-sm font-light">Jumlah tetua adat yang menguasai ritual secara utuh semakin berkurang. Banyak pengetahuan spiritual yang belum terdokumentasi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Pergeseran Nilai</h5>
+                            <p class="text-gray-400 text-sm font-light">Generasi muda urban cenderung melihat upacara adat sebagai "kuno" dan tidak relevan dengan kehidupan modern.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Komersialisasi</h5>
+                            <p class="text-gray-400 text-sm font-light">Beberapa upacara adat "dipentaskan" untuk pariwisata, mengaburkan makna sakralnya.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Konflik dengan Norma Agama</h5>
+                            <p class="text-gray-400 text-sm font-light">Beberapa unsur ritual pra-Islam dianggap bertentangan dengan pemahaman agama tertentu, menciptakan ketegangan.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-xl font-serif font-bold text-white mt-6 mb-3">Strategi Pelestarian</h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="solution-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Dokumentasi Audio-Visual</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Perekaman ritual oleh peneliti dan komunitas untuk arsip digital yang dapat diakses generasi mendatang.</p>
+                </div>
+
+                <div class="solution-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Program Pewarisan</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Tetua adat secara aktif mengajarkan ritual kepada generasi muda yang berminat melalui pendekatan mentor-mentee.</p>
+                </div>
+
+                <div class="solution-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Dialog Lintas Generasi</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Forum diskusi yang mempertemukan tetua adat, ulama, dan generasi muda untuk mencari titik temu.</p>
+                </div>
+
+                <div class="solution-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Festival Budaya</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Penyelenggaraan festival yang menampilkan upacara adat dalam konteks yang tepat dan edukatif.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rangkuman -->
+        <section id="rangkuman" class="space-y-4 pt-8">
+            <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-emerald-400">
+                <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                    <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    Rangkuman Bab
+                </h3>
+                <p class="text-gray-300 leading-relaxed font-light text-justify">
+                    Bab ini telah menguraikan kekayaan upacara adat Rejang Lebong melalui <strong>Bekejai</strong> (ritual agung syukuran dan tolak bala) serta rangkaian upacara siklus hidup (<strong>kelahiran, perkawinan, kematian</strong>). Setiap upacara merupakan manifestasi nilai <strong>Berkolok</strong> dan akulturasi harmonis antara Islam dan adat pra-Islam. Meskipun menghadapi tantangan modernisasi, berbagai upaya pelestarian dilakukan melalui dokumentasi, pewarisan pengetahuan, dialog lintas generasi, dan festival budaya.
+                </p>
+            </div>
+        </section>
+
+        <!-- UJI FORMATIF SECTION -->
+        <section id="uji-formatif" class="pt-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 9</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-4 font-light">Upacara Adat: Bekejai dan Ritual Kehidupan</p>
+
+            <!-- Quiz Info -->
+            <div class="grid grid-cols-3 gap-3 max-w-2xl mx-auto mb-8">
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">5</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Soal</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">~15'</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Menit</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">100</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Skor Maks</div>
+                </div>
+            </div>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1: Fungsi Bekejai -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">01</span>
+                            </div>
+                            <h5 class="text-white font-medium">Fungsi Bekejai</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang antropolog Barat yang mengamati ritual Bekejai untuk pertama kali berkomentar: "Ritual ini menarik secara visual, tetapi tampaknya hanya berfungsi sebagai 'pesta panen' untuk menghibur warga setelah bekerja keras di ladang." Seorang tetua adat Rejang menanggapi dengan tegas: "Kesimpulan Anda keliru besar. Bekejai bukan pesta — ia adalah DOA yang divisualkan, jembatan antara manusia dan leluhur, dan pernyataan syukur kepada Yang Ilahi. Jika Anda hanya melihatnya sebagai hiburan, Anda telah mereduksi makna sakralnya menjadi sekadar pesta profan."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan tetua adat tersebut mengkritik pandangan antropolog yang bersifat...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Spiritualis — terlalu menekankan aspek mistis ritual</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Reduksionis-profan — mereduksi Bekejai menjadi sekadar pesta hiburan, mengabaikan dimensi spiritual (doa, jembatan dengan leluhur, syukur kepada Yang Ilahi) yang merupakan esensi ritual</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Kulturalis — terlalu mengagungkan budaya lokal</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Historis — terlalu fokus pada asal-usul ritual</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Komersial — terlalu mengutamakan nilai ekonomi ritual</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-1">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Tetua adat mengkritik reduksi Bekejai menjadi "pesta hiburan" — ini adalah pandangan reduksionis-profan. Fungsi utama Bekejai adalah spiritual: doa yang divisualkan, jembatan dengan leluhur, dan syukur kepada Yang Ilahi. Mengabaikannya berarti mereduksi makna sakral menjadi sekadar pesta profan.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 2: Penanaman Ari-ari -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">02</span>
+                            </div>
+                            <h5 class="text-white font-medium">Penanaman Ari-ari</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang dokter modern yang mengamati praktik penanaman ari-ari bayi dalam upacara Nggat Bayi berkomentar: "Ini tidak higienis dan tidak masuk akal secara medis. Ari-ari adalah limbah biologis yang seharusnya dibuang dengan cara medis yang benar." Seorang bidan tradisional Rejang menanggapi: "Anda melihatnya dari perspektif biologis semata. Bagi kami, ari-ari adalah 'saudara' bayi yang telah menemaninya selama sembilan bulan di rahim. Menanamnya dengan ritual tertentu adalah cara kami menghormati ikatan spiritual itu dan memohon perlindungan bagi bayi. Ini bukan soal medis — ini soal makna."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan bidan tradisional tersebut menunjukkan bahwa penanaman ari-ari dalam budaya Rejang memiliki makna...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Medis-pragmatis — untuk menyuburkan tanah pertanian di sekitar rumah</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Spiritual-simbolis — memperlakukan ari-ari sebagai "saudara" bayi yang melindunginya secara spiritual, menghormati ikatan prenatal, dan memohon perlindungan melalui ritual</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Ekonomis — untuk menghasilkan pupuk organik bagi keluarga</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Hiburan — sebagai bagian dari pesta kelahiran yang meriah</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Tidak memiliki makna khusus — hanya tradisi tanpa alasan</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-2">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Bidan tradisional menekankan bahwa ari-ari bukan limbah biologis, melainkan "saudara" bayi yang menemani selama 9 bulan di rahim. Penanaman dengan ritual adalah cara menghormati ikatan spiritual dan memohon perlindungan — makna spiritual-simbolis, bukan medis-pragmatis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 3: Nilai Berkolok -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">03</span>
+                            </div>
+                            <h5 class="text-white font-medium">Nilai Berkolok</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang sosiolog modern yang mengamati upacara adat Rejang berkomentar: "Mengapa masyarakat Rejang masih melakukan gotong royong dalam upacara adat? Di era modern, seharusnya setiap jasa dihargai dengan uang agar lebih efisien. Partisipasi tanpa imbalan adalah bentuk eksploitasi terhadap waktu dan tenaga warga." Seorang tetua adat menanggapi: "Anda menerapkan logika kapitalis yang mengukur segala sesuatu dengan uang. Bagi kami, Berkolok bukan soal efisiensi ekonomi — ia adalah manifestasi ikatan sosial, spiritual, emosional, dan pengetahuan yang tidak bisa dibeli dengan uang. Mengukur Berkolok dengan logika pasar adalah kekerasan epistemologis terhadap budaya kami."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan tetua adat tersebut menunjukkan bahwa nilai Berkolok dalam upacara adat Rejang bersifat...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Ekonomis-transaksional — setiap partisipasi harus dihargai dengan uang agar efisien</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Multidimensi-holistik — mengintegrasikan gotong royong material, spiritual, emosional, dan pengetahuan dalam satu kesatuan partisipasi kolektif yang tidak bisa diukur dengan logika pasar</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Individualistik — setiap orang berpartisipasi untuk kepentingan pribadi</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Kompetitif — warga bersaing untuk menunjukkan siapa yang paling dermawan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Pragmatis-sempit — hanya berfokus pada sumbangan material tanpa dimensi lain</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-3">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Tetua adat menolak logika kapitalis yang mengukur segala sesuatu dengan uang. Berkolok adalah manifestasi multidimensi-holistik: material, spiritual, emosional, dan pengetahuan — tidak bisa direduksi menjadi transaksi ekonomi. Mengukurnya dengan logika pasar adalah kekerasan epistemologis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 4: Akulturasi Islam-Adat -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">04</span>
+                            </div>
+                            <h5 class="text-white font-medium">Akulturasi Islam-Adat</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam sebuah diskusi lintas agama, seorang ulama puritan menyatakan: "Unsur-unsur adat pra-Islam dalam upacara Rejang seperti mantra kuno, sesaji kejai, dan Tari Kejei adalah bentuk syirik yang harus dihapus total. Islam harus membersihkan budaya dari semua pengaruh pra-Islam." Seorang budayawan Rejang yang juga seorang ulama moderat menanggapi: "Pendekatan Anda mengabaikan prinsip 'Adat bersendi syarak, syarak bersendi Kitabullah' yang telah dipraktikkan leluhur kami selama berabad-abad. Yang kami lakukan bukan sinkretisme yang membingungkan, melainkan integrasi elegan — Islam memberikan kerangka spiritual universal, adat memberikan ekspresi kultural khas. Keduanya saling memperkaya tanpa saling menghapus, selama tidak bertentangan dengan prinsip tauhid."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan ulama moderat tersebut menunjukkan bahwa akulturasi Islam-adat dalam upacara Rejang bersifat...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Konfrontatif — Islam dan adat saling bertentangan dan harus dipisahkan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Subordinatif — adat harus sepenuhnya tunduk pada Islam tanpa ekspresi kultural khas</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Integratif-harmonis — Islam memberikan kerangka spiritual universal, adat memberikan ekspresi kultural khas, keduanya saling memperkaya tanpa saling menghapus selama tidak bertentangan dengan tauhid</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Sinkretis-membingungkan — mencampuradukkan Islam dan adat tanpa filter sehingga menciptakan kebingungan teologis</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Sekularis — memisahkan sepenuhnya urusan agama dari urusan adat</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-4">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Ulama moderat menekankan bahwa akulturasi Islam-adat di Rejang bukan sinkretisme membingungkan, melainkan integrasi elegan: Islam = kerangka spiritual universal, adat = ekspresi kultural khas. Keduanya saling memperkaya tanpa saling menghapus, dengan prinsip tauhid sebagai filter. Ini adalah pendekatan integratif-harmonis.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 5: Tantangan Pelestarian -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">05</span>
+                            </div>
+                            <h5 class="text-white font-medium">Tantangan Pelestarian</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang pengembang pariwisata mengusulkan: "Mari kita 'pentaskan' ritual Bekejai setiap malam di hotel-hotel mewah sebagai atraksi wisata premium. Ini akan menarik wisatawan internasional dan meningkatkan pendapatan daerah secara drastis." Seorang ahli antropologi budaya menanggapi dengan hati-hati: "Usulan Anda mengandung dua masalah serius. Pertama, Bekejai adalah ritual sakral yang memerlukan konteks spiritual tertentu — mementaskannya di hotel akan mengubahnya dari ritual menjadi tontonan, menghilangkan makna sakralnya. Kedua, ini akan mempercepat hilangnya regenerasi tetua adat karena generasi muda akan melihat Bekejai hanya sebagai 'pertunjukan', bukan sebagai praktik spiritual yang hidup. Kita perlu pendekatan yang lebih hati-hati — dokumentasi dan festival edukatif, bukan komodifikasi."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Kekhawatiran ahli antropologi tersebut mencerminkan tantangan pelestarian yang disebut...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Regenerasi tetua adat — kurangnya penerus pengetahuan ritual</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Pergeseran nilai generasi muda — generasi muda menganggap upacara adat kuno</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Komodifikasi ritual — upacara sakral "dipentaskan" di luar konteks aslinya untuk pariwisata, mengubahnya dari praktik spiritual menjadi tontonan, sekaligus mempercepat hilangnya regenerasi tetua adat</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Konflik dengan norma agama — pertentangan antara ritual pra-Islam dan pemahaman agama tertentu</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Kurangnya dokumentasi audio-visual untuk arsip digital</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-5">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Antropolog menekankan dua masalah: (1) Bekejai berubah dari ritual sakral menjadi tontonan ketika dipentaskan di hotel (komodifikasi), dan (2) generasi muda akan melihatnya hanya sebagai pertunjukan, mempercepat hilangnya regenerasi tetua adat. Ini adalah tantangan komodifikasi ritual — mengubah praktik spiritual menjadi komoditas pariwisata.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Periksa Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="toggleAllExplanations()" id="toggleBtn" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Tampilkan Pembahasan
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in overflow-y-auto">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-lg w-full text-center border border-luxury-gold/30 shadow-2xl my-8">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif Bab 9</h3>
+                    <p class="text-gray-400 text-sm mb-6">Upacara Adat: Bekejai dan Ritual Kehidupan</p>
+                    
+                    <!-- Progress Ring -->
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <svg class="progress-ring w-48 h-48">
+                            <circle class="text-luxury-700" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96"></circle>
+                            <circle id="progressCircle" class="progress-ring-circle text-luxury-gold" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96" stroke-dasharray="502.65" stroke-dashoffset="502.65"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div class="text-5xl font-bold gold-text" id="scoreDisplay">0</div>
+                            <div class="text-sm text-gray-400">dari 5 soal</div>
+                            <div class="text-lg text-luxury-gold mt-1" id="percentDisplay">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Message -->
+                    <div class="glass-card p-4 rounded-lg mb-6 text-left">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Umpan Balik</p>
+                        <p class="text-gray-300 text-sm font-light" id="scoreMessage">Klik tombol di bawah untuk melihat pembahasan setiap soal.</p>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="showAllExplanations(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Lihat Pembahasan</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Ulangi Kuis</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="8.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 8
+            </a>
+            <a href="10.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 10
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+            <p class="mt-2">
+                <a href="mailto:aminpagarayu22@gmail.com" class="text-gray-500 hover:text-luxury-gold transition-colors text-sm">aminpagarayu22@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        // Handle visual selection of radio buttons
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                }
+            });
+
+            if (!allAnswered) {
+                alert('⚠️ Silakan jawab semua soal terlebih dahulu sebelum memeriksa hasil.');
+                return;
+            }
+
+            const percent = Math.round((score / totalQuestions) * 100);
+            
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('percentDisplay').textContent = percent + '%';
+            
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 80;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            
+            let message = "";
+            if (score === 5) {
+                message = "🌟 Sempurna! Anda telah memahami upacara adat Rejang dengan sangat baik — dari makna Bekejai hingga akulturasi Islam-adat. Lanjutkan ke Bab 10!";
+            } else if (score >= 4) {
+                message = "✨ Luar biasa! Pemahaman Anda sangat baik. Tinjau pembahasan untuk soal yang kurang tepat.";
+            } else if (score >= 3) {
+                message = "👍 Bagus! Anda memahami konsep dasar, namun beberapa aspek perlu ditinjau kembali melalui pembahasan.";
+            } else if (score >= 2) {
+                message = "📚 Cukup. Disarankan untuk membaca ulang materi Bab 9 sebelum melanjutkan.";
+            } else {
+                message = "🔄 Anda perlu mempelajari ulang materi Bab 9 secara menyeluruh. Silakan baca kembali materi sebelum mengulang kuis.";
+            }
+            document.getElementById('scoreMessage').textContent = message;
+            
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function toggleAllExplanations() {
+            const explanations = document.querySelectorAll('.explanation-box');
+            const toggleBtn = document.getElementById('toggleBtn');
+            const anyHidden = Array.from(explanations).some(exp => !exp.classList.contains('show'));
+            
+            explanations.forEach(exp => {
+                if (anyHidden) {
+                    exp.classList.add('show');
+                } else {
+                    exp.classList.remove('show');
+                }
+            });
+            
+            toggleBtn.textContent = anyHidden ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+        }
+
+        function showAllExplanations() {
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.add('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Sembunyikan Pembahasan';
+            
+            setTimeout(() => {
+                document.getElementById('explanation-1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.remove('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Tampilkan Pembahasan';
+            
+            const circle = document.getElementById('progressCircle');
+            circle.style.strokeDashoffset = 502.65;
+            
+            document.getElementById('uji-formatif').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

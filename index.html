@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kesenian Budaya Rejang Lebong - Muhammad Shidiequel Amin, S.Pd.</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Playfair Display (Serif/Luxury) & Inter (Sans/Modern) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurasi Tema Kustom -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: {
+                            950: '#05080F', // Deepest dark
+                            900: '#0B0F19', // Very dark slate
+                            800: '#151B2B', // Dark slate
+                            gold: '#D4AF37', // Classic gold
+                            goldLight: '#F3E5AB', // Pale gold
+                        }
+                    },
+                    fontFamily: {
+                        serif: ['"Playfair Display"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .gold-gradient {
+            background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #D4AF37 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .gold-border {
+            border: 1px solid rgba(212, 175, 55, 0.25);
+        }
+        .chapter-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .chapter-card:hover {
+            transform: translateY(-6px);
+            border-color: #D4AF37;
+            box-shadow: 0 20px 40px -15px rgba(212, 175, 55, 0.15);
+        }
+        .glow-effect {
+            box-shadow: 0 0 60px -15px rgba(212, 175, 55, 0.25);
+        }
+    </style>
+</head>
+<body class="bg-luxury-950 text-gray-300 font-sans antialiased selection:bg-luxury-gold selection:text-luxury-950">
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20 pb-10">
+        <!-- Background Decorative Elements -->
+        <div class="absolute top-0 left-0 w-full h-full overflow-hidden z-0 pointer-events-none">
+            <div class="absolute top-[-10%] right-[-5%] w-[600px] h-[600px] bg-luxury-gold opacity-[0.03] rounded-full blur-3xl"></div>
+            <div class="absolute bottom-[-10%] left-[-5%] w-[700px] h-[700px] bg-luxury-gold opacity-[0.03] rounded-full blur-3xl"></div>
+            <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-full h-full bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMSIgY3k9IjEiIHI9IjEiIGZpbGw9InJnYmEoMjEyLCAxNzUsIDU1LCAwLjA1KSIvPjwvc3ZnPg==')] opacity-30"></div>
+        </div>
+
+        <div class="container mx-auto px-6 z-10 grid md:grid-cols-2 gap-16 items-center">
+            <!-- Book Cover -->
+            <div class="flex justify-center md:justify-end order-2 md:order-1">
+                <div class="relative group">
+                    <div class="absolute -inset-2 bg-gradient-to-br from-luxury-gold to-yellow-200 rounded-2xl blur opacity-20 group-hover:opacity-40 transition duration-700"></div>
+                    <img src="cover-buku.png" alt="Cover Buku Kesenian Budaya Rejang Lebong" class="relative rounded-xl shadow-2xl w-72 md:w-80 lg:w-96 object-cover border border-luxury-gold/30 glow-effect">
+                </div>
+            </div>
+
+            <!-- Text Content -->
+            <div class="text-center md:text-left space-y-8 order-1 md:order-2">
+                <div class="inline-block px-4 py-1.5 rounded-full border border-luxury-gold/30 bg-luxury-gold/5 backdrop-blur-sm">
+                    <span class="text-luxury-gold font-medium tracking-[0.15em] uppercase text-xs">Publikasi Akademik & Budaya</span>
+                </div>
+                
+                <h1 class="font-serif text-5xl md:text-6xl lg:text-7xl font-bold leading-[1.1]">
+                    <span class="gold-gradient">Kesenian Budaya</span><br>
+                    <span class="text-white">Rejang Lebong</span>
+                </h1>
+                
+                <p class="text-gray-400 text-lg md:text-xl max-w-lg mx-auto md:mx-0 leading-relaxed font-light">
+                    Sebuah eksplorasi mendalam dan komprehensif tentang warisan seni, tradisi, dan identitas budaya masyarakat Rejang Lebong yang lestari sepanjang zaman.
+                </p>
+                
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start pt-2">
+                    <a href="#daftar-isi" class="px-8 py-4 bg-luxury-gold text-luxury-950 font-semibold rounded-full hover:bg-yellow-400 transition duration-300 shadow-lg shadow-luxury-gold/20 text-center">
+                        Jelajahi Isi Buku
+                    </a>
+                    <a href="#tentang-penulis" class="px-8 py-4 border border-luxury-gold/50 text-luxury-gold font-semibold rounded-full hover:bg-luxury-gold/10 transition duration-300 text-center">
+                        Tentang Penulis
+                    </a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+            <svg class="w-6 h-6 text-luxury-gold/50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+        </div>
+    </section>
+
+    <!-- Author Section -->
+    <section id="tentang-penulis" class="py-24 bg-luxury-900/50 border-y border-luxury-gold/10">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto bg-luxury-800/40 rounded-2xl p-8 md:p-12 gold-border backdrop-blur-md flex flex-col md:flex-row items-center gap-10 shadow-2xl">
+                <div class="flex-shrink-0 relative">
+                    <div class="absolute -inset-1 bg-luxury-gold rounded-full blur opacity-20"></div>
+                    <img src="photo-penulis.png" alt="Muhammad Shidiequel Amin, S.Pd." class="relative w-44 h-44 rounded-full object-cover border-4 border-luxury-950 shadow-xl">
+                </div>
+                <div class="text-center md:text-left space-y-4 flex-1">
+                    <h2 class="font-serif text-3xl md:text-4xl font-bold text-white">Muhammad Shidiequel Amin, S.Pd.</h2>
+                    <div class="h-1 w-24 bg-luxury-gold mx-auto md:mx-0 rounded-full"></div>
+                    <p class="text-luxury-gold font-medium text-lg">Mahasiswa S2 Pendidikan Bahasa Arab</p>
+                    <p class="text-gray-400 font-light">Program Pascasarjana, IAIN Curup</p>
+                    
+                    <div class="pt-6 flex flex-col sm:flex-row items-center md:items-start gap-4 text-gray-300">
+                        <a href="mailto:aminpagarayu22@gmail.com" class="flex items-center gap-3 px-6 py-3 rounded-lg bg-luxury-950 border border-luxury-gold/20 hover:border-luxury-gold/50 hover:text-luxury-gold transition duration-300 group">
+                            <svg class="w-5 h-5 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                            <span class="group-hover:underline">aminpagarayu22@gmail.com</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Chapters Section -->
+    <section id="daftar-isi" class="py-24 relative">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16 space-y-4">
+                <span class="text-luxury-gold font-medium tracking-widest uppercase text-sm">Struktur Pembelajaran</span>
+                <h2 class="font-serif text-4xl md:text-5xl font-bold text-white">Daftar Isi Buku</h2>
+                <p class="text-gray-400 max-w-2xl mx-auto font-light">10 Bab komprehensif yang mengupas tuntas kekayaan budaya Rejang Lebong, dilengkapi dengan evaluasi pembelajaran terstruktur.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                
+                <!-- Bab 1 -->
+                <a href="1.html" target="_blank" class="chapter-card block bg-luxury-800/40 p-7 rounded-xl gold-border backdrop-blur-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold opacity-80 group-hover:opacity-100 transition">01</span>
+                        <svg class="w-5 h-5 text-gray-600 group-hover:text-luxury-gold transition" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-luxury-gold transition">Pengantar Filsafat dan Estetika Budaya Rejang</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Landasan filosofis, ruang lingkup, dan nilai estetika kesenian tradisional masyarakat Rejang Lebong.</p>
+                </a>
+
+                <!-- Bab 2 -->
+                <a href="2.html" target="_blank" class="chapter-card block bg-luxury-800/40 p-7 rounded-xl gold-border backdrop-blur-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold opacity-80 group-hover:opacity-100 transition">02</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-luxury-gold transition">Sejarah Sosial dan Akar Peradaban Rejang</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Penelusuran historis asal-usul, migrasi, dan pembentukan peradaban awal di tanah Rejang.</p>
+                </a>
+
+                <!-- Bab 3 -->
+                <a href="3.html" target="_blank" class="chapter-card block bg-luxury-800/40 p-7 rounded-xl gold-border backdrop-blur-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold opacity-80 group-hover:opacity-100 transition">03</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-luxury-gold transition">Aksara Kaganga: Identitas dan Warisan Tulisan</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Eksplorasi sistem penulisan tradisional, simbolisme, dan upaya pelestarian aksara leluhur.</p>
+                </a>
+
+                <!-- Bab 4 -->
+                <a href="4.html" target="_blank" class="chapter-card block bg-luxury-800/40 p-7 rounded-xl gold-border backdrop-blur-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold opacity-80 group-hover:opacity-100 transition">04</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-luxury-gold transition">Seni Pertunjukan: Tari Kejei, Andun, dan Tradisi Lisan</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Analisis gerak, fungsi sosial, dan nilai estetika tari-tarian serta sastra lisan khas Rejang.</p>
+                </a>
+
+                <!-- Bab 5: UTS -->
+                <a href="5.html" target="_blank" class="chapter-card block bg-luxury-gold/10 p-7 rounded-xl border-2 border-luxury-gold/60 backdrop-blur-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-luxury-gold text-luxury-950 text-[10px] font-bold px-3 py-1.5 rounded-bl-lg tracking-wider">EVALUASI</div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold">05</span>
+                        <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Ujian Tengah Semester</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">Evaluasi komprehensif pemahaman materi dan esai reflektif mengenai Bab 1 hingga Bab 4.</p>
+                </a>
+
+                <!-- Bab 6 -->
+                <a href="6.html" target="_blank" class="chapter-card block bg-luxury-800/40 p-7 rounded-xl gold-border backdrop-blur-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold opacity-80 group-hover:opacity-100 transition">06</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-luxury-gold transition">Seni Musik Tradisional: Kulintang, Krilu, dan Dol</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Instrumen musik khas, teknik permainan, dan perannya dalam mengiringi upacara adat.</p>
+                </a>
+
+                <!-- Bab 7 -->
+                <a href="7.html" target="_blank" class="chapter-card block bg-luxury-800/40 p-7 rounded-xl gold-border backdrop-blur-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold opacity-80 group-hover:opacity-100 transition">07</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-luxury-gold transition">Fenomena Gitar Tunggal: Seni Kontemporer Urang Rejang</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Dinamika musik gitar tunggal sebagai ekspresi budaya populer yang melekat pada identitas Rejang.</p>
+                </a>
+
+                <!-- Bab 8 -->
+                <a href="8.html" target="_blank" class="chapter-card block bg-luxury-800/40 p-7 rounded-xl gold-border backdrop-blur-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold opacity-80 group-hover:opacity-100 transition">08</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-luxury-gold transition">Arsitektur Vernakular: Rumah Adat Bubungan Lima</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Filosofi bangun ruang, ornamen ukiran, dan tata letak tradisional permukiman Rejang.</p>
+                </a>
+
+                <!-- Bab 9 -->
+                <a href="9.html" target="_blank" class="chapter-card block bg-luxury-800/40 p-7 rounded-xl gold-border backdrop-blur-sm group">
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold opacity-80 group-hover:opacity-100 transition">09</span>
+                    </div>
+                    <h3 class="text-xl font-semibold text-white mb-2 group-hover:text-luxury-gold transition">Ritual dan Upacara Adat: Bekejai dan Daur Hidup</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">Tata cara, makna spiritual, dan gotong royong dalam rangkaian upacara siklus hidup masyarakat.</p>
+                </a>
+
+                <!-- Bab 10: UAS -->
+                <a href="10.html" target="_blank" class="chapter-card block bg-luxury-gold/10 p-7 rounded-xl border-2 border-luxury-gold/60 backdrop-blur-sm relative overflow-hidden group">
+                    <div class="absolute top-0 right-0 bg-luxury-gold text-luxury-950 text-[10px] font-bold px-3 py-1.5 rounded-bl-lg tracking-wider">EVALUASI AKHIR</div>
+                    <div class="flex items-center justify-between mb-4">
+                        <span class="text-luxury-gold font-serif text-3xl font-bold">10</span>
+                        <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-2">Ujian Akhir Semester</h3>
+                    <p class="text-gray-300 text-sm leading-relaxed">Evaluasi komprehensif seluruh materi, studi kasus, dan proyek akhir pengayaan budaya.</p>
+                </a>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-luxury-950 border-t border-luxury-gold/10 py-12">
+        <div class="container mx-auto px-6 text-center space-y-6">
+            <h3 class="font-serif text-2xl font-bold text-white">Kesenian Budaya Rejang Lebong</h3>
+            <p class="text-gray-500 font-light italic">"Melestarikan warisan, membangun identitas peradaban."</p>
+            
+            <div class="flex justify-center items-center gap-2 text-gray-400">
+                <svg class="w-5 h-5 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                <a href="mailto:aminpagarayu22@gmail.com" class="hover:text-luxury-gold transition duration-300">aminpagarayu22@gmail.com</a>
+            </div>
+            
+            <div class="pt-8 border-t border-luxury-gold/10">
+                <p class="text-gray-600 text-sm">
+                    &copy; 2026 <span class="text-gray-400">Muhammad Shidiequel Amin, S.Pd.</span> | Program Pascasarjana IAIN Curup. All rights reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

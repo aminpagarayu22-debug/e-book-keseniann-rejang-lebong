@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bab 8: Fenomena Gitar Tunggal - Seni Kontemporer Urang Rejang</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        luxury: {
+                            900: '#0a0a0a',
+                            800: '#121212',
+                            700: '#1a1a1a',
+                            600: '#262626',
+                            gold: '#D4AF37',
+                            goldLight: '#F4E4BC',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0a0a0a;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(212, 175, 55, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.03) 0px, transparent 50%);
+            color: #e5e5e5;
+        }
+        .gold-text {
+            background: linear-gradient(to right, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .quiz-option {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        .quiz-option:hover {
+            background: rgba(212, 175, 55, 0.1);
+            border-color: rgba(212, 175, 55, 0.5);
+        }
+        .quiz-option.selected {
+            background: rgba(212, 175, 55, 0.15);
+            border-color: #D4AF37;
+        }
+        .quiz-option.correct {
+            background: rgba(16, 185, 129, 0.2) !important;
+            border-color: #10b981 !important;
+            color: #6ee7b7;
+        }
+        .quiz-option.incorrect {
+            background: rgba(239, 68, 68, 0.2) !important;
+            border-color: #ef4444 !important;
+            color: #fca5a5;
+        }
+        .fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .section-number {
+            background: linear-gradient(135deg, #D4AF37, #aa771c);
+            color: #0a0a0a;
+            font-weight: 700;
+            font-family: 'Playfair Display', serif;
+        }
+        .era-card {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border: 1px solid rgba(212, 175, 55, 0.25);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .era-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(212, 175, 55, 0.1), transparent);
+            transition: left 0.6s ease;
+        }
+        .era-card:hover::before {
+            left: 100%;
+        }
+        .era-card:hover {
+            border-color: rgba(212, 175, 55, 0.6);
+            transform: translateY(-4px);
+            box-shadow: 0 15px 30px -10px rgba(212, 175, 55, 0.2);
+        }
+        .feature-item {
+            border-left: 3px solid #D4AF37;
+            transition: all 0.3s ease;
+        }
+        .feature-item:hover {
+            border-left-width: 6px;
+            padding-left: 1.5rem;
+        }
+        .quote-box {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+            position: relative;
+        }
+        .quote-box::before {
+            content: '"';
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 5rem;
+            color: rgba(212, 175, 55, 0.2);
+            font-family: 'Playfair Display', serif;
+        }
+        .song-card {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(168, 85, 247, 0.02) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.2);
+            transition: all 0.3s ease;
+        }
+        .song-card:hover {
+            border-color: rgba(168, 85, 247, 0.5);
+            transform: translateY(-3px);
+        }
+        .lyric-box {
+            background: linear-gradient(135deg, rgba(168, 85, 247, 0.1) 0%, rgba(168, 85, 247, 0.03) 100%);
+            border: 1px solid rgba(168, 85, 247, 0.3);
+            font-family: 'Playfair Display', serif;
+            font-style: italic;
+            position: relative;
+        }
+        .lyric-box::before {
+            content: '🎵';
+            position: absolute;
+            top: -15px;
+            left: 15px;
+            font-size: 2rem;
+            font-style: normal;
+        }
+        .function-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+            transition: all 0.3s ease;
+        }
+        .function-card:hover {
+            border-color: rgba(16, 185, 129, 0.5);
+            transform: translateY(-3px);
+        }
+        .comparison-table th {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.2) 0%, rgba(212, 175, 55, 0.05) 100%);
+            border-bottom: 2px solid rgba(212, 175, 55, 0.4);
+        }
+        .comparison-table td {
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .comparison-table tr:hover td {
+            background: rgba(212, 175, 55, 0.03);
+        }
+        .challenge-card {
+            transition: all 0.3s ease;
+            border-left: 3px solid;
+        }
+        .challenge-card:hover {
+            transform: translateX(5px);
+        }
+        .challenge-warning {
+            background: linear-gradient(135deg, rgba(251, 146, 60, 0.08) 0%, rgba(251, 146, 60, 0.02) 100%);
+            border-color: #fb923c;
+        }
+        .opportunity-card {
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.08) 0%, rgba(16, 185, 129, 0.02) 100%);
+            border: 1px solid rgba(16, 185, 129, 0.2);
+        }
+        .case-narrative {
+            background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%);
+            border-left: 3px solid #D4AF37;
+            font-style: italic;
+        }
+        .explanation-box {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease, padding 0.5s ease, margin 0.5s ease;
+            background: rgba(16, 185, 129, 0.05);
+            border-left: 3px solid #10b981;
+        }
+        .explanation-box.show {
+            max-height: 500px;
+            padding: 1rem;
+            margin-top: 1rem;
+        }
+        .hots-badge {
+            background: rgba(239, 68, 68, 0.15);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+        }
+        .quiz-info-card {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(99, 102, 241, 0.02) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+        }
+        .progress-ring {
+            transform: rotate(-90deg);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 1s ease-out;
+            stroke-linecap: round;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 start-0 border-b border-white/5 bg-luxury-900/90 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between mx-auto p-4">
+            <a href="index.html" class="flex items-center space-x-3 rtl:space-x-reverse">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="self-center text-lg font-serif font-semibold whitespace-nowrap text-white">Kembali ke Beranda</span>
+            </a>
+            <div class="hidden w-full md:block md:w-auto">
+                <ul class="font-medium flex flex-col p-4 md:p-0 mt-4 md:flex-row md:space-x-8 rtl:space-x-reverse md:mt-0">
+                    <li><a href="#materi" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Materi</a></li>
+                    <li><a href="#rangkuman" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Rangkuman</a></li>
+                    <li><a href="#uji-formatif" class="block py-2 px-3 text-gray-300 hover:text-luxury-gold transition-colors">Uji Formatif</a></li>
+                    <li><a href="9.html" class="block py-2 px-3 text-luxury-gold border border-luxury-gold/30 rounded-sm hover:bg-luxury-gold/10 transition-colors">Bab 9 →</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header Section -->
+    <header class="pt-32 pb-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto text-center">
+        <div class="inline-flex items-center px-3 py-1 rounded-full border border-luxury-gold/30 bg-luxury-gold/10 text-luxury-gold text-xs font-medium tracking-wider uppercase mb-6">
+            Bab 8 • Kesenian Budaya Rejang Lebong
+        </div>
+        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-serif font-bold leading-tight text-white mb-4">
+            Fenomena <span class="gold-text">Gitar Tunggal</span>
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-serif text-gray-400 italic font-light max-w-3xl mx-auto">
+            Seni Kontemporer Urang Rejang: Suara Hati dari Lebong untuk Dunia
+        </h2>
+        <div class="mt-6 flex items-center justify-center gap-4 text-sm text-gray-500">
+            <span>Oleh: Muhammad Shidiequel Amin, S.Pd.</span>
+            <span class="w-1 h-1 bg-luxury-gold rounded-full"></span>
+            <span>S2 Pendidikan Bahasa Arab</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="materi" class="flex-grow px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto w-full space-y-8 pb-20">
+        
+        <!-- Tujuan Pembelajaran -->
+        <section class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-luxury-gold">
+            <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                <svg class="w-6 h-6 text-luxury-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zM9 10l12-3"></path></svg>
+                Capaian Pembelajaran Bab
+            </h3>
+            <ul class="space-y-3 text-gray-300 font-light leading-relaxed">
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Memahami Gitar Tunggal sebagai seni kontemporer khas Rejang Lebong yang hidup dan dinamis.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Menganalisis sejarah evolusi Gitar Tunggal dari era awal hingga era digital.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengidentifikasi karakteristik musikal yang membedakan Gitar Tunggal dari genre lain.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Mengevaluasi fungsi sosial-budaya dan peran Gitar Tunggal dalam pelestarian identitas Rejang.</span></li>
+                <li class="flex items-start gap-3"><span class="text-luxury-gold mt-1">✦</span><span>Membedakan Gitar Tunggal dengan musik tradisional Rejang (Kulintang, Krilu, Dol).</span></li>
+            </ul>
+        </section>
+
+        <!-- Section 1: Pengantar -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">01</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Pengantar: Suara Hati Urang Rejang</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Jika Kulintang, Krilu, dan Dol adalah suara sakral leluhur, maka <strong class="text-luxury-gold">Gitar Tunggal</strong> adalah suara hati masyarakat Rejang masa kini. Berbeda dengan musik tradisional yang terikat pada ritual dan upacara adat, Gitar Tunggal adalah ekspresi budaya populer yang hidup, dinamis, dan menyatu dengan ritme kehidupan sehari-hari <em>urang Rejang</em>.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Gitar Tunggal bukan sekadar genre musik — ia adalah <strong class="text-luxury-gold">soundtrack kehidupan</strong>: mengiringi malam di teras rumah, memeriahkan pernikahan, menghibur di acara komunitas, hingga menjadi kebanggaan dalam festival budaya. Melalui petikan gitar akustik dan tembang dalam bahasa Rejang, Gitar Tunggal menjadi medium ekspresi perasaan, cerita rakyat, kritik sosial, dan identitas kultural.
+            </p>
+
+            <div class="quote-box p-6 rounded-lg my-4">
+                <p class="text-luxury-goldLight font-serif text-lg pl-8">
+                    Gitar Tunggal adalah Cito Coa Sapei — suara hati urang Rejang, dari Lebong untuk dunia.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 2: Sejarah -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">02</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Sejarah dan Asal-Usul</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Gitar Tunggal Rejang diperkirakan berkembang sejak <strong class="text-luxury-gold">pertengahan abad ke-20</strong>, seiring dengan masuknya gitar akustik ke wilayah Rejang Lebong melalui interaksi dengan budaya Melayu, Minangkabau, dan pengaruh musik pop Barat. Namun, masyarakat Rejang tidak begitu saja meniru — mereka mengadaptasi instrumen ini dengan gaya, teknik, dan bahasa mereka sendiri, melahirkan bentuk ekspresi yang unik dan khas.
+            </p>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Awalnya, Gitar Tunggal dimainkan secara informal oleh pemuda-pemuda Rejang di teras rumah, di ladang, atau di acara-acara kecil. Seiring waktu, ia berkembang menjadi fenomena budaya yang lebih luas, dengan tokoh-tokoh seniman yang menciptakan lagu-lagu ikonik dan gaya permainan yang khas.
+            </p>
+
+            <!-- Timeline Era -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="era-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-sm">1950-70</span>
+                        </div>
+                        <h5 class="text-white font-medium">Era Awal</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Gitar Tunggal mulai dimainkan secara informal oleh pemuda Rejang. Gaya permainan terinspirasi dari musik Melayu dan keroncong, tetapi mulai dikembangkan dengan ciri khas lokal.</p>
+                </div>
+
+                <div class="era-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-sm">1980-00</span>
+                        </div>
+                        <h5 class="text-white font-medium">Era Perkembangan</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Muncul tokoh-tokoh seniman seperti Fikri Bae yang mengangkat Gitar Tunggal ke panggung yang lebih luas. Lagu-lagu ikonik mulai diciptakan dan direkam.</p>
+                </div>
+
+                <div class="era-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-sm">2000+</span>
+                        </div>
+                        <h5 class="text-white font-medium">Era Digital</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Gitar Tunggal masuk ke platform digital (YouTube, Spotify, media sosial). Generasi muda mulai menciptakan konten dan mengolaborasikannya dengan genre modern.</p>
+                </div>
+
+                <div class="era-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-sm">KINI</span>
+                        </div>
+                        <h5 class="text-white font-medium">Era Kontemporer</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Gitar Tunggal menjadi simbol identitas Rejang modern, ditampilkan dalam festival budaya nasional, dan menjadi objek kajian akademis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3: Karakteristik Musikal -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">03</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Karakteristik Musikal</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Gitar Tunggal Rejang memiliki ciri khas yang membedakannya dari genre musik gitar lainnya di Nusantara:
+            </p>
+
+            <div class="space-y-4 my-6">
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">I</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Teknik Petikan Khas</h5>
+                            <p class="text-gray-400 text-sm font-light">Menggunakan pola petikan <strong class="text-luxury-gold">fingerstyle</strong> yang unik, seringkali dengan aransemen melodis yang kompleks. Petikan ini menghasilkan alunan yang khas dan langsung dikenali sebagai "suara Rejang".</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">II</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Tembang dalam Bahasa Rejang</h5>
+                            <p class="text-gray-400 text-sm font-light">Lirik lagu menggunakan <strong class="text-luxury-gold">bahasa Rejang</strong> dengan struktur pantun atau syair tradisional. Ini menjadikan Gitar Tunggal sebagai medium pelestarian bahasa daerah.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">III</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Tema Lagu yang Khas</h5>
+                            <p class="text-gray-400 text-sm font-light">Tema-tema yang diangkat meliputi <strong class="text-luxury-gold">kerinduan pada kampung halaman, cinta, kritik sosial, cerita rakyat, dan refleksi kehidupan sehari-hari</strong> urang Rejang.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">IV</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Instrumentasi Minimalis</h5>
+                            <p class="text-gray-400 text-sm font-light">Sesuai namanya, Gitar Tunggal hanya menggunakan <strong class="text-luxury-gold">satu gitar akustik</strong> (tanpa iringan instrumen lain). Kesederhanaan ini justru menjadi kekuatan — menonjolkan keintiman dan kedalaman ekspresi.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="feature-item glass-card p-5 rounded-r-lg pl-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-12 h-12 rounded-lg bg-luxury-gold/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-luxury-gold font-bold text-lg">V</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-2">Nuansa Melankolis</h5>
+                            <p class="text-gray-400 text-sm font-light">Banyak lagu Gitar Tunggal memiliki <strong class="text-luxury-gold">nuansa melankolis</strong> yang mencerminkan karakter masyarakat Rejang yang puitis, reflektif, dan dekat dengan alam.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 4: Lagu Ikonik & Tokoh -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">04</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Lagu-Lagu Ikonik dan Tokoh Penting</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Beberapa lagu dan tokoh telah menjadi ikon Gitar Tunggal Rejang, mewakili jiwa dan identitas budaya masyarakat:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="song-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">🎵</span>
+                        </div>
+                        <h5 class="text-white font-medium">"Batang Hari Sembilan"</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light mb-3">Lagu legendaris yang menjadi simbol identitas Rejang. "Batang Hari Sembilan" merujuk pada sembilan sungai yang mengalir di wilayah Rejang Lebong, menjadi metafora untuk kehidupan dan kerinduan pada tanah leluhur.</p>
+                    <div class="lyric-box p-4 rounded-lg">
+                        <p class="text-purple-200 text-sm text-center leading-relaxed">
+                            "Batang hari sembilan, aluan air ke laut...<br>
+                            Rindu denai pada negeri, tempat denai dilahirkan..."
+                        </p>
+                    </div>
+                </div>
+
+                <div class="song-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">🎵</span>
+                        </div>
+                        <h5 class="text-white font-medium">"Dide Bekabar"</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Lagu yang menceritakan kerinduan seseorang kepada kekasih atau keluarga yang jauh. Judulnya dalam bahasa Rejang berarti <strong class="text-purple-300">"Di mana kabar"</strong> — ungkapan rindu yang universal namun dikemas dengan kearifan lokal.</p>
+                </div>
+
+                <div class="song-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">👤</span>
+                        </div>
+                        <h5 class="text-white font-medium">Tokoh: Fikri Bae</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Salah satu tokoh paling berpengaruh dalam dunia Gitar Tunggal Rejang. Gaya permainannya yang khas dan lagu-lagunya yang puitis telah menginspirasi banyak musisi muda. Namanya menjadi sinonim dengan Gitar Tunggal Rejang di telinga masyarakat lokal.</p>
+                </div>
+
+                <div class="song-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-lg bg-purple-500/20 flex items-center justify-center">
+                            <span class="text-purple-400 font-bold text-lg">👤</span>
+                        </div>
+                        <h5 class="text-white font-medium">Tokoh: Cito Coa Sapei</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Nama yang juga lekat dengan Gitar Tunggal Rejang. Karyanya mencerminkan suara hati urang Rejang — puitis, reflektif, dan penuh penghayatan. Lagunya sering menjadi pengiring dalam acara-acara budaya dan malam etnis.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 5: Fungsi Sosial dan Budaya -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">05</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Fungsi Sosial dan Budaya</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Gitar Tunggal memiliki peran yang sangat penting dalam kehidupan sosial masyarakat Rejang Lebong:
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="function-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">💭</span>
+                        <h5 class="text-white font-medium">Media Ekspresi Perasaan</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Gitar Tunggal menjadi medium untuk mengungkapkan perasaan yang sulit diucapkan: rindu, cinta, duka, harapan. Melalui lirik dan melodi, perasaan menemukan salurannya.</p>
+                </div>
+
+                <div class="function-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">🎉</span>
+                        <h5 class="text-white font-medium">Penghibur di Acara Komunal</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Hadir di pernikahan, sunatan, acara desa, hingga festival budaya. Gitar Tunggal menciptakan suasana keakraban dan kebersamaan.</p>
+                </div>
+
+                <div class="function-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">🗣️</span>
+                        <h5 class="text-white font-medium">Pelestari Bahasa Rejang</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Karena lirik lagu menggunakan bahasa Rejang, Gitar Tunggal menjadi medium pelestarian bahasa daerah yang efektif, terutama bagi generasi muda.</p>
+                </div>
+
+                <div class="function-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">🏠</span>
+                        <h5 class="text-white font-medium">Penanda Identitas Budaya</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Bagi urang Rejang yang merantau, Gitar Tunggal menjadi pengingat akan kampung halaman. Mendengarnya berarti "pulang" secara emosional.</p>
+                </div>
+
+                <div class="function-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">📢</span>
+                        <h5 class="text-white font-medium">Media Kritik Sosial</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Beberapa lagu Gitar Tunggal mengandung kritik sosial yang disampaikan secara halus melalui metafora dan pantun, sesuai dengan budaya Rejang yang tidak konfrontatif.</p>
+                </div>
+
+                <div class="function-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">👥</span>
+                        <h5 class="text-white font-medium">Penghubung Antargenerasi</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Gitar Tunggal dinikmati oleh berbagai generasi — dari kakek-nenek hingga anak muda. Ini menjadikannya jembatan budaya antargenerasi.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 6: Perbandingan dengan Musik Tradisional -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">06</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Gitar Tunggal vs Musik Tradisional</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Meskipun sama-sama bagian dari kesenian Rejang, Gitar Tunggal memiliki perbedaan mendasar dengan musik tradisional (Kulintang, Krilu, Dol):
+            </p>
+
+            <div class="glass-card rounded-lg overflow-hidden my-6">
+                <div class="overflow-x-auto">
+                    <table class="comparison-table w-full text-sm">
+                        <thead>
+                            <tr>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Aspek</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Musik Tradisional</th>
+                                <th class="text-left p-4 text-luxury-goldLight font-medium">Gitar Tunggal</th>
+                            </tr>
+                        </thead>
+                        <tbody class="text-gray-300">
+                            <tr>
+                                <td class="p-4 font-medium text-white">Fungsi Utama</td>
+                                <td class="p-4">Ritual, upacara adat</td>
+                                <td class="p-4">Hiburan, ekspresi pribadi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Sifat</td>
+                                <td class="p-4">Sakral, terikat aturan adat</td>
+                                <td class="p-4">Populer, bebas berkreasi</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Instrumen</td>
+                                <td class="p-4">Kulintang, Krilu, Dol (tradisional)</td>
+                                <td class="p-4">Gitar akustik (modern)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Bahasa Lirik</td>
+                                <td class="p-4">Sering tanpa lirik (instrumental)</td>
+                                <td class="p-4">Bahasa Rejang (bertembang)</td>
+                            </tr>
+                            <tr>
+                                <td class="p-4 font-medium text-white">Konteks</td>
+                                <td class="p-4">Upacara adat, ritual</td>
+                                <td class="p-4">Sehari-hari, acara komunal</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="glass-card p-6 rounded-lg my-4 border-l-2 border-luxury-gold">
+                <p class="text-luxury-goldLight italic font-serif text-lg">
+                    Meskipun berbeda, keduanya saling melengkapi: musik tradisional menjaga akar spiritual, sementara Gitar Tunggal menjaga relevansi budaya Rejang di era modern. Keduanya adalah dua sisi dari mata uang yang sama — identitas budaya Rejang Lebong.
+                </p>
+            </div>
+        </section>
+
+        <!-- Section 7: Tantangan dan Masa Depan -->
+        <section class="space-y-4">
+            <div class="flex items-center gap-4 mb-4">
+                <div class="section-number w-14 h-14 rounded-lg flex items-center justify-center flex-shrink-0 text-2xl">07</div>
+                <h3 class="text-2xl font-serif font-bold text-white">Tantangan dan Masa Depan</h3>
+            </div>
+            <p class="text-gray-300 leading-relaxed font-light text-justify">
+                Gitar Tunggal menghadapi tantangan di era digital, namun peluang juga terbuka lebar:
+            </p>
+
+            <h4 class="text-xl font-serif font-bold text-white mt-6 mb-3">Tantangan Utama</h4>
+
+            <div class="space-y-3 my-4">
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Persaingan dengan Musik Pop Global</h5>
+                            <p class="text-gray-400 text-sm font-light">Generasi muda lebih terekspos pada K-Pop, hip-hop, dan musik pop internasional yang lebih "glamor".</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Penurunan Penguasaan Bahasa Rejang</h5>
+                            <p class="text-gray-400 text-sm font-light">Karena lirik menggunakan bahasa Rejang, penurunan penguasaan bahasa daerah melemahkan apresiasi terhadap Gitar Tunggal.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="challenge-card challenge-warning rounded-lg p-5">
+                    <div class="flex items-start gap-4">
+                        <div class="w-10 h-10 rounded-full bg-orange-500/20 flex items-center justify-center flex-shrink-0">
+                            <span class="text-orange-400 font-bold">⚠️</span>
+                        </div>
+                        <div>
+                            <h5 class="text-white font-medium mb-1">Komersialisasi</h5>
+                            <p class="text-gray-400 text-sm font-light">Ada risiko Gitar Tunggal kehilangan esensinya jika hanya dijadikan komoditas pariwisata tanpa pemahaman makna.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="text-xl font-serif font-bold text-white mt-6 mb-3">Peluang dan Strategi</h4>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+                <div class="opportunity-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Platform Digital</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">YouTube, Spotify, dan media sosial memungkinkan Gitar Tunggal menjangkau audiens global, termasuk diaspora Rejang di seluruh dunia.</p>
+                </div>
+
+                <div class="opportunity-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Kolaborasi Genre</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Kolaborasi dengan genre modern (pop, jazz, folk) dapat membuat Gitar Tunggal lebih relevan bagi generasi muda tanpa kehilangan esensinya.</p>
+                </div>
+
+                <div class="opportunity-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Festival dan Kompetisi</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Festival Gitar Tunggal tingkat daerah dan nasional dapat menjadi panggung regenerasi dan apresiasi.</p>
+                </div>
+
+                <div class="opportunity-card rounded-xl p-5">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="text-emerald-400 font-bold">✓</span>
+                        <h5 class="text-white font-medium">Integrasi Kurikulum</h5>
+                    </div>
+                    <p class="text-gray-400 text-sm font-light">Pengenalan Gitar Tunggal dalam muatan lokal sekolah dapat menumbuhkan apresiasi sejak dini.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Rangkuman -->
+        <section id="rangkuman" class="space-y-4 pt-8">
+            <div class="glass-card rounded-xl p-6 sm:p-8 border-l-4 border-emerald-400">
+                <h3 class="text-2xl font-serif font-bold text-white mb-4 flex items-center gap-3">
+                    <svg class="w-6 h-6 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path></svg>
+                    Rangkuman Bab
+                </h3>
+                <p class="text-gray-300 leading-relaxed font-light text-justify">
+                    Bab ini telah menguraikan <strong>Gitar Tunggal</strong> sebagai fenomena seni kontemporer khas Rejang Lebong. Berakar dari pertengahan abad ke-20, Gitar Tunggal memadukan <strong>gitar akustik dengan tembang berbahasa Rejang</strong>, menghasilkan ekspresi budaya populer yang hidup dan menyatu dengan kehidupan masyarakat. Dengan tokoh-tokoh seperti <strong>Fikri Bae</strong> dan lagu-lagu ikonik seperti <strong>Batang Hari Sembilan</strong>, Gitar Tunggal berfungsi sebagai media ekspresi perasaan, penghibur komunal, pelestari bahasa, dan penanda identitas. Meskipun berbeda dari musik tradisional, keduanya saling melengkapi sebagai dua sisi identitas budaya Rejang Lebong.
+                </p>
+            </div>
+        </section>
+
+        <!-- UJI FORMATIF SECTION -->
+        <section id="uji-formatif" class="pt-12">
+            <div class="flex items-center gap-3 mb-6">
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+                <h3 class="text-3xl font-serif font-bold gold-text text-center">Uji Formatif Bab 8</h3>
+                <div class="h-px flex-1 bg-gradient-to-r from-transparent via-luxury-gold to-transparent"></div>
+            </div>
+            <p class="text-center text-gray-400 mb-4 font-light">Fenomena Gitar Tunggal: Seni Kontemporer Urang Rejang</p>
+
+            <!-- Quiz Info -->
+            <div class="grid grid-cols-3 gap-3 max-w-2xl mx-auto mb-8">
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">5</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Soal</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">~15'</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Menit</div>
+                </div>
+                <div class="quiz-info-card rounded-lg p-4 text-center">
+                    <div class="text-2xl font-bold text-indigo-400">100</div>
+                    <div class="text-xs text-gray-400 uppercase tracking-wider mt-1">Skor Maks</div>
+                </div>
+            </div>
+
+            <form id="quizForm" class="space-y-6">
+                <!-- Soal 1: Karakteristik Gitar Tunggal -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">01</span>
+                            </div>
+                            <h5 class="text-white font-medium">Karakteristik Gitar Tunggal</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang kritikus musik dari Jakarta yang pertama kali mendengar Gitar Tunggal Rejang berkomentar: "Ini hanya musik gitar akustik biasa seperti yang banyak dimainkan di kafe-kafe. Tidak ada yang spesial." Seorang budayawan Rejang menanggapi: "Anda hanya mendengar permukaannya. Coba perhatikan lebih dalam — teknik petikan fingerstyle yang khas, lirik berbahasa Rejang dengan struktur pantun, dan nuansa melankolis yang mencerminkan karakter masyarakat kami. Inilah yang membuat Gitar Tunggal Rejang berbeda dari genre gitar manapun di Nusantara."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan budayawan tersebut menunjukkan bahwa karakteristik utama Gitar Tunggal Rejang yang membedakannya dari genre gitar lainnya adalah...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Penggunaan gitar listrik dengan efek distorsi yang keras dan lirik dalam bahasa Inggris</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Teknik petikan fingerstyle khas dengan tembang berbahasa Rejang, tema yang reflektif, dan nuansa melankolis yang mencerminkan karakter masyarakat Rejang</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Penggunaan ensembl musik lengkap dengan drum, bass, dan synthesizer</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Lirik dalam bahasa Indonesia dengan tema universal yang mudah diterima pasar global</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q1" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Hanya dimainkan dalam ritual adat sakral dengan aturan ketat</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-1">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Budayawan menekankan tiga ciri khas yang membedakan Gitar Tunggal Rejang: (1) teknik petikan fingerstyle yang unik, (2) lirik berbahasa Rejang dengan struktur pantun, dan (3) nuansa melankolis yang mencerminkan karakter masyarakat. Kombinasi ketiganya menciptakan identitas musikal yang khas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 2: Lagu Batang Hari Sembilan -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">02</span>
+                            </div>
+                            <h5 class="text-white font-medium">Lagu "Batang Hari Sembilan"</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang mahasiswa dari Jawa yang mendengarkan lagu "Batang Hari Sembilan" bertanya kepada temannya yang urang Rejang: "Lagu ini indah, tetapi saya tidak mengerti maknanya. Apa sebenarnya yang diceritakan?" Temannya menjelaskan: "Lagu ini bukan sekadar cerita biasa. 'Batang Hari Sembilan' merujuk pada sembilan sungai yang mengalir di wilayah kami — tetapi ia juga metafora. Sungai-sungai itu adalah urat nadi kehidupan, dan kerinduan pada mereka adalah kerinduan pada tanah leluhur, pada identitas, pada 'pulang' dalam arti yang paling dalam."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Penjelasan teman tersebut menunjukkan bahwa lagu "Batang Hari Sembilan" menjadi ikon Gitar Tunggal Rejang karena...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Merupakan lagu pop internasional yang diaransemen ulang dalam bahasa Rejang</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Menjadi simbol identitas Rejang, dengan metafora sembilan sungai yang mewakili kerinduan pada tanah leluhur, identitas, dan makna "pulang" secara mendalam</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Menggunakan bahasa asing sehingga mudah diterima pasar global</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Hanya dimainkan dalam ritual adat sakral dan tidak boleh didengar sembarangan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q2" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Merupakan lagu instrumental tanpa lirik sehingga universal</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-2">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Teman menjelaskan bahwa "Batang Hari Sembilan" bukan sekadar cerita — ia adalah metafora. Sembilan sungai = urat nadi kehidupan = identitas = kerinduan pada "pulang". Inilah yang membuat lagu ini menjadi simbol identitas Rejang yang mendalam, bukan sekadar lagu populer.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 3: Perbedaan dengan Musik Tradisional -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">03</span>
+                            </div>
+                            <h5 class="text-white font-medium">Perbedaan dengan Musik Tradisional</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang peneliti budaya bertanya kepada tetua adat: "Apakah Gitar Tunggal lebih 'modern' dan 'maju' dibandingkan musik tradisional seperti Kulintang dan Krilu? Bukankah yang tradisional sudah ketinggalan zaman?" Tetua adat tersenyum dan menjawab: "Anda melihatnya sebagai hierarki — yang modern lebih baik dari yang tradisional. Bagi kami, keduanya bukan hierarki, melainkan komplementer. Musik tradisional menjaga akar spiritual kami, sementara Gitar Tunggal menjaga relevansi budaya kami di era modern. Keduanya adalah dua sisi mata uang yang sama."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pernyataan tetua adat tersebut menunjukkan bahwa perbedaan mendasar antara Gitar Tunggal dan musik tradisional Rejang terletak pada...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Gitar Tunggal lebih mahal dan eksklusif dibandingkan musik tradisional</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Gitar Tunggal bersifat populer, bebas berkreasi, dan ekspresi pribadi; sedangkan musik tradisional bersifat sakral, terikat aturan adat, dan berfungsi ritual — keduanya komplementer, bukan hierarkis</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Gitar Tunggal hanya dimainkan oleh tetua adat dalam upacara sakral</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Musik tradisional tidak memiliki nilai artistik dan sudah usang</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q3" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Gitar Tunggal menggantikan musik tradisional yang sudah tidak relevan</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-3">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Tetua adat menekankan bahwa keduanya bukan hierarki (yang satu lebih baik dari yang lain), melainkan komplementer — saling melengkapi. Musik tradisional menjaga akar spiritual, Gitar Tunggal menjaga relevansi modern. Keduanya adalah dua sisi mata uang identitas Rejang.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 4: Fungsi bagi Perantau -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="b">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">04</span>
+                            </div>
+                            <h5 class="text-white font-medium">Fungsi bagi Perantau</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Seorang urang Rejang yang telah merantau ke Jakarta selama 15 tahun menceritakan pengalamannya: "Setiap kali saya mendengar petikan Gitar Tunggal di sebuah kafe atau di YouTube, mata saya langsung berkaca-kaca. Bukan karena lagunya sedih, tetapi karena suaranya membawa saya 'pulang' — ke teras rumah masa kecil, ke sawah-sawah di Lebong, ke suara ibu yang memanggil dengan bahasa Rejang. Gitar Tunggal adalah 'mesin waktu' emosional bagi kami yang merantau."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pengalaman perantau tersebut menunjukkan bahwa bagi urang Rejang di perantauan, Gitar Tunggal berfungsi sebagai...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Alat untuk melupakan kampung halaman dan beradaptasi dengan kehidupan baru</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">"Mesin waktu" emosional — pengingat akan kampung halaman, penanda identitas budaya, dan medium "pulang" secara psikologis meskipun secara fisik jauh</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Alat untuk bersaing dengan musisi dari daerah lain di perantauan</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Sekadar hobi tanpa makna kultural yang mendalam</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q4" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Alat untuk mengisolasi diri dari masyarakat perantauan</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-4">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Perantau menggambarkan Gitar Tunggal sebagai "mesin waktu" emosional — suara yang membawanya "pulang" secara psikologis ke kampung halaman. Ini menunjukkan fungsi Gitar Tunggal sebagai pengingat identitas budaya dan medium "pulang" emosional bagi diaspora Rejang.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Soal 5: Strategi Pelestarian -->
+                <div class="glass-card rounded-xl p-6 question-container" data-correct="c">
+                    <div class="flex items-center justify-between mb-4 flex-wrap gap-2">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-luxury-gold/20 flex items-center justify-center">
+                                <span class="text-luxury-gold font-bold">05</span>
+                            </div>
+                            <h5 class="text-white font-medium">Strategi Pelestarian</h5>
+                        </div>
+                        <span class="hots-badge px-2 py-1 rounded text-xs font-semibold">HOTS</span>
+                    </div>
+                    
+                    <div class="case-narrative rounded-lg p-4 mb-4 text-gray-300 text-sm leading-relaxed">
+                        Dalam sebuah diskusi tentang masa depan Gitar Tunggal, tiga pihak memberikan pandangan berbeda. Aktivis puritan: "Kita harus mempertahankan Gitar Tunggal persis seperti aslinya — hanya gitar akustik, hanya bahasa Rejang, tanpa kolaborasi dengan genre modern sama sekali." Pengembang musik pop: "Gitar Tunggal harus sepenuhnya dimodernisasi — ganti bahasa Rejang dengan bahasa Indonesia atau Inggris agar bisa go international." Seorang ahli budaya menanggapi: "Kedua pandangan itu ekstrem dan sama-sama membunuh Gitar Tunggal. Yang pertama akan membuatnya mati secara perlahan karena tidak relevan dengan generasi muda. Yang kedua akan menghilangkan jiwanya. Kita perlu pendekatan ketiga: memanfaatkan platform digital, berkolaborasi dengan genre modern, mengadakan festival, DAN mengintegrasikannya ke kurikulum sekolah — SEMENTARA tetap mempertahankan esensi bahasa Rejang dan gaya khasnya."
+                    </div>
+                    
+                    <p class="text-white font-medium mb-4">Pendekatan ahli budaya tersebut mencerminkan strategi pelestarian yang...</p>
+                    
+                    <div class="space-y-3">
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="a" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">A</span>
+                            <span class="text-gray-300 text-sm">Puritan — menolak semua bentuk modernisasi dan kolaborasi demi menjaga kemurnian</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="b" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">B</span>
+                            <span class="text-gray-300 text-sm">Asimilatif — mengganti seluruh elemen khas Gitar Tunggal agar bisa diterima pasar global</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="c" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">C</span>
+                            <span class="text-gray-300 text-sm">Adaptif-selektif — memanfaatkan platform digital, kolaborasi genre modern, festival, dan integrasi kurikulum SEMENTARA tetap mempertahankan esensi bahasa Rejang dan gaya khas sebagai keseimbangan antara pelestarian dan relevansi</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="d" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">D</span>
+                            <span class="text-gray-300 text-sm">Pasif — membiarkan Gitar Tunggal punah secara alami karena tidak mampu bersaing</span>
+                        </label>
+                        <label class="quiz-option flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/5">
+                            <input type="radio" name="q5" value="e" class="hidden">
+                            <span class="w-6 h-6 rounded-full border-2 border-gray-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5 radio-indicator">E</span>
+                            <span class="text-gray-300 text-sm">Museum-only — menyimpan seluruh rekaman di museum tanpa mempublikasikannya ke publik</span>
+                        </label>
+                    </div>
+
+                    <div class="explanation-box rounded-lg" id="explanation-5">
+                        <p class="text-emerald-200 text-sm font-light leading-relaxed">
+                            <strong class="text-emerald-400">Pembahasan:</strong> Ahli budaya menolak dua ekstrem: puritan (menolak modernisasi) dan asimilatif (mengganti seluruh elemen khas). Ia mengusulkan pendekatan adaptif-selektif: memanfaatkan platform digital, kolaborasi, festival, dan kurikulum — SEMENTARA tetap mempertahankan esensi bahasa Rejang dan gaya khas. Ini adalah keseimbangan antara pelestarian dan relevansi.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="flex flex-col sm:flex-row gap-4 pt-6">
+                    <button type="button" onclick="submitQuiz()" class="flex-1 px-8 py-4 bg-gradient-to-r from-luxury-gold to-yellow-600 text-black font-bold rounded-lg hover:shadow-[0_0_20px_rgba(212,175,55,0.4)] transition-all duration-300 transform hover:-translate-y-1 text-center">
+                        Periksa Jawaban & Lihat Hasil
+                    </button>
+                    <button type="button" onclick="toggleAllExplanations()" id="toggleBtn" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Tampilkan Pembahasan
+                    </button>
+                    <button type="button" onclick="resetQuiz()" class="flex-1 px-8 py-4 border border-white/20 text-white font-medium rounded-lg hover:bg-white/5 hover:border-luxury-gold/50 transition-all duration-300 text-center">
+                        Reset Uji Formatif
+                    </button>
+                </div>
+            </form>
+
+            <!-- Result Modal -->
+            <div id="resultModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm fade-in overflow-y-auto">
+                <div class="glass-card bg-luxury-800 rounded-2xl p-8 max-w-lg w-full text-center border border-luxury-gold/30 shadow-2xl my-8">
+                    <h3 class="text-2xl font-serif font-bold text-white mb-2">Hasil Uji Formatif Bab 8</h3>
+                    <p class="text-gray-400 text-sm mb-6">Fenomena Gitar Tunggal: Seni Kontemporer Urang Rejang</p>
+                    
+                    <!-- Progress Ring -->
+                    <div class="relative w-48 h-48 mx-auto mb-6">
+                        <svg class="progress-ring w-48 h-48">
+                            <circle class="text-luxury-700" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96"></circle>
+                            <circle id="progressCircle" class="progress-ring-circle text-luxury-gold" stroke="currentColor" stroke-width="8" fill="transparent" r="80" cx="96" cy="96" stroke-dasharray="502.65" stroke-dashoffset="502.65"></circle>
+                        </svg>
+                        <div class="absolute inset-0 flex flex-col items-center justify-center">
+                            <div class="text-5xl font-bold gold-text" id="scoreDisplay">0</div>
+                            <div class="text-sm text-gray-400">dari 5 soal</div>
+                            <div class="text-lg text-luxury-gold mt-1" id="percentDisplay">0%</div>
+                        </div>
+                    </div>
+
+                    <!-- Feedback Message -->
+                    <div class="glass-card p-4 rounded-lg mb-6 text-left">
+                        <p class="text-xs text-gray-500 uppercase tracking-wider mb-2">Umpan Balik</p>
+                        <p class="text-gray-300 text-sm font-light" id="scoreMessage">Klik tombol di bawah untuk melihat pembahasan setiap soal.</p>
+                    </div>
+
+                    <div class="flex gap-3">
+                        <button onclick="showAllExplanations(); closeModal();" class="flex-1 px-4 py-3 bg-luxury-gold text-black font-semibold rounded-lg hover:bg-yellow-500 transition-colors">Lihat Pembahasan</button>
+                        <button onclick="resetQuiz(); closeModal();" class="flex-1 px-4 py-3 border border-white/20 text-white rounded-lg hover:bg-white/5 transition-colors">Ulangi Kuis</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Footer -->
+        <div class="flex justify-between items-center pt-12 border-t border-white/10">
+            <a href="7.html" class="flex items-center gap-2 text-gray-400 hover:text-luxury-gold transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                Kembali ke Bab 7
+            </a>
+            <a href="9.html" class="flex items-center gap-2 px-6 py-3 bg-luxury-700 border border-luxury-gold/30 text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition-all">
+                Lanjut ke Bab 9
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+            </a>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/5 bg-luxury-900 py-8 mt-auto">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <p class="text-gray-600 text-sm">© 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup</p>
+            <p class="mt-2">
+                <a href="mailto:aminpagarayu22@gmail.com" class="text-gray-500 hover:text-luxury-gold transition-colors text-sm">aminpagarayu22@gmail.com</a>
+            </p>
+        </div>
+    </footer>
+
+    <!-- Quiz Logic -->
+    <script>
+        // Handle visual selection of radio buttons
+        document.querySelectorAll('.quiz-option').forEach(option => {
+            option.addEventListener('click', function() {
+                const name = this.querySelector('input').name;
+                document.querySelectorAll(`input[name="${name}"]`).forEach(input => {
+                    input.closest('.quiz-option').classList.remove('selected');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                    input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+                });
+                this.classList.add('selected');
+                this.querySelector('input').checked = true;
+                this.querySelector('.radio-indicator').classList.remove('border-gray-500');
+                this.querySelector('.radio-indicator').classList.add('bg-luxury-gold', 'border-luxury-gold');
+            });
+        });
+
+        function submitQuiz() {
+            let score = 0;
+            const totalQuestions = 5;
+            const questions = document.querySelectorAll('.question-container');
+            let allAnswered = true;
+
+            questions.forEach((q, index) => {
+                const correctAnswer = q.getAttribute('data-correct');
+                const selectedOption = q.querySelector('input[type="radio"]:checked');
+                
+                if (!selectedOption) {
+                    allAnswered = false;
+                    return;
+                }
+
+                const selectedValue = selectedOption.value;
+                const options = q.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => {
+                    const input = opt.querySelector('input');
+                    opt.classList.remove('correct', 'incorrect', 'selected');
+                    
+                    if (input.value === correctAnswer) {
+                        opt.classList.add('correct');
+                    } else if (input.value === selectedValue && selectedValue !== correctAnswer) {
+                        opt.classList.add('incorrect');
+                    }
+                });
+
+                if (selectedValue === correctAnswer) {
+                    score++;
+                }
+            });
+
+            if (!allAnswered) {
+                alert('⚠️ Silakan jawab semua soal terlebih dahulu sebelum memeriksa hasil.');
+                return;
+            }
+
+            const percent = Math.round((score / totalQuestions) * 100);
+            
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('percentDisplay').textContent = percent + '%';
+            
+            const circle = document.getElementById('progressCircle');
+            const circumference = 2 * Math.PI * 80;
+            const offset = circumference - (percent / 100) * circumference;
+            circle.style.strokeDashoffset = offset;
+            
+            let message = "";
+            if (score === 5) {
+                message = "🌟 Sempurna! Anda telah memahami fenomena Gitar Tunggal sebagai seni kontemporer Rejang dengan sangat baik. Lanjutkan ke Bab 9!";
+            } else if (score >= 4) {
+                message = "✨ Luar biasa! Pemahaman Anda sangat baik. Tinjau pembahasan untuk soal yang kurang tepat.";
+            } else if (score >= 3) {
+                message = "👍 Bagus! Anda memahami konsep dasar, namun beberapa aspek perlu ditinjau kembali melalui pembahasan.";
+            } else if (score >= 2) {
+                message = "📚 Cukup. Disarankan untuk membaca ulang materi Bab 8 sebelum melanjutkan.";
+            } else {
+                message = "🔄 Anda perlu mempelajari ulang materi Bab 8 secara menyeluruh. Silakan baca kembali materi sebelum mengulang kuis.";
+            }
+            document.getElementById('scoreMessage').textContent = message;
+            
+            document.getElementById('resultModal').classList.remove('hidden');
+        }
+
+        function toggleAllExplanations() {
+            const explanations = document.querySelectorAll('.explanation-box');
+            const toggleBtn = document.getElementById('toggleBtn');
+            const anyHidden = Array.from(explanations).some(exp => !exp.classList.contains('show'));
+            
+            explanations.forEach(exp => {
+                if (anyHidden) {
+                    exp.classList.add('show');
+                } else {
+                    exp.classList.remove('show');
+                }
+            });
+            
+            toggleBtn.textContent = anyHidden ? 'Sembunyikan Pembahasan' : 'Tampilkan Pembahasan';
+        }
+
+        function showAllExplanations() {
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.add('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Sembunyikan Pembahasan';
+            
+            setTimeout(() => {
+                document.getElementById('explanation-1').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 300);
+        }
+
+        function resetQuiz() {
+            document.querySelectorAll('input[type="radio"]').forEach(input => {
+                input.checked = false;
+                input.closest('.quiz-option').classList.remove('selected', 'correct', 'incorrect');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.remove('bg-luxury-gold', 'border-luxury-gold');
+                input.closest('.quiz-option').querySelector('.radio-indicator').classList.add('border-gray-500');
+            });
+            document.querySelectorAll('.explanation-box').forEach(exp => {
+                exp.classList.remove('show');
+            });
+            document.getElementById('toggleBtn').textContent = 'Tampilkan Pembahasan';
+            
+            const circle = document.getElementById('progressCircle');
+            circle.style.strokeDashoffset = 502.65;
+            
+            document.getElementById('uji-formatif').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function closeModal() {
+            document.getElementById('resultModal').classList.add('hidden');
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ujian Akhir Semester - Kesenian Budaya Rejang Lebong</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        luxury: { 950: '#05080F', 900: '#0B0F19', 800: '#151B2B', gold: '#D4AF37', goldLight: '#F3E5AB' }
+                    },
+                    fontFamily: { serif: ['"Playfair Display"', 'serif'], sans: ['"Inter"', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <style>
+        .gold-gradient { background: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #D4AF37 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .gold-border { border: 1px solid rgba(212, 175, 55, 0.25); }
+        .option-label { transition: all 0.2s ease; cursor: pointer; }
+        .option-label:hover { background-color: rgba(212, 175, 55, 0.08); border-color: #D4AF37; }
+        input[type="radio"]:checked + .option-label { background-color: rgba(212, 175, 55, 0.15); border-color: #D4AF37; color: #F3E5AB; }
+        .question-card { transition: all 0.3s ease; }
+        .question-card.correct { border-color: #10b981 !important; background-color: rgba(16, 185, 129, 0.05) !important; }
+        .question-card.incorrect { border-color: #ef4444 !important; background-color: rgba(239, 68, 68, 0.05) !important; }
+        .narrative-box { background: linear-gradient(135deg, rgba(212, 175, 55, 0.08) 0%, rgba(212, 175, 55, 0.02) 100%); }
+        @media print {
+            .no-print { display: none !important; }
+            body { background: white !important; color: black !important; }
+        }
+        .progress-dot { transition: all 0.3s ease; }
+        .progress-dot.answered { background-color: #D4AF37; }
+        .progress-dot.current { box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3); }
+    </style>
+</head>
+<body class="bg-luxury-950 text-gray-300 font-sans antialiased selection:bg-luxury-gold selection:text-luxury-950">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 bg-luxury-950/90 backdrop-blur-md border-b border-luxury-gold/10 no-print">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="index.html" class="flex items-center gap-2 text-luxury-gold hover:text-white transition">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
+                <span class="font-serif font-semibold">Kembali ke Beranda</span>
+            </a>
+            <div class="flex items-center gap-4">
+                <span class="text-xs text-gray-500 hidden md:block">UAS • Kesenian Budaya Rejang Lebong</span>
+                <button onclick="window.print()" class="text-xs text-luxury-gold hover:text-white transition border border-luxury-gold/30 px-3 py-1.5 rounded-lg">Cetak</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header -->
+    <header class="container mx-auto px-6 pt-16 pb-10 max-w-4xl">
+        <div class="text-center mb-8">
+            <span class="inline-block px-4 py-1.5 rounded-full border border-luxury-gold/30 bg-luxury-gold/5 text-luxury-gold font-medium tracking-[0.15em] uppercase text-xs mb-6">Evaluasi Sumatif Akhir</span>
+            <h1 class="font-serif text-4xl md:text-6xl font-bold text-white mb-4">Ujian Akhir Semester</h1>
+            <p class="text-gray-400 text-lg font-light max-w-2xl mx-auto">Kesenian Budaya Rejang Lebong • Materi Bab 1–4 & Bab 6–9</p>
+            <div class="h-1 w-32 bg-luxury-gold mx-auto rounded-full mt-6"></div>
+        </div>
+
+        <!-- Info Box -->
+        <div class="bg-luxury-800/40 rounded-2xl p-6 gold-border backdrop-blur-sm grid md:grid-cols-4 gap-4 text-center">
+            <div>
+                <div class="text-luxury-gold font-serif text-2xl font-bold">20</div>
+                <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Soal PG (HOTS)</div>
+            </div>
+            <div>
+                <div class="text-luxury-gold font-serif text-2xl font-bold">5</div>
+                <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Soal Essay</div>
+            </div>
+            <div>
+                <div class="text-luxury-gold font-serif text-2xl font-bold">150'</div>
+                <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Menit</div>
+            </div>
+            <div>
+                <div class="text-luxury-gold font-serif text-2xl font-bold">100</div>
+                <div class="text-xs text-gray-500 uppercase tracking-wider mt-1">Skor Maksimum</div>
+            </div>
+        </div>
+
+        <!-- Identitas Peserta -->
+        <div class="mt-8 bg-luxury-800/40 rounded-2xl p-6 gold-border">
+            <h3 class="font-serif text-lg text-white mb-4">Identitas Peserta</h3>
+            <div class="grid md:grid-cols-2 gap-4">
+                <input type="text" id="namaPeserta" placeholder="Nama Lengkap" class="bg-luxury-950 border border-luxury-gold/20 rounded-lg px-4 py-3 text-gray-300 focus:border-luxury-gold focus:outline-none transition">
+                <input type="text" id="nimPeserta" placeholder="NIM / Nomor Peserta" class="bg-luxury-950 border border-luxury-gold/20 rounded-lg px-4 py-3 text-gray-300 focus:border-luxury-gold focus:outline-none transition">
+            </div>
+        </div>
+    </header>
+
+    <!-- Progress Indicator -->
+    <div class="sticky top-[72px] z-40 bg-luxury-900/80 backdrop-blur-md border-y border-luxury-gold/10 py-3 no-print">
+        <div class="container mx-auto px-6">
+            <div class="flex items-center justify-between mb-2">
+                <span class="text-xs text-gray-500 uppercase tracking-wider">Progress Pengerjaan</span>
+                <span class="text-xs text-luxury-gold font-medium" id="progressText">0 / 25 soal dijawab</span>
+            </div>
+            <div class="flex gap-1.5 flex-wrap" id="progressDots"></div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 py-12 max-w-4xl">
+
+        <!-- BAGIAN A: PILIHAN GANDA -->
+        <section class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-xl bg-luxury-gold/10 border border-luxury-gold/30 flex items-center justify-center">
+                    <span class="font-serif text-luxury-gold text-xl font-bold">A</span>
+                </div>
+                <div>
+                    <h2 class="font-serif text-2xl md:text-3xl font-bold text-white">Soal Pilihan Ganda</h2>
+                    <p class="text-sm text-gray-500">20 soal • Analisis, Evaluasi, dan Sintesis (HOTS) — Materi Bab 1–4 & 6–9</p>
+                </div>
+            </div>
+
+            <form id="pgForm" class="space-y-6">
+
+                <!-- ===== BAB 1: FILSAFAT & ESTETIKA (Soal 1-2) ===== -->
+
+                <!-- SOAL 1 - Bab 1 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="1" data-answer="d">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">01</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 1 • Filsafat & Estetika</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Dalam sebuah seminar filsafat budaya, seorang pembanding budaya menyatakan: "Estetika Barat modern cenderung memisahkan keindahan dari fungsi (art for art's sake), sementara estetika Rejang menolak pemisahan ini. Dalam budaya Rejang, keindahan tanpa kebaikan adalah kosong, keindahan tanpa kebenaran adalah palsu, dan keindahan tanpa kesakralan adalah dangkal."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Pernyataan pembanding budaya tersebut mengimplikasikan bahwa estetika Rejang Lebong bersifat...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q1" id="q1a" value="a" class="peer hidden"><label for="q1a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Hedonistik — mengutamakan kenikmatan visual semata</label></div>
+                        <div class="relative"><input type="radio" name="q1" id="q1b" value="b" class="peer hidden"><label for="q1b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Individualistik — keindahan ditentukan oleh selera pribadi</label></div>
+                        <div class="relative"><input type="radio" name="q1" id="q1c" value="c" class="peer hidden"><label for="q1c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Formalis — fokus pada bentuk visual tanpa mempertimbangkan makna</label></div>
+                        <div class="relative"><input type="radio" name="q1" id="q1d" value="d" class="peer hidden"><label for="q1d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Holistik-integratif — menyatukan keindahan, kebaikan, kebenaran, dan kesakralan dalam satu kesatuan ontologis</label></div>
+                        <div class="relative"><input type="radio" name="q1" id="q1e" value="e" class="peer hidden"><label for="q1e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Pragmatis — keindahan hanya bernilai jika menghasilkan keuntungan ekonomi</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Penekanan pada penyatuan empat dimensi (keindahan, kebaikan, kebenaran, kesakralan) menunjukkan pendekatan holistik-integratif, bukan reduksionis.
+                    </div>
+                </div>
+
+                <!-- SOAL 2 - Bab 1 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="2" data-answer="c">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">02</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 1 • Filsafat & Estetika</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang arsitek modern ditugasi merancang gedung pemerintahan di Curup dengan "sentuhan budaya lokal". Ia menambahkan ornamen ukiran Bubungan Lima pada fasad bangunan, tetapi struktur utamanya sepenuhnya modern (beton dan kaca). Seorang budayawan Rejang mengkritik: "Anda hanya menempelkan <em>kulit</em> budaya pada bangunan asing. Ini bukan arsitektur Rejang — ini adalah bangunan modern yang memakai topeng Rejang."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Kritik budayawan tersebut menunjukkan bahwa dalam estetika Rejang, hubungan antara bentuk dan esensi adalah...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q2" id="q2a" value="a" class="peer hidden"><label for="q2a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Bentuk lebih penting daripada esensi</label></div>
+                        <div class="relative"><input type="radio" name="q2" id="q2b" value="b" class="peer hidden"><label for="q2b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Esensi tidak relevan selama bentuknya menarik</label></div>
+                        <div class="relative"><input type="radio" name="q2" id="q2c" value="c" class="peer hidden"><label for="q2c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Bentuk dan esensi harus menyatu secara organik — ornamen harus mencerminkan filosofi dan struktur yang mendasarinya</label></div>
+                        <div class="relative"><input type="radio" name="q2" id="q2d" value="d" class="peer hidden"><label for="q2d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Ornamen tradisional harus dihapus dari bangunan modern</label></div>
+                        <div class="relative"><input type="radio" name="q2" id="q2e" value="e" class="peer hidden"><label for="q2e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Arsitektur Rejang hanya bisa dibuat dari kayu tradisional</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Kritik "topeng Rejang" menunjukkan bahwa ornamen tanpa filosofi dan struktur yang mendasarinya adalah reduksi — bentuk dan esensi harus menyatu secara organik.
+                    </div>
+                </div>
+
+                <!-- ===== BAB 2: SEJARAH SOSIAL (Soal 3-4) ===== -->
+
+                <!-- SOAL 3 - Bab 2 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="3" data-answer="b">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">03</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 2 • Sejarah Sosial</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang sejarawan menemukan catatan kolonial Belanda abad ke-19 yang menyebutkan: "Masyarakat Rejang tidak memiliki raja tunggal, tetapi mereka memiliki sistem musyawarah yang disebut <em>kerap adat</em> di mana perwakilan dari empat Jurai (Seberida, Selupu, Taba, Bermani) berkumpul untuk menyelesaikan masalah bersama." Sejarawan tersebut menyimpulkan: "Ini membuktikan bahwa masyarakat Rejang pra-kolonial sudah mempraktikkan bentuk demokrasi deliberatif jauh sebelum Indonesia merdeka."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Evaluasi yang PALING TEPAT terhadap kesimpulan sejarawan tersebut adalah...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q3" id="q3a" value="a" class="peer hidden"><label for="q3a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Kesimpulan keliru karena <em>kerap adat</em> bukan demokrasi</label></div>
+                        <div class="relative"><input type="radio" name="q3" id="q3b" value="b" class="peer hidden"><label for="q3b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Kesimpulan mengandung kebenaran parsial, tetapi perlu kehati-hatian — <em>kerap adat</em> memang deliberatif, namun terbatas pada perwakilan Jurai, bukan demokrasi universal ala modern</label></div>
+                        <div class="relative"><input type="radio" name="q3" id="q3c" value="c" class="peer hidden"><label for="q3c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Kesimpulan benar sepenuhnya — Rejang adalah demokrasi paling murni di Nusantara</label></div>
+                        <div class="relative"><input type="radio" name="q3" id="q3d" value="d" class="peer hidden"><label for="q3d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Catatan Belanda tidak bisa dipercaya sama sekali</label></div>
+                        <div class="relative"><input type="radio" name="q3" id="q3e" value="e" class="peer hidden"><label for="q3e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. <em>Kerap adat</em> adalah sistem feodal yang opresif</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Evaluasi kritis memerlukan keseimbangan: mengakui unsur deliberatif <em>kerap adat</em>, tetapi juga mengakui batasannya (tidak universal). Ini adalah pendekatan historis yang matang.
+                    </div>
+                </div>
+
+                <!-- SOAL 4 - Bab 2 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="4" data-answer="e">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">04</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 2 • Sejarah Sosial</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang sosiolog mengamati bahwa dalam masyarakat Rejang modern, sistem <em>Jurai</em> masih berfungsi, tetapi bentuknya telah berubah drastis. Jika dulu <em>Jurai</em> menentukan hak atas tanah, kepemimpinan politik, dan kewajiban adat, kini fungsinya lebih bersifat simbolis — sebagai identitas kultural dan jaringan sosial dalam acara-acara adat. Ia menyimpulkan: "Institusi sosial yang bertahan bukan yang paling kuat, melainkan yang paling adaptif."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Kesimpulan sosiolog tersebut mengimplikasikan bahwa...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q4" id="q4a" value="a" class="peer hidden"><label for="q4a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Sistem <em>Jurai</em> telah gagal dan harus dihapus</label></div>
+                        <div class="relative"><input type="radio" name="q4" id="q4b" value="b" class="peer hidden"><label for="q4b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Modernisasi selalu menghancurkan tradisi</label></div>
+                        <div class="relative"><input type="radio" name="q4" id="q4c" value="c" class="peer hidden"><label for="q4c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Masyarakat Rejang tidak mampu beradaptasi</label></div>
+                        <div class="relative"><input type="radio" name="q4" id="q4d" value="d" class="peer hidden"><label for="q4d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Tradisi harus dijaga dalam bentuk aslinya tanpa perubahan</label></div>
+                        <div class="relative"><input type="radio" name="q4" id="q4e" value="e" class="peer hidden"><label for="q4e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Tradisi yang lestari adalah tradisi yang mampu beradaptasi dengan perubahan zaman tanpa kehilangan inti nilainya</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Frasa kunci: "adaptif" dan "tanpa kehilangan inti nilai" — ini adalah prinsip <em>living tradition</em>. Tradisi yang lestari bukan yang statis, tapi yang adaptif.
+                    </div>
+                </div>
+
+                <!-- ===== BAB 3: AKSARA KAGANGA (Soal 5-6) ===== -->
+
+                <!-- SOAL 5 - Bab 3 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="5" data-answer="c">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">05</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 3 • Aksara Kaganga</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang ahli semiotika menganalisis Aksara Kaganga dan menemukan bahwa setiap karakter tidak hanya merepresentasikan bunyi, tetapi juga mengandung makna simbolis yang terkait dengan kosmologi Rejang. Misalnya, karakter "Ka" tidak hanya berbunyi /ka/, tetapi juga melambangkan "awal" atau "permulaan" dalam filosofi Rejang. Ia menyimpulkan: "Kaganga bukan sekadar sistem penulisan, melainkan <em>sistem pengetahuan</em> yang terenkripsi dalam bentuk visual."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Kesimpulan ahli semiotika tersebut menunjukkan bahwa Aksara Kaganga memiliki dimensi...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q5" id="q5a" value="a" class="peer hidden"><label for="q5a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Fonologis semata — hanya merepresentasikan bunyi</label></div>
+                        <div class="relative"><input type="radio" name="q5" id="q5b" value="b" class="peer hidden"><label for="q5b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Ekonomis — hanya bernilai sebagai komoditas pariwisata</label></div>
+                        <div class="relative"><input type="radio" name="q5" id="q5c" value="c" class="peer hidden"><label for="q5c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Epistemologis dan simbolis — merepresentasikan bunyi sekaligus mengandung makna filosofis dan kosmologis</label></div>
+                        <div class="relative"><input type="radio" name="q5" id="q5d" value="d" class="peer hidden"><label for="q5d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Politis — hanya digunakan untuk kepentingan kekuasaan</label></div>
+                        <div class="relative"><input type="radio" name="q5" id="q5e" value="e" class="peer hidden"><label for="q5e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Dekoratif — hanya berfungsi sebagai ornamen visual</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> "Sistem pengetahuan yang terenkripsi" = dimensi epistemologis. "Makna simbolis terkait kosmologi" = dimensi simbolis. Kaganga melampaui sekadar fonologi.
+                    </div>
+                </div>
+
+                <!-- SOAL 6 - Bab 3 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="6" data-answer="a">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">06</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 3 • Aksara Kaganga</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Pemerintah Kabupaten Rejang Lebong meluncurkan program "Kaganga Digital" yang mencakup: (1) pembuatan font digital Kaganga, (2) aplikasi pembelajaran interaktif, (3) integrasi Kaganga dalam signage jalan dan logo instansi, (4) lomba menulis Kaganga di media sosial. Seorang kritikus budaya memberikan catatan: "Program ini ambisius, tetapi akan gagal jika hanya menyentuh aspek visual tanpa mengajarkan <em>logika</em> dan <em>filosofi</em> di balik setiap karakter."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Catatan kritikus tersebut mengisyaratkan bahwa keberhasilan program "Kaganga Digital" sangat bergantung pada...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q6" id="q6a" value="a" class="peer hidden"><label for="q6a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Keseimbangan antara aspek visual-digital dan pemahaman mendalam tentang logika serta filosofi aksara</label></div>
+                        <div class="relative"><input type="radio" name="q6" id="q6b" value="b" class="peer hidden"><label for="q6b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Besarnya anggaran yang dialokasikan</label></div>
+                        <div class="relative"><input type="radio" name="q6" id="q6c" value="c" class="peer hidden"><label for="q6c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Popularitas media sosial yang digunakan</label></div>
+                        <div class="relative"><input type="radio" name="q6" id="q6d" value="d" class="peer hidden"><label for="q6d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Larangan penggunaan aksara Latin di Rejang Lebong</label></div>
+                        <div class="relative"><input type="radio" name="q6" id="q6e" value="e" class="peer hidden"><label for="q6e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Kerjasama dengan perusahaan teknologi internasional</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Kritikus menekankan "logika dan filosofi" — ini menunjukkan bahwa keberhasilan tidak hanya bergantung pada aspek teknis (visual-digital), tetapi juga pemahaman mendalam tentang esensi aksara.
+                    </div>
+                </div>
+
+                <!-- ===== BAB 4: SENI PERTUNJUKAN (Soal 7-8) ===== -->
+
+                <!-- SOAL 7 - Bab 4 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="7" data-answer="d">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">07</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 4 • Seni Pertunjukan</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang koreografer muda menciptakan tari kontemporer yang terinspirasi dari Tari Kejei, tetapi ia mengubah total gerakan, iringan, dan konteksnya untuk "berkomentar tentang modernitas". Ia menamakannya "Kejei Baru" dan mengklaim ini adalah "evolusi" dari Tari Kejei. Seorang tetua adat menanggapi: "Ini bukan evolusi, ini adalah <em>pembajakan</em>. Evolusi berarti berkembang dari akar yang sama, tetapi kamu telah mencabut akar dan menanam pohon baru dengan nama yang sama."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Kritik tetua adat tersebut menunjukkan bahwa dalam budaya Rejang, batas antara "evolusi" dan "pembajakan" ditentukan oleh...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q7" id="q7a" value="a" class="peer hidden"><label for="q7a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Popularitas karya di masyarakat</label></div>
+                        <div class="relative"><input type="radio" name="q7" id="q7b" value="b" class="peer hidden"><label for="q7b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Keuntungan ekonomi yang dihasilkan</label></div>
+                        <div class="relative"><input type="radio" name="q7" id="q7c" value="c" class="peer hidden"><label for="q7c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Inovasi teknis yang dilakukan</label></div>
+                        <div class="relative"><input type="radio" name="q7" id="q7d" value="d" class="peer hidden"><label for="q7d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Keberlanjutan koneksi dengan akar budaya, makna asli, dan penghormatan terhadap esensi warisan leluhur</label></div>
+                        <div class="relative"><input type="radio" name="q7" id="q7e" value="e" class="peer hidden"><label for="q7e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Persetujuan pemerintah daerah</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Tetua menekankan "berkembang dari akar yang sama" vs "mencabut akar" — batasnya adalah koneksi dengan akar budaya dan penghormatan terhadap esensi.
+                    </div>
+                </div>
+
+                <!-- SOAL 8 - Bab 4 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="8" data-answer="b">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">08</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 4 • Seni Pertunjukan</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang peneliti etnomusikologi mengamati bahwa dalam tradisi lisan Rejang (pantun, cerita rakyat, mantra), terdapat pola yang konsisten: penggunaan bahasa kiasan, struktur yang teratur (rima, ritme), dan fungsi edukatif yang kuat. Ia menyimpulkan: "Tradisi lisan Rejang bukan sekadar hiburan, melainkan <em>perpustakaan hidup</em> yang menyimpan pengetahuan ekologi, sejarah, moral, dan spiritualitas masyarakat — dikemas dalam bentuk estetis agar mudah diingat dan diwariskan."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Metafora "perpustakaan hidup" dalam kesimpulan peneliti tersebut bermakna bahwa tradisi lisan Rejang berfungsi sebagai...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q8" id="q8a" value="a" class="peer hidden"><label for="q8a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Hiburan semata tanpa nilai edukatif</label></div>
+                        <div class="relative"><input type="radio" name="q8" id="q8b" value="b" class="peer hidden"><label for="q8b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Media transmisi pengetahuan multidimensi (ekologi, sejarah, moral, spiritual) yang dikemas estetis untuk memastikan kelangsungan pewarisan antargenerasi</label></div>
+                        <div class="relative"><input type="radio" name="q8" id="q8c" value="c" class="peer hidden"><label for="q8c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Alat propaganda politik penguasa adat</label></div>
+                        <div class="relative"><input type="radio" name="q8" id="q8d" value="d" class="peer hidden"><label for="q8d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Bentuk sastra yang sudah usang dan tidak relevan</label></div>
+                        <div class="relative"><input type="radio" name="q8" id="q8e" value="e" class="peer hidden"><label for="q8e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Produk impor dari budaya Melayu</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> "Perpustakaan hidup" = repositori pengetahuan yang aktif dan dinamis. Peneliti menekankan multidimensi (ekologi, sejarah, moral, spiritual) dan fungsi transmisi antargenerasi.
+                    </div>
+                </div>
+
+                <!-- ===== BAB 6: MUSIK TRADISIONAL (Soal 9-10) ===== -->
+
+                <!-- SOAL 9 - Bab 6 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="9" data-answer="c">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">09</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 6 • Musik Tradisional</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Dalam upacara <em>Kedurei Agung</em>, tiga instrumen dimainkan bersama: Kulintang dengan melodi megahnya, Krilu dengan suara spiritualnya, dan Dol dengan ritme yang menggerakkan. Seorang pengamat budaya mencatat: "Ketiga instrumen ini tidak bisa dipertukarkan perannya. Jika Krilu diganti dengan seruling modern, upacara kehilangan dimensi spiritualnya. Jika Dol diganti dengan drum elektrik, upacara kehilangan denyut nadi tradisionalnya. Jika Kulintang diganti dengan keyboard, upacara kehilangan kemegahannya."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Pengamatan tersebut mengonfirmasi bahwa dalam ensembl musik tradisional Rejang, hubungan antara instrumen adalah...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q9" id="q9a" value="a" class="peer hidden"><label for="q9a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Hierarkis — Kulintang lebih penting daripada Krilu dan Dol</label></div>
+                        <div class="relative"><input type="radio" name="q9" id="q9b" value="b" class="peer hidden"><label for="q9b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Kompetitif — setiap instrumen bersaing untuk mendapatkan perhatian</label></div>
+                        <div class="relative"><input type="radio" name="q9" id="q9c" value="c" class="peer hidden"><label for="q9c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Organik dan interdependen — setiap instrumen memiliki peran unik yang saling melengkapi dan tidak bisa digantikan tanpa mengubah esensi keseluruhan</label></div>
+                        <div class="relative"><input type="radio" name="q9" id="q9d" value="d" class="peer hidden"><label for="q9d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Aksidental — ketiga instrumen kebetulan dimainkan bersamaan</label></div>
+                        <div class="relative"><input type="radio" name="q9" id="q9e" value="e" class="peer hidden"><label for="q9e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Substitutif — setiap instrumen bisa digantikan oleh instrumen modern tanpa mengubah makna</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Frasa "tidak bisa dipertukarkan" dan "mengubah esensi keseluruhan" menunjukkan hubungan organik-interdependen, bukan hierarkis atau substitutif.
+                    </div>
+                </div>
+
+                <!-- SOAL 10 - Bab 6 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="10" data-answer="d">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">10</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 6 • Musik Tradisional</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Sebuah sekolah musik modern di Curup menawarkan kursus Kulintang Rejang. Namun, setelah tiga bulan, hanya 2 dari 20 peserta yang bertahan. Mereka yang mundur memberikan alasan: "Kami bisa memukul kulintang sesuai not, tetapi kami tidak memahami <em>kapan</em> harus memainkannya, <em>untuk siapa</em>, dan <em>dalam konteks apa</em>. Rasanya seperti membaca puisi tanpa memahami maknanya."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Kasus di atas mengilustrasikan bahwa tantangan utama pelestarian musik tradisional Rejang adalah...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q10" id="q10a" value="a" class="peer hidden"><label for="q10a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Keterbatasan jumlah alat musik Kulintang</label></div>
+                        <div class="relative"><input type="radio" name="q10" id="q10b" value="b" class="peer hidden"><label for="q10b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Teknik permainan Kulintang yang terlalu sulit</label></div>
+                        <div class="relative"><input type="radio" name="q10" id="q10c" value="c" class="peer hidden"><label for="q10c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Kurangnya minat generasi muda</label></div>
+                        <div class="relative"><input type="radio" name="q10" id="q10d" value="d" class="peer hidden"><label for="q10d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Pemisahan antara penguasaan teknis dan pemahaman konteks budaya-fungsional, sehingga musik kehilangan makna</label></div>
+                        <div class="relative"><input type="radio" name="q10" id="q10e" value="e" class="peer hidden"><label for="q10e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Larangan tetua adat mengajarkan Kulintang</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Keluhan peserta ("bisa memukul, tapi tidak memahami konteks") menunjukkan masalah pemisahan aspek teknis dari aspek budaya-fungsional.
+                    </div>
+                </div>
+
+                <!-- ===== BAB 7: ARSITEKTUR (Soal 11-12) ===== -->
+
+                <!-- SOAL 11 - Bab 7 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="11" data-answer="a">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">11</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 7 • Arsitektur Vernakular</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang arsitek modern ditugasi merancang replika Rumah Bubungan Lima menggunakan material beton dan baja. Ia berhasil meniru bentuk visualnya secara persis. Namun, seorang tetua adat mengkritik: "Rumah ini terlihat sama, tetapi <em>tidak bernapas</em>. Rumah adat kami dibuat dari kayu yang hidup, dirakit tanpa paku agar bisa 'bergerak' bersama alam, dan setiap tiangnya mewakili anggota keluarga."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Kritik tetua adat tersebut mengungkap prinsip arsitektur vernakular Rejang yang paling mendasar, yaitu...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q11" id="q11a" value="a" class="peer hidden"><label for="q11a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Harmoni dengan alam, fleksibilitas struktur, dan dimensi simbolik-kekerabatan yang menyatu dalam satu kesatuan organik</label></div>
+                        <div class="relative"><input type="radio" name="q11" id="q11b" value="b" class="peer hidden"><label for="q11b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Kemewahan material dan kemegahan visual semata</label></div>
+                        <div class="relative"><input type="radio" name="q11" id="q11c" value="c" class="peer hidden"><label for="q11c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Ketahanan terhadap bencana alam sebagai satu-satunya prioritas</label></div>
+                        <div class="relative"><input type="radio" name="q11" id="q11d" value="d" class="peer hidden"><label for="q11d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Keseragaman bentuk di seluruh wilayah Rejang</label></div>
+                        <div class="relative"><input type="radio" name="q11" id="q11e" value="e" class="peer hidden"><label for="q11e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Pengabaian terhadap aspek fungsional demi estetika</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Tiga elemen kritik tetua: material hidup (harmoni alam), tanpa paku agar bergerak (fleksibilitas), tiang mewakili keluarga (simbolik-kekerabatan).
+                    </div>
+                </div>
+
+                <!-- SOAL 12 - Bab 7 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="12" data-answer="c">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">12</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 7 • Arsitektur Vernakular</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Dalam sebuah diskusi tentang rekonstruksi Rumah Bubungan Lima yang telah lapuk, muncul dua pendapat. Pendapat pertama: "Rekonstruksi harus persis sama dengan aslinya, menggunakan material dan teknik yang sama persis, meskipun biayanya mahal dan umurnya pendek." Pendapat kedua: "Rekonstruksi boleh menggunakan material modern dan teknik kontemporer, asalkan bentuk dan makna simboliknya tetap dipertahankan." Seorang ahli konservasi menengahi: "Keduanya mengandung kebenaran parsial. Solusinya adalah prinsip <em>living tradition</em> — adaptasi tanpa kehilangan esensi."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Prinsip <em>living tradition</em> yang ditawarkan ahli konservasi tersebut bermakna...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q12" id="q12a" value="a" class="peer hidden"><label for="q12a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Menolak rekonstruksi sama sekali dan membiarkannya runtuh</label></div>
+                        <div class="relative"><input type="radio" name="q12" id="q12b" value="b" class="peer hidden"><label for="q12b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Mengubah total menjadi bangunan modern tanpa mempertahankan bentuk asli</label></div>
+                        <div class="relative"><input type="radio" name="q12" id="q12c" value="c" class="peer hidden"><label for="q12c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Mengadaptasi material dan teknik modern sambil mempertahankan esensi bentuk, fungsi, dan makna simbolik tradisional</label></div>
+                        <div class="relative"><input type="radio" name="q12" id="q12d" value="d" class="peer hidden"><label for="q12d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Membangun replika di museum sebagai benda mati untuk dipamerkan</label></div>
+                        <div class="relative"><input type="radio" name="q12" id="q12e" value="e" class="peer hidden"><label for="q12e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Mengganti fungsi rumah adat menjadi kafe atau hotel</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> <em>Living tradition</em> = tradisi yang terus beradaptasi tanpa kehilangan esensi — adaptasi material/teknik modern dengan mempertahankan bentuk, fungsi, dan makna.
+                    </div>
+                </div>
+
+                <!-- ===== BAB 8: GITAR TUNGGAL (Soal 13-14) ===== -->
+
+                <!-- SOAL 13 - Bab 8 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="13" data-answer="b">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">13</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 8 • Gitar Tunggal</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang peneliti musik etnik membandingkan Gitar Tunggal Rejang dengan musik folk di berbagai belahan dunia. Ia menemukan bahwa keduanya memiliki kesamaan: menggunakan instrumen sederhana, dinyanyikan dalam bahasa daerah, dan menceritakan kehidupan sehari-hari. Namun, ia juga mencatat perbedaan mendasar: "Gitar Tunggal Rejang memiliki teknik petikan khas yang tidak ditemukan dalam tradisi folk manapun, dan tembangnya terikat pada struktur pantun Rejang yang memiliki aturan rima tertentu."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Kesimpulan yang PALING TEPAT dari analisis peneliti tersebut adalah...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q13" id="q13a" value="a" class="peer hidden"><label for="q13a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Gitar Tunggal adalah hasil plagiarisme dari musik folk Barat</label></div>
+                        <div class="relative"><input type="radio" name="q13" id="q13b" value="b" class="peer hidden"><label for="q13b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Gitar Tunggal adalah bentuk kreativitas lokal yang universal dalam semangat namun khas dalam ekspresi teknis dan puitisnya</label></div>
+                        <div class="relative"><input type="radio" name="q13" id="q13c" value="c" class="peer hidden"><label for="q13c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Gitar Tunggal tidak memiliki nilai artistik yang signifikan</label></div>
+                        <div class="relative"><input type="radio" name="q13" id="q13d" value="d" class="peer hidden"><label for="q13d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Gitar Tunggal harus dimodifikasi agar sesuai dengan standar musik internasional</label></div>
+                        <div class="relative"><input type="radio" name="q13" id="q13e" value="e" class="peer hidden"><label for="q13e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Gitar Tunggal merupakan bentuk musik yang inferior</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Peneliti menemukan kesamaan universal (semangat folk) sekaligus kekhasan lokal (teknik petikan, struktur pantun) — menunjukkan kreativitas lokal yang khas namun memiliki resonansi universal.
+                    </div>
+                </div>
+
+                <!-- SOAL 14 - Bab 8 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="14" data-answer="e">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">14</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 8 • Gitar Tunggal</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang pemuda Rejang yang tumbuh di Jakarta kembali ke kampung halamannya di Lebong setelah 15 tahun. Ia merasa asing: tidak bisa berbahasa Rejang dengan fasih, tidak memahami ritual adat, dan tidak bisa membaca Aksara Kaganga. Namun, ketika ia mendengar alunan Gitar Tunggal yang mengalun dari sebuah teras rumah — tembang "Batang Hari Sembilan" dalam bahasa Rejang — air matanya menetes. Ia berkata: "Saya tidak mengerti kata-katanya, tetapi saya <em>merasakan</em> sesuatu yang sangat familiar. Ini seperti <em>pulang</em>."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Kasus di atas menunjukkan bahwa Gitar Tunggal berfungsi sebagai...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q14" id="q14a" value="a" class="peer hidden"><label for="q14a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Alat hiburan semata</label></div>
+                        <div class="relative"><input type="radio" name="q14" id="q14b" value="b" class="peer hidden"><label for="q14b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Media kritik sosial</label></div>
+                        <div class="relative"><input type="radio" name="q14" id="q14c" value="c" class="peer hidden"><label for="q14c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Alat politik untuk mobilisasi massa</label></div>
+                        <div class="relative"><input type="radio" name="q14" id="q14d" value="d" class="peer hidden"><label for="q14d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Instrumen pendidikan formal</label></div>
+                        <div class="relative"><input type="radio" name="q14" id="q14e" value="e" class="peer hidden"><label for="q14e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Penanda identitas budaya dan penghubung emosional dengan kampung halaman, bahkan melampaui pemahaman linguistik</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Frasa "merasakan sesuatu yang familiar" dan "seperti pulang" menunjukkan fungsi Gitar Tunggal sebagai penanda identitas dan penghubung emosional, bahkan tanpa pemahaman linguistik penuh.
+                    </div>
+                </div>
+
+                <!-- ===== BAB 9: UPACARA ADAT (Soal 15-16) ===== -->
+
+                <!-- SOAL 15 - Bab 9 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="15" data-answer="c">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">15</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 9 • Upacara Adat</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Dalam ritual Bekejai, terdapat empat tahapan: (1) persiapan (nggat), (2) pembukaan dengan Krilu, (3) inti ritual (mantra dan doa), (4) penutup dan makan bersama. Seorang antropolog mengamati: "Jika salah satu tahapan dihilangkan, ritual kehilangan kelengkapannya. Tahapan 1 tanpa tahapan 3 adalah persiapan tanpa makna. Tahapan 3 tanpa tahapan 4 adalah ritual tanpa partisipasi komunal. Keempat tahapan ini membentuk satu kesatuan yang tidak bisa dipisahkan."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Pengamatan antropolog tersebut menunjukkan bahwa struktur ritual Bekejai bersifat...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q15" id="q15a" value="a" class="peer hidden"><label for="q15a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Linear — tahapan bisa diurutkan ulang tanpa mengubah makna</label></div>
+                        <div class="relative"><input type="radio" name="q15" id="q15b" value="b" class="peer hidden"><label for="q15b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Hierarkis — hanya tahapan inti yang penting, lainnya pelengkap</label></div>
+                        <div class="relative"><input type="radio" name="q15" id="q15c" value="c" class="peer hidden"><label for="q15c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Organik dan holistik — setiap tahapan saling melengkapi dan membentuk satu kesatuan yang tidak bisa dipisahkan</label></div>
+                        <div class="relative"><input type="radio" name="q15" id="q15d" value="d" class="peer hidden"><label for="q15d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Opsional — tahapan bisa dipilih sesuai keinginan</label></div>
+                        <div class="relative"><input type="radio" name="q15" id="q15e" value="e" class="peer hidden"><label for="q15e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Kompetitif — setiap tahapan bersaing untuk menjadi yang terpenting</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Frasa "satu kesatuan yang tidak bisa dipisahkan" menunjukkan struktur organik-holistik, bukan linear atau hierarkis.
+                    </div>
+                </div>
+
+                <!-- SOAL 16 - Bab 9 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="16" data-answer="d">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">16</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 9 • Upacara Adat</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Dalam upacara perkawinan adat Rejang, terdapat unsur Islam (akad nikah, doa) dan unsur adat pra-Islam (berbalas pantun, sesaji, Tari Andun). Seorang ulama progresif menyatakan: "Ini bukan sinkretisme yang membingungkan, melainkan akulturasi yang elegan. Islam memberikan kerangka spiritual universal, sementara adat Rejang memberikan ekspresi kultural yang khas. Keduanya saling memperkaya tanpa saling menghapus."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Pernyataan ulama progresif tersebut mencerminkan prinsip...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q16" id="q16a" value="a" class="peer hidden"><label for="q16a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Islam harus menghapus seluruh tradisi adat</label></div>
+                        <div class="relative"><input type="radio" name="q16" id="q16b" value="b" class="peer hidden"><label for="q16b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Adat Rejang lebih tinggi daripada Islam</label></div>
+                        <div class="relative"><input type="radio" name="q16" id="q16c" value="c" class="peer hidden"><label for="q16c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Islam dan adat tidak bisa disatukan</label></div>
+                        <div class="relative"><input type="radio" name="q16" id="q16d" value="d" class="peer hidden"><label for="q16d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. "Adat bersendi syarak, syarak bersendi Kitabullah" — akulturasi harmonis di mana Islam dan adat hidup berdampingan, saling memperkaya tanpa saling menghapus</label></div>
+                        <div class="relative"><input type="radio" name="q16" id="q16e" value="e" class="peer hidden"><label for="q16e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Upacara perkawinan tidak perlu melibatkan unsur adat</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> Frasa "saling memperkaya tanpa saling menghapus" adalah definisi klasik akulturasi harmonis, sejalan dengan semboyan "Adat bersendi syarak".
+                    </div>
+                </div>
+
+                <!-- ===== INTEGRASI LINTAS BAB (Soal 17-20) ===== -->
+
+                <!-- SOAL 17 - Integrasi Bab 1+6+9 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="17" data-answer="a">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">17</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Integrasi • Bab 1, 6, 9</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Dalam ritual Bekejai, Kulintang dimainkan dengan melodi megah, Krilu ditiup untuk memanggil leluhur, dan Dol menjaga ritme. Seorang filsuf budaya mengamati: "Ketiga instrumen ini bukan sekadar pengiring — mereka adalah <em>manifestasi sonik</em> dari filosofi <em>Berkolok</em>. Kulintang mewakili kebersamaan (banyak pot menjadi satu harmoni), Krilu mewakili dimensi spiritual (suara leluhur), dan Dol mewakili denyut nadi komunitas (ritme kolektif)."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Analisis filsuf budaya tersebut menunjukkan bahwa dalam budaya Rejang, hubungan antara filsafat (<em>Berkolok</em>) dan ekspresi seni (musik tradisional) adalah...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q17" id="q17a" value="a" class="peer hidden"><label for="q17a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Hubungan organik — filsafat termanifestasi dalam ekspresi seni, dan seni menjadi medium aktualisasi filsafat</label></div>
+                        <div class="relative"><input type="radio" name="q17" id="q17b" value="b" class="peer hidden"><label for="q17b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Hubungan aksidental — musik dan filsafat kebetulan ada bersamaan</label></div>
+                        <div class="relative"><input type="radio" name="q17" id="q17c" value="c" class="peer hidden"><label for="q17c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Hubungan hierarkis — filsafat lebih penting daripada musik</label></div>
+                        <div class="relative"><input type="radio" name="q17" id="q17d" value="d" class="peer hidden"><label for="q17d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Hubungan kompetitif — musik dan filsafat saling bersaing</label></div>
+                        <div class="relative"><input type="radio" name="q17" id="q17e" value="e" class="peer hidden"><label for="q17e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Hubungan yang tidak relevan — filsafat tidak ada kaitannya dengan musik</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> "Manifestasi sonik" dan "medium aktualisasi" menunjukkan hubungan organik dua arah: filsafat → seni (manifestasi), seni → filsafat (aktualisasi).
+                    </div>
+                </div>
+
+                <!-- SOAL 18 - Integrasi Bab 3+7 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="18" data-answer="b">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">18</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Integrasi • Bab 3, 7</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang peneliti mengamati bahwa ukiran pada Rumah Bubungan Lima dan karakter Aksara Kaganga memiliki kesamaan struktural: sama-sama menggunakan pola geometris, sama-sama mengandung makna simbolis, dan sama-sama berfungsi sebagai "teks visual" yang menyampaikan pesan filosofis. Ia menyimpulkan: "Kaganga dan ukiran Bubungan Lima adalah dua ekspresi dari <em>sistem semiotik</em> yang sama — satu dalam bentuk tulisan, satu dalam bentuk arsitektur."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Kesimpulan peneliti tersebut mengimplikasikan bahwa dalam budaya Rejang, hubungan antara aksara dan arsitektur adalah...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q18" id="q18a" value="a" class="peer hidden"><label for="q18a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Tidak ada hubungan sama sekali</label></div>
+                        <div class="relative"><input type="radio" name="q18" id="q18b" value="b" class="peer hidden"><label for="q18b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Keduanya merupakan ekspresi dari sistem semiotik (penandaan makna) yang sama, hanya berbeda dalam medium (tulisan vs arsitektur)</label></div>
+                        <div class="relative"><input type="radio" name="q18" id="q18c" value="c" class="peer hidden"><label for="q18c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Ukiran lebih penting daripada aksara</label></div>
+                        <div class="relative"><input type="radio" name="q18" id="q18d" value="d" class="peer hidden"><label for="q18d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Aksara Kaganga diturunkan dari ukiran Bubungan Lima</label></div>
+                        <div class="relative"><input type="radio" name="q18" id="q18e" value="e" class="peer hidden"><label for="q18e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Keduanya harus dipisahkan dalam kajian akademis</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> "Sistem semiotik yang sama" = kesamaan struktural dalam cara menandai makna. Medium berbeda (tulisan vs arsitektur), tetapi sistem penandaan sama.
+                    </div>
+                </div>
+
+                <!-- SOAL 19 - Integrasi Bab 4+8 -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="19" data-answer="d">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">19</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Integrasi • Bab 4, 8</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang budayawan membandingkan Tari Andun (tradisional) dengan Gitar Tunggal (kontemporer). Ia menemukan bahwa keduanya memiliki kesamaan fungsi: sama-sama menjadi media ekspresi perasaan, sama-sama mempererat ikatan sosial, dan sama-sama menggunakan bahasa Rejang. Namun, ia juga mencatat perbedaan: "Tari Andun terikat pada konteks ritual dan aturan adat, sementara Gitar Tunggal lebih bebas dan adaptif terhadap konteks modern."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Perbandingan tersebut menunjukkan bahwa dalam budaya Rejang, hubungan antara seni tradisional dan seni kontemporer adalah...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q19" id="q19a" value="a" class="peer hidden"><label for="q19a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Kompetitif — yang satu harus mengalahkan yang lain</label></div>
+                        <div class="relative"><input type="radio" name="q19" id="q19b" value="b" class="peer hidden"><label for="q19b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Tidak ada hubungan sama sekali</label></div>
+                        <div class="relative"><input type="radio" name="q19" id="q19c" value="c" class="peer hidden"><label for="q19c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Hierarkis — seni tradisional lebih unggul</label></div>
+                        <div class="relative"><input type="radio" name="q19" id="q19d" value="d" class="peer hidden"><label for="q19d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Komplementer — keduanya memiliki fungsi yang sama (ekspresi, ikatan sosial, bahasa) tetapi dengan derajat kebebasan dan konteks yang berbeda</label></div>
+                        <div class="relative"><input type="radio" name="q19" id="q19e" value="e" class="peer hidden"><label for="q19e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Seni kontemporer harus menggantikan seni tradisional</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> "Kesamaan fungsi" + "perbedaan konteks" = komplementer. Keduanya saling melengkapi, bukan bersaing.
+                    </div>
+                </div>
+
+                <!-- SOAL 20 - Refleksi Integratif -->
+                <div class="question-card bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm" data-question="20" data-answer="e">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">20</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Refleksi Integratif • Bab 1-9</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Seorang peneliti menyimpulkan: "Kesenian budaya Rejang Lebong bukanlah kumpulan artefak mati, melainkan <em>ekosistem hidup</em> yang terdiri dari filosofi (Berkolok), sejarah (Jurai), tulisan (Kaganga), pertunjukan (Kejei-Andun), musik (Kulintang-Krilu-Dol-Gitar Tunggal), arsitektur (Bubungan Lima), dan ritual (Bekejai) yang saling berinteraksi dengan lingkungan sosial, spiritual, dan alamnya."
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Konsep "ekosistem hidup" dalam kesimpulan peneliti tersebut mengandung makna bahwa...</h3>
+                    <div class="space-y-3">
+                        <div class="relative"><input type="radio" name="q20" id="q20a" value="a" class="peer hidden"><label for="q20a" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">A. Kesenian Rejang hanya bisa dipelajari melalui pendekatan biologi</label></div>
+                        <div class="relative"><input type="radio" name="q20" id="q20b" value="b" class="peer hidden"><label for="q20b" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">B. Kesenian Rejang harus diisolasi dari pengaruh luar agar tetap murni</label></div>
+                        <div class="relative"><input type="radio" name="q20" id="q20c" value="c" class="peer hidden"><label for="q20c" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">C. Kesenian Rejang hanya relevan bagi masyarakat pedesaan</label></div>
+                        <div class="relative"><input type="radio" name="q20" id="q20d" value="d" class="peer hidden"><label for="q20d" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">D. Kesenian Rejang akan punah jika tidak dijaga di museum</label></div>
+                        <div class="relative"><input type="radio" name="q20" id="q20e" value="e" class="peer hidden"><label for="q20e" class="option-label block p-4 rounded-lg border border-gray-700 text-gray-400">E. Kesenian Rejang adalah sistem dinamis yang terus berevolusi melalui interaksi antar-elemen dan dengan lingkungannya</label></div>
+                    </div>
+                    <div class="explanation hidden mt-4 p-4 bg-luxury-950/50 rounded-lg border-l-4 border-emerald-500 text-sm text-gray-400">
+                        <strong class="text-emerald-400">Pembahasan:</strong> "Ekosistem hidup" = sistem dinamis, saling berinteraksi, berevolusi — bukan artefak mati yang statis atau perlu diisolasi.
+                    </div>
+                </div>
+
+            </form>
+        </section>
+
+        <!-- BAGIAN B: ESSAY -->
+        <section class="mb-16">
+            <div class="flex items-center gap-4 mb-8">
+                <div class="w-12 h-12 rounded-xl bg-luxury-gold/10 border border-luxury-gold/30 flex items-center justify-center">
+                    <span class="font-serif text-luxury-gold text-xl font-bold">B</span>
+                </div>
+                <div>
+                    <h2 class="font-serif text-2xl md:text-3xl font-bold text-white">Soal Essay</h2>
+                    <p class="text-sm text-gray-500">5 soal • Analisis mendalam, evaluasi kritis, dan sintesis kreatif — Materi Bab 1–4 & 6–9</p>
+                </div>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Essay 1 -->
+                <div class="bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">E1</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 1 & 2 • Analisis (Skor 20)</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Dalam masyarakat Rejang, konsep <em>Berkolok</em> (gotong royong spiritual) dan sistem <em>Jurai</em> (kekerabatan) merupakan dua pilar utama yang menopang kehidupan sosial. Namun, di era modern, keduanya menghadapi tantangan: urbanisasi melemahkan <em>Berkolok</em>, sementara individualisme mengikis solidaritas <em>Jurai</em>.
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Analisislah bagaimana konsep <em>Berkolok</em> dan sistem <em>Jurai</em> saling memperkuat satu sama lain dalam membentuk kohesi sosial masyarakat Rejang tradisional! Kemudian, rumuskan strategi konkret untuk merevitalisasi keduanya di era modern tanpa kehilangan esensi filosofisnya!</h3>
+                    <textarea class="essay-input w-full bg-luxury-950 border border-luxury-gold/20 rounded-lg p-4 text-gray-300 focus:border-luxury-gold focus:outline-none transition min-h-[150px] resize-y" data-essay="1" placeholder="Tuliskan jawaban Anda di sini... (minimal 200 kata)"></textarea>
+                    <div class="mt-3 text-xs text-gray-500">Jumlah kata: <span class="word-count text-luxury-gold">0</span></div>
+                </div>
+
+                <!-- Essay 2 -->
+                <div class="bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">E2</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 3 & 6 • Evaluasi (Skor 20)</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Aksara Kaganga dan musik tradisional Rejang (Kulintang, Krilu, Dol) sama-sama menghadapi ancaman kepunahan di era modern. Keduanya bukan sekadar artefak budaya, melainkan sistem pengetahuan yang kompleks: Kaganga sebagai sistem tulisan yang mengandung makna filosofis, dan musik tradisional sebagai ensembl yang mencerminkan kosmologi Rejang.
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Evaluasilah tantangan pelestarian Aksara Kaganga dan musik tradisional Rejang! Menurut Anda, apakah pendekatan pelestarian yang sama bisa diterapkan untuk keduanya? Justifikasi jawaban Anda dengan argumen yang kuat dan berikan rekomendasi konkret!</h3>
+                    <textarea class="essay-input w-full bg-luxury-950 border border-luxury-gold/20 rounded-lg p-4 text-gray-300 focus:border-luxury-gold focus:outline-none transition min-h-[150px] resize-y" data-essay="2" placeholder="Tuliskan jawaban Anda di sini... (minimal 200 kata)"></textarea>
+                    <div class="mt-3 text-xs text-gray-500">Jumlah kata: <span class="word-count text-luxury-gold">0</span></div>
+                </div>
+
+                <!-- Essay 3 -->
+                <div class="bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">E3</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 4 & 7 • Sintesis (Skor 20)</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Tari Kejei (sakral) dan Rumah Bubungan Lima (arsitektur vernakular) sama-sama merupakan ekspresi fisik dari kosmologi Rejang. Keduanya menggunakan simbol-simbol yang mencerminkan hubungan antara manusia, alam, dan Yang Ilahi. Keduanya juga menghadapi tantangan yang sama di era modern: komersialisasi, kehilangan konteks, dan ancaman kepunahan.
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Sintesislah hubungan antara Tari Kejei dan Rumah Bubungan Lima sebagai dua ekspresi kosmologi Rejang! Bagaimana keduanya saling melengkapi dalam membentuk identitas budaya Rejang? Rumuskan strategi pelestarian terintegrasi yang bisa melindungi keduanya secara simultan!</h3>
+                    <textarea class="essay-input w-full bg-luxury-950 border border-luxury-gold/20 rounded-lg p-4 text-gray-300 focus:border-luxury-gold focus:outline-none transition min-h-[150px] resize-y" data-essay="3" placeholder="Tuliskan jawaban Anda di sini... (minimal 250 kata)"></textarea>
+                    <div class="mt-3 text-xs text-gray-500">Jumlah kata: <span class="word-count text-luxury-gold">0</span></div>
+                </div>
+
+                <!-- Essay 4 -->
+                <div class="bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">E4</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Bab 8 & 9 • Kreasi (Skor 20)</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Gitar Tunggal (kontemporer) dan ritual Bekejai (sakral) mewakili dua kutub berbeda dalam ekspresi budaya Rejang: yang satu bebas dan adaptif, yang lain terikat dan sakral. Namun, keduanya sama-sama berfungsi sebagai media ekspresi perasaan, penghubung dengan leluhur, dan penanda identitas Rejang.
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Rumuskan sebuah proposal inovatif yang menjembatani Gitar Tunggal dan ritual Bekejai dalam sebuah program pelestarian budaya! Proposal Anda harus mencakup: (1) konsep program, (2) target audiens, (3) mekanisme pelaksanaan, (4) potensi tantangan, dan (5) indikator keberhasilan!</h3>
+                    <textarea class="essay-input w-full bg-luxury-950 border border-luxury-gold/20 rounded-lg p-4 text-gray-300 focus:border-luxury-gold focus:outline-none transition min-h-[150px] resize-y" data-essay="4" placeholder="Tuliskan jawaban Anda di sini... (minimal 250 kata)"></textarea>
+                    <div class="mt-3 text-xs text-gray-500">Jumlah kata: <span class="word-count text-luxury-gold">0</span></div>
+                </div>
+
+                <!-- Essay 5 -->
+                <div class="bg-luxury-800/30 p-6 md:p-8 rounded-2xl gold-border backdrop-blur-sm">
+                    <div class="flex items-start gap-3 mb-4">
+                        <span class="text-luxury-gold font-serif font-bold text-lg">E5</span>
+                        <span class="text-xs text-gray-500 uppercase tracking-wider">Integrasi Bab 1-9 • Refleksi (Skor 20)</span>
+                    </div>
+                    <div class="narrative-box border-l-4 border-luxury-gold pl-5 py-3 rounded-r-lg mb-5">
+                        <p class="text-gray-300 text-sm leading-relaxed italic">
+                            Setelah mempelajari keseluruhan materi dari Bab 1 hingga Bab 9, Anda telah mengenal filosofi <em>Berkolok</em>, sejarah <em>Jurai</em>, Aksara <em>Kaganga</em>, seni pertunjukan <em>Kejei-Andun</em>, musik tradisional <em>Kulintang-Krilu-Dol</em>, Gitar Tunggal, arsitektur <em>Bubungan Lima</em>, dan ritual <em>Bekejai</em>.
+                        </p>
+                    </div>
+                    <h3 class="font-serif text-lg font-semibold text-white mb-4">Jika Anda ditunjuk sebagai Koordinator Pelestarian Budaya Rejang Lebong, rumuskan visi dan program kerja 5 tahun Anda! Jelaskan bagaimana program tersebut mengintegrasikan seluruh aspek budaya yang telah Anda pelajari (filsafat, sejarah, aksara, seni pertunjukan, musik, arsitektur, ritual), dan bagaimana Anda mengukur keberhasilannya!</h3>
+                    <textarea class="essay-input w-full bg-luxury-950 border border-luxury-gold/20 rounded-lg p-4 text-gray-300 focus:border-luxury-gold focus:outline-none transition min-h-[150px] resize-y" data-essay="5" placeholder="Tuliskan jawaban Anda di sini... (minimal 300 kata)"></textarea>
+                    <div class="mt-3 text-xs text-gray-500">Jumlah kata: <span class="word-count text-luxury-gold">0</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Submit Button -->
+        <div class="sticky bottom-6 z-30 no-print">
+            <button onclick="submitExam()" class="w-full py-5 bg-luxury-gold text-luxury-950 font-bold text-lg rounded-xl hover:bg-yellow-400 transition duration-300 shadow-2xl shadow-luxury-gold/30">
+                Kumpulkan Jawaban & Lihat Hasil
+            </button>
+        </div>
+
+        <!-- Result Section -->
+        <div id="resultSection" class="hidden mt-12 p-8 rounded-2xl bg-luxury-800/50 border-2 border-luxury-gold backdrop-blur-md">
+            <div class="text-center mb-8">
+                <h2 class="font-serif text-3xl md:text-4xl font-bold text-white mb-2">Hasil Ujian Akhir Semester</h2>
+                <p class="text-gray-400" id="pesertaInfo"></p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="bg-luxury-950/50 p-6 rounded-xl text-center">
+                    <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">Pilihan Ganda</div>
+                    <div class="text-4xl font-bold gold-gradient" id="pgScore">0/20</div>
+                    <div class="text-sm text-gray-400 mt-2">Bobot 60%</div>
+                </div>
+                <div class="bg-luxury-950/50 p-6 rounded-xl text-center">
+                    <div class="text-xs text-gray-500 uppercase tracking-wider mb-2">Essay</div>
+                    <div class="text-4xl font-bold gold-gradient" id="essayScore">0/100</div>
+                    <div class="text-sm text-gray-400 mt-2">Bobot 40% (Penilaian Manual)</div>
+                </div>
+                <div class="bg-luxury-950/50 p-6 rounded-xl text-center border border-luxury-gold/30">
+                    <div class="text-xs text-luxury-gold uppercase tracking-wider mb-2">Total Skor</div>
+                    <div class="text-5xl font-bold gold-gradient" id="totalScore">0</div>
+                    <div class="text-sm text-luxury-gold mt-2">dari 100</div>
+                </div>
+            </div>
+
+            <div class="bg-luxury-950/50 p-6 rounded-xl mb-6">
+                <h3 class="font-serif text-xl text-white mb-4">Umpan Balik</h3>
+                <p class="text-gray-400" id="feedbackText"></p>
+            </div>
+
+            <div class="bg-luxury-950/50 p-6 rounded-xl mb-6">
+                <h3 class="font-serif text-xl text-white mb-4">Pembahasan Soal Pilihan Ganda</h3>
+                <p class="text-sm text-gray-400 mb-4">Klik tombol di bawah untuk melihat pembahasan lengkap setiap soal.</p>
+                <button onclick="toggleExplanations()" class="px-6 py-3 bg-luxury-gold text-luxury-950 font-semibold rounded-lg hover:bg-yellow-400 transition">Tampilkan/Sembunyikan Pembahasan</button>
+            </div>
+
+            <div class="bg-luxury-950/50 p-6 rounded-xl">
+                <h3 class="font-serif text-xl text-white mb-4">Rubrik Penilaian Essay</h3>
+                <div class="space-y-3 text-sm text-gray-400">
+                    <div class="flex items-start gap-3">
+                        <span class="text-luxury-gold font-bold">16-20:</span>
+                        <span>Jawaban komprehensif, argumentasi kuat, didukung bukti konkret, orisinal, dan menunjukkan pemahaman mendalam serta integratif.</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-luxury-gold font-bold">11-15:</span>
+                        <span>Jawaban baik, argumentasi cukup kuat, namun kurang mendalam atau kurang didukung bukti.</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-luxury-gold font-bold">6-10:</span>
+                        <span>Jawaban cukup, argumentasi lemah, banyak deskripsi tanpa analisis.</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-luxury-gold font-bold">1-5:</span>
+                        <span>Jawaban sangat singkat, tidak relevan, atau tidak menunjukkan pemahaman.</span>
+                    </div>
+                    <div class="flex items-start gap-3">
+                        <span class="text-luxury-gold font-bold">0:</span>
+                        <span>Tidak dijawab.</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-8 flex flex-col sm:flex-row gap-4">
+                <a href="index.html" class="flex-1 px-6 py-3 border border-luxury-gold text-luxury-gold rounded-lg hover:bg-luxury-gold/10 transition text-center">Kembali ke Beranda</a>
+                <button onclick="window.print()" class="flex-1 px-6 py-3 bg-luxury-gold text-luxury-950 font-semibold rounded-lg hover:bg-yellow-400 transition">Cetak Hasil</button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-luxury-900 border-t border-luxury-gold/10 py-8 mt-12">
+        <div class="container mx-auto px-6 text-center">
+            <p class="text-gray-600 text-sm">&copy; 2026 Muhammad Shidiequel Amin, S.Pd. | Program Pascasarjana IAIN Curup.</p>
+        </div>
+    </footer>
+
+    <!-- Script -->
+    <script>
+        // Initialize progress dots
+        const totalQuestions = 25;
+        const progressDots = document.getElementById('progressDots');
+        for (let i = 1; i <= totalQuestions; i++) {
+            const dot = document.createElement('div');
+            dot.className = 'progress-dot w-3 h-3 rounded-full bg-gray-700 cursor-pointer';
+            dot.dataset.q = i;
+            dot.onclick = () => {
+                const target = i <= 20 ? document.querySelector(`[data-question="${i}"]`) : document.querySelector(`[data-essay="${i-20}"]`);
+                if (target) target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            };
+            progressDots.appendChild(dot);
+        }
+
+        // Update progress on radio change
+        document.querySelectorAll('input[type="radio"]').forEach(radio => {
+            radio.addEventListener('change', updateProgress);
+        });
+
+        // Update progress on essay input
+        document.querySelectorAll('.essay-input').forEach(textarea => {
+            textarea.addEventListener('input', function() {
+                updateProgress();
+                const words = this.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                this.parentElement.querySelector('.word-count').textContent = words;
+            });
+        });
+
+        function updateProgress() {
+            let answered = 0;
+            // Count PG
+            for (let i = 1; i <= 20; i++) {
+                const checked = document.querySelector(`input[name="q${i}"]:checked`);
+                if (checked) {
+                    answered++;
+                    const dot = progressDots.querySelector(`[data-q="${i}"]`);
+                    if (dot) dot.classList.add('answered');
+                } else {
+                    const dot = progressDots.querySelector(`[data-q="${i}"]`);
+                    if (dot) dot.classList.remove('answered');
+                }
+            }
+            // Count Essay
+            for (let i = 1; i <= 5; i++) {
+                const textarea = document.querySelector(`[data-essay="${i}"]`);
+                const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                if (words >= 10) {
+                    answered++;
+                    const dot = progressDots.querySelector(`[data-q="${20+i}"]`);
+                    if (dot) dot.classList.add('answered');
+                } else {
+                    const dot = progressDots.querySelector(`[data-q="${20+i}"]`);
+                    if (dot) dot.classList.remove('answered');
+                }
+            }
+            document.getElementById('progressText').textContent = `${answered} / ${totalQuestions} soal dijawab`;
+        }
+
+        function submitExam() {
+            const nama = document.getElementById('namaPeserta').value.trim();
+            const nim = document.getElementById('nimPeserta').value.trim();
+            
+            if (!nama || !nim) {
+                alert('Mohon lengkapi identitas peserta (Nama dan NIM) sebelum mengumpulkan jawaban.');
+                return;
+            }
+
+            // Check if all PG answered
+            let pgAnswered = 0;
+            for (let i = 1; i <= 20; i++) {
+                if (document.querySelector(`input[name="q${i}"]:checked`)) pgAnswered++;
+            }
+            if (pgAnswered < 20) {
+                if (!confirm(`Anda baru menjawab ${pgAnswered} dari 20 soal Pilihan Ganda. Yakin ingin mengumpulkan?`)) {
+                    return;
+                }
+            }
+
+            // Calculate PG score
+            let pgCorrect = 0;
+            document.querySelectorAll('.question-card').forEach(card => {
+                const qNum = card.dataset.question;
+                const correctAnswer = card.dataset.answer;
+                const selected = card.querySelector(`input[name="q${qNum}"]:checked`);
+                
+                card.classList.remove('correct', 'incorrect');
+                
+                if (selected) {
+                    if (selected.value === correctAnswer) {
+                        pgCorrect++;
+                        card.classList.add('correct');
+                    } else {
+                        card.classList.add('incorrect');
+                    }
+                }
+            });
+
+            // Calculate essay score (auto based on word count - simplified)
+            let essayTotal = 0;
+            for (let i = 1; i <= 5; i++) {
+                const textarea = document.querySelector(`[data-essay="${i}"]`);
+                const words = textarea.value.trim().split(/\s+/).filter(w => w.length > 0).length;
+                let score = 0;
+                if (words >= 250) score = 16;
+                else if (words >= 150) score = 12;
+                else if (words >= 80) score = 8;
+                else if (words >= 30) score = 4;
+                else score = 0;
+                essayTotal += score;
+            }
+
+            // Calculate total (PG 60%, Essay 40%)
+            const pgPercentage = (pgCorrect / 20) * 100;
+            const essayPercentage = (essayTotal / 100) * 100;
+            const totalScore = Math.round((pgPercentage * 0.6) + (essayPercentage * 0.4));
+
+            // Display results
+            document.getElementById('pesertaInfo').textContent = `${nama} • ${nim}`;
+            document.getElementById('pgScore').textContent = `${pgCorrect}/20`;
+            document.getElementById('essayScore').textContent = `${essayTotal}/100`;
+            document.getElementById('totalScore').textContent = totalScore;
+
+            let feedback = '';
+            if (totalScore >= 85) {
+                feedback = '🌟 <strong class="text-luxury-gold">Luar Biasa!</strong> Anda menunjukkan pemahaman yang sangat mendalam dan komprehensif tentang kesenian budaya Rejang Lebong (Bab 1-4 & 6-9). Anda mampu menganalisis, mengevaluasi, dan mensintesis berbagai aspek budaya secara integratif. Pertahankan prestasi ini dan terus berkontribusi dalam pelestarian budaya.';
+            } else if (totalScore >= 70) {
+                feedback = '✨ <strong class="text-luxury-gold">Bagus!</strong> Anda memiliki pemahaman yang baik tentang materi. Beberapa aspek masih perlu pendalaman, terutama pada soal-soal yang memerlukan analisis kritis dan sintesis lintas bab.';
+            } else if (totalScore >= 55) {
+                feedback = '📚 <strong class="text-gray-300">Cukup.</strong> Anda memahami konsep dasar, namun perlu mempelajari kembali materi secara lebih mendalam. Fokuskan pada analisis hubungan antar-konsep dan aplikasi dalam kasus nyata.';
+            } else {
+                feedback = '💪 <strong class="text-gray-400">Perlu Perbaikan.</strong> Silakan membaca kembali seluruh materi Bab 1-4 dan 6-9 dengan saksama. Disarankan untuk membuat ringkasan dan mendiskusikannya dengan rekan atau dosen.';
+            }
+            document.getElementById('feedbackText').innerHTML = feedback;
+
+            // Show result section
+            const resultSection = document.getElementById('resultSection');
+            resultSection.classList.remove('hidden');
+            resultSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function toggleExplanations() {
+            document.querySelectorAll('.explanation').forEach(exp => {
+                exp.classList.toggle('hidden');
+            });
+        }
+    </script>
+
+</body>
+</html>
